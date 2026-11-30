@@ -338,7 +338,7 @@ def main(spec_path, out):
         beats.append(dict(b=b, start=T, dur=dur, words=words,
                           ws=[T + speech * wts[i] / wts[-1] for i in range(len(words))]))
         audio.append(seg); T += dur
-    tail = spec.get("tail", 1.0); audio.append(np.zeros(int(tail * sr))); beats[-1]["dur"] += tail; T += tail
+    tail = spec.get("tail", 0.3); audio.append(np.zeros(int(tail * sr))); beats[-1]["dur"] += tail; T += tail
     vt = np.concatenate(audio)
     mus = make_track(len(vt) / sr + .1, sr, bpm=spec.get("bpm", 100), seed=spec.get("music_seed", 0))
     vt = duck_mix(vt, mus, sr, bed=spec.get("music_bed", .09), ducked=spec.get("music_ducked", .03))
@@ -358,7 +358,9 @@ def main(spec_path, out):
         bt = next((x for x in beats if x["start"] <= tg < x["start"] + x["dur"]), beats[-1])
         im = background(tg, handle)
         layer = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(layer)
-        VIS[bt["b"]["v"]](layer, ld, tg - bt["start"], bt["dur"], bt["b"].get("p", {}))
+        tl = tg - bt["start"]
+        if bt is beats[0]: tl += spec.get("hook_offset", 0.9)  # hook fully visible on frame 0 (scroll-stop + cover)
+        VIS[bt["b"]["v"]](layer, ld, tl, bt["dur"], bt["b"].get("p", {}))
         im.alpha_composite(layer)
         idx = max([i for i, s in enumerate(bt["ws"]) if tg >= s], default=-1)
         caption(ImageDraw.Draw(im), bt["words"], idx)
