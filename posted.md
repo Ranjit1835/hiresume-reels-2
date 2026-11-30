@@ -1,5 +1,5 @@
 # Posted / scheduled reels (newest last) — never repeat a topic
 | Date | Topic | Visuals used |
 |---|---|---|
-| 2026-11-30 | 7-second recruiter scan: top third, lead with results, JD keywords | hook(timer), resume_scan, bad_good, chips, score_cta |
-| 2026-12-01 | 3 resume lines that get you rejected | hook, bad_good x3, score_cta |
+| 2026-11-30 | How to pass the ATS: hidden rejection, mirror title, exact keywords, plain format | noir: big, slam x3, phone_ats, guide_list, step_title, step_keywords, step_format, cta |
+| 2026-12-01 | 3 resume lines that get you rejected (responsible for, team player, objective) | noir: big, slam+step_rewrite x3, cta |

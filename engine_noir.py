@@ -170,7 +170,7 @@ def v_phone_ats(im, d, t, dur, p):
 
 def v_guide_list(im, d, t, dur, p):
     mono(d, (70, 330), "THE GUIDE · STEP BY STEP", 24, PINK)
-    paper(d, t)
+    paper(d, t, header=("THE GUIDE", p.get("header", "HOW TO PASS THE ATS")))
     y = two_tone(d, (130, 560), p["title_a"], p["title_b"], 92, t)
     for i, item in enumerate(p["items"]):
         a = eo(prog(t, .5 + i * .3, .35)); yy = y + 70 + i * 120
@@ -181,7 +181,7 @@ def v_guide_list(im, d, t, dur, p):
 
 def step_frame(d, t, dur, p):
     mono(d, (70, 330), "THE GUIDE · STEP BY STEP", 24, PINK)
-    paper(d, t, header=(f"STEP 0{p['n']} / 0{p['of']}", "HOW TO PASS THE ATS"), step=(p["n"], p["of"], eo(t / dur)))
+    paper(d, t, header=(f"STEP 0{p['n']} / 0{p['of']}", p.get("header", "HOW TO PASS THE ATS")), step=(p["n"], p["of"], eo(t / dur)))
     return two_tone(d, (130, 560), p["title_a"], p.get("title_b", ""), 92, t)
 
 def v_step_title(im, d, t, dur, p):
@@ -211,6 +211,26 @@ def v_step_keywords(im, d, t, dur, p):
         if a > .9:
             d.text((160, yy + 18), kw, font=f, fill=INK + (255,))
             mono(d, (130 + w + 140, yy + 30), "THEIR WORD" if good else "SYNONYM", 22, fill)
+
+def v_step_rewrite(im, d, t, dur, p):
+    y = step_frame(d, t, dur, p) + 50
+    f = F("InterDisplay-Bold.otf", 54)
+    a = eo(prog(t, .3, .3))
+    if a > 0:
+        d.text((130, y), p.get("label_a", "BEFORE"), font=F("mono", 22), fill=GREY + (int(255 * a),))
+        ly = y + 36
+        for ln in wrap(p["before"], f, 760, d, -2):
+            tracked(d, (130, ly), ln, f, GREY + (int(255 * a),), -2)
+            s = eo(prog(t, .8, .4)); w = tracked_len(d, ln, f, -2)
+            if s > 0: d.line((126, ly + 34, 126 + w * s, ly + 34), fill=PINK + (255,), width=6)
+            ly += 62
+        y = ly + 40
+    k = eo(prog(t, 1.3, .4))
+    if k > 0:
+        d.text((130, y), p.get("label_b", "AFTER"), font=F("mono", 22), fill=PINK + (int(255 * k),))
+        ly = y + 36 + 20 * (1 - k)
+        for ln in wrap(p["after"], f, 760, d, -2):
+            tracked(d, (130, ly), ln, f, INK + (int(255 * k),), -2); ly += 62
 
 def v_step_format(im, d, t, dur, p):
     y = step_frame(d, t, dur, p) + 60
@@ -259,7 +279,7 @@ def v_cta(im, d, t, dur, p):
     place_phone(im, ph, t, cy=1290, tilt=4, scale=.86)
 
 VIS = dict(big=v_big, slam=v_slam, phone_ats=v_phone_ats, guide_list=v_guide_list,
-           step_title=v_step_title, step_keywords=v_step_keywords, step_format=v_step_format, cta=v_cta)
+           step_title=v_step_title, step_keywords=v_step_keywords, step_rewrite=v_step_rewrite, step_format=v_step_format, cta=v_cta)
 
 def caption(d, words, idx):
     if idx < 0: return
@@ -288,6 +308,8 @@ def sfx_events(beats):
             for j in range(len(p.get("items", []))): ev.append((s + .5 + j * .3, "pop", .6, {"freq": 800 + 150 * j}))
         elif v == "step_title":
             ev += [(s + .4, "pop", .5), (s + .7, "pop", .5, {"freq": 1100}), (s + 1.1, "swish", 1.0), (s + 1.5, "pop", .7, {"freq": 1300})]
+        elif v == "step_rewrite":
+            ev += [(s + .3, "pop", .5, {"freq": 650}), (s + .8, "swish", 1.0), (s + 1.3, "pop", .7, {"freq": 1250})]
         elif v == "step_keywords":
             for j, (_, good) in enumerate(p.get("pairs", [])): ev.append((s + .4 + j * .25, "pop", .6, {"freq": 1150 if good else 600}))
         elif v == "step_format":

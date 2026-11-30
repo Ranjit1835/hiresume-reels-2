@@ -1,88 +1,131 @@
 {
+ "handle": "@hiresume.ai",
  "voice": "am_michael",
- "speed": 1.05,
- "scenes": [
+ "speed": 1.08,
+ "music_seed": 1,
+ "bpm": 100,
+ "beats": [
   {
-   "visual": "hook",
    "vo": "Three resume lines that quietly get you rejected.",
+   "v": "big",
    "p": {
-    "kicker": "Stop writing these",
+    "kicker": "STOP WRITING THESE",
     "lines": [
-     "3 LINES",
-     "THAT GET YOU",
-     "REJECTED"
+     "3 lines that",
+     "get you",
+     "rejected."
     ],
-    "size": 120,
     "colors": [
      [
-      255,
-      255,
-      255
+      245,
+      242,
+      240
+     ],
+     [
+      245,
+      242,
+      240
      ],
      [
       255,
-      255,
-      255
-     ],
-     [
-      255,
-      90,
-      95
+      61,
+      139
      ]
     ],
-    "y": 560
+    "size": 150
    }
   },
   {
-   "visual": "bad_good",
-   "vo": "One. Responsible for. It lists duties, not results. Say what changed because of you.",
+   "vo": "Responsible for.",
+   "v": "slam",
    "p": {
-    "title": "#1",
-    "bad_label": "REJECTED",
-    "bad": "Responsible for managing the support team",
-    "good_label": "HIRED",
-    "good": "Led a 6-person team, cut ticket backlog by 35%",
-    "strike_at": 1.6,
-    "good_at": 3.0
+    "kicker": "LINE 01",
+    "word": "Responsible for",
+    "size": 118
    }
   },
   {
-   "visual": "bad_good",
-   "vo": "Two. Team player and hard working. Everyone writes it. Prove it with a project instead.",
+   "vo": "It lists duties. Say what changed because of you.",
+   "v": "step_rewrite",
    "p": {
-    "title": "#2",
-    "bad_label": "REJECTED",
-    "bad": "Team player, hard-working, quick learner",
-    "good_label": "HIRED",
-    "good": "Shipped a resume parser with 2 teammates in 3 weeks",
-    "strike_at": 1.8,
-    "good_at": 3.2
+    "n": 1,
+    "of": 3,
+    "title_a": "Show results,",
+    "title_b": "not duties.",
+    "before": "Responsible for the support team",
+    "after": "Led 6 agents and cut the ticket backlog by 35%",
+    "header": "3 LINES TO CUT"
    }
   },
   {
-   "visual": "bad_good",
-   "vo": "Three. A long objective. Replace it with a sharp summary. Your role, your years, your best win.",
+   "vo": "Team player. Hard working.",
+   "v": "slam",
    "p": {
-    "title": "#3",
-    "bad_label": "REJECTED",
-    "bad": "Seeking a challenging role in a reputed organization",
-    "good_label": "HIRED",
-    "good": "Backend engineer, 4 yrs, scaled payments to 1M users",
-    "strike_at": 1.6,
-    "good_at": 3.2
+    "kicker": "LINE 02",
+    "word": "Team player",
+    "size": 150
    }
   },
   {
-   "visual": "score_cta",
-   "vo": "Get your free ATS score, then let Hiresume rewrite the weak lines. hiresume.in",
-   "tts": "Get your free A.T.S. score, then let hire resume rewrite the weak lines. hire resume dot in.",
-   "pause": 1.2,
+   "vo": "Everyone writes it. Prove it with a project.",
+   "v": "step_rewrite",
    "p": {
-    "title": "Free ATS score. Then fix it.",
+    "n": 2,
+    "of": 3,
+    "title_a": "Prove it,",
+    "title_b": "don't claim it.",
+    "before": "Team player, hard-working, quick learner",
+    "after": "Shipped a resume parser with 2 teammates in 3 weeks",
+    "header": "3 LINES TO CUT"
+   }
+  },
+  {
+   "vo": "A long objective.",
+   "v": "slam",
+   "p": {
+    "kicker": "LINE 03",
+    "word": "Objective",
+    "size": 180
+   }
+  },
+  {
+   "vo": "Replace it with your role, your years, and your best win.",
+   "v": "step_rewrite",
+   "p": {
+    "n": 3,
+    "of": 3,
+    "title_a": "Swap it for",
+    "title_b": "a summary.",
+    "before": "Seeking a challenging role in a reputed organization",
+    "after": "Backend engineer, 4 years, scaled payments to 1M users",
+    "header": "3 LINES TO CUT"
+   }
+  },
+  {
+   "vo": "Check your ATS score free. Link in bio.",
+   "tts": "Check your A.T.S. score, free. Link in bio.",
+   "v": "cta",
+   "p": {
+    "lines": [
+     "Check yours",
+     "free."
+    ],
+    "colors": [
+     [
+      245,
+      242,
+      240
+     ],
+     [
+      255,
+      61,
+      139
+     ]
+    ],
+    "sub": "hiresume.in \u00b7 link in bio",
     "from": 41,
     "to": 88
    }
   }
- ],
- "music_seed": 1
+ ]
 }
