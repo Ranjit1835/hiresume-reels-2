@@ -4,3 +4,4 @@
 | 2026-11-30 | How to pass the ATS: hidden rejection, mirror title, exact keywords, plain format | noir: big, slam x3, phone_ats, guide_list, step_title, step_keywords, step_format, cta |
 | 2026-12-01 | 3 resume lines that get you rejected (responsible for, team player, objective) | noir: big, slam+step_rewrite x3, cta |
 | 2026-12-02 | Career switch resume: lead with target role, translate skills to their keywords, show proof project | noir: big, slam x3, phone_ats, guide_list, step_rewrite, step_keywords, step_rewrite, cta |
+| 2026-12-01 (trial) | X-Y-Z bullet formula: achievement, measure, method | noir: big, slam x3, guide_list, step_rewrite x3, cta |

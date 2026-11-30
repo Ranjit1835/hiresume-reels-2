@@ -1,0 +1,153 @@
+{
+ "handle": "@hiresume.ai",
+ "voice": "am_michael",
+ "speed": 1.08,
+ "music_seed": 4,
+ "bpm": 100,
+ "beats": [
+  {
+   "vo": "Your resume bullets say nothing.",
+   "v": "big",
+   "p": {
+    "kicker": "THE X-Y-Z FORMULA",
+    "lines": [
+     "Your bullets",
+     "say",
+     "nothing."
+    ],
+    "colors": [
+     [
+      245,
+      242,
+      240
+     ],
+     [
+      245,
+      242,
+      240
+     ],
+     [
+      255,
+      61,
+      139
+     ]
+    ],
+    "size": 160
+   }
+  },
+  {
+   "vo": "Just duties.",
+   "v": "slam",
+   "p": {
+    "kicker": "JUST",
+    "word": "Duties",
+    "size": 190
+   }
+  },
+  {
+   "vo": "No numbers.",
+   "v": "slam",
+   "p": {
+    "kicker": "NO",
+    "word": "Numbers",
+    "size": 190
+   }
+  },
+  {
+   "vo": "No impact.",
+   "v": "slam",
+   "p": {
+    "kicker": "NO",
+    "word": "Impact",
+    "size": 190
+   }
+  },
+  {
+   "vo": "Use the X Y Z formula, made popular by a former Google hiring chief.",
+   "tts": "Use the X, Y, Z formula. Made popular by a former Google hiring chief.",
+   "v": "guide_list",
+   "p": {
+    "title_a": "The X-Y-Z",
+    "title_b": "formula.",
+    "items": [
+     "X \u00b7 what you achieved",
+     "Y \u00b7 how you measured it",
+     "Z \u00b7 how you did it"
+    ],
+    "header": "BULLET FORMULA"
+   },
+   "pad": 0.5
+  },
+  {
+   "vo": "X. Start with what you achieved.",
+   "tts": "X. Start with what you achieved.",
+   "v": "step_rewrite",
+   "p": {
+    "n": 1,
+    "of": 3,
+    "title_a": "Start with",
+    "title_b": "the win.",
+    "header": "BULLET FORMULA",
+    "before": "Worked on onboarding emails",
+    "after": "Raised trial-to-paid conversion by 12%"
+   },
+   "pad": 1.1
+  },
+  {
+   "vo": "Y. Show how it was measured.",
+   "tts": "Why. Show how it was measured.",
+   "v": "step_rewrite",
+   "p": {
+    "n": 2,
+    "of": 3,
+    "title_a": "Put a",
+    "title_b": "number on it.",
+    "header": "BULLET FORMULA",
+    "before": "Improved website speed",
+    "after": "Cut page load time from 4s to 1.5s"
+   },
+   "pad": 1.1
+  },
+  {
+   "vo": "Z. Say how you did it.",
+   "tts": "Zee. Say how you did it.",
+   "v": "step_rewrite",
+   "p": {
+    "n": 3,
+    "of": 3,
+    "title_a": "Say how",
+    "title_b": "you did it.",
+    "header": "BULLET FORMULA",
+    "before": "Reduced cloud costs",
+    "after": "Cut cloud costs 30% by rightsizing servers"
+   },
+   "pad": 1.1
+  },
+  {
+   "vo": "Check your ATS score free. Link in bio.",
+   "tts": "Check your A.T.S. score, free. Link in bio.",
+   "v": "cta",
+   "p": {
+    "lines": [
+     "Check yours",
+     "free."
+    ],
+    "colors": [
+     [
+      245,
+      242,
+      240
+     ],
+     [
+      255,
+      61,
+      139
+     ]
+    ],
+    "sub": "hiresume.in \u00b7 link in bio",
+    "from": 44,
+    "to": 90
+   }
+  }
+ ]
+}
