@@ -319,7 +319,7 @@ def main(spec_path, out):
     tail = spec.get("tail", 1.0); audio.append(np.zeros(int(tail * sr))); beats[-1]["dur"] += tail; T += tail
     vt = np.concatenate(audio)
     mus = make_track(len(vt) / sr + .1, sr, bpm=spec.get("bpm", 100), seed=spec.get("music_seed", 0))
-    vt = duck_mix(vt, mus, sr, bed=.2, ducked=.08)
+    vt = duck_mix(vt, mus, sr, bed=spec.get("music_bed", .09), ducked=spec.get("music_ducked", .03))
     if spec.get("sfx", True):
         import sfx
         fx = sfx.render(sfx_events(beats), len(vt) / sr)
