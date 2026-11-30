@@ -1,0 +1,88 @@
+{
+ "voice": "am_michael",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "visual": "hook",
+   "vo": "Three resume lines that quietly get you rejected.",
+   "p": {
+    "kicker": "Stop writing these",
+    "lines": [
+     "3 LINES",
+     "THAT GET YOU",
+     "REJECTED"
+    ],
+    "size": 120,
+    "colors": [
+     [
+      255,
+      255,
+      255
+     ],
+     [
+      255,
+      255,
+      255
+     ],
+     [
+      255,
+      90,
+      95
+     ]
+    ],
+    "y": 560
+   }
+  },
+  {
+   "visual": "bad_good",
+   "vo": "One. Responsible for. It lists duties, not results. Say what changed because of you.",
+   "p": {
+    "title": "#1",
+    "bad_label": "REJECTED",
+    "bad": "Responsible for managing the support team",
+    "good_label": "HIRED",
+    "good": "Led a 6-person team, cut ticket backlog by 35%",
+    "strike_at": 1.6,
+    "good_at": 3.0
+   }
+  },
+  {
+   "visual": "bad_good",
+   "vo": "Two. Team player and hard working. Everyone writes it. Prove it with a project instead.",
+   "p": {
+    "title": "#2",
+    "bad_label": "REJECTED",
+    "bad": "Team player, hard-working, quick learner",
+    "good_label": "HIRED",
+    "good": "Shipped a resume parser with 2 teammates in 3 weeks",
+    "strike_at": 1.8,
+    "good_at": 3.2
+   }
+  },
+  {
+   "visual": "bad_good",
+   "vo": "Three. A long objective. Replace it with a sharp summary. Your role, your years, your best win.",
+   "p": {
+    "title": "#3",
+    "bad_label": "REJECTED",
+    "bad": "Seeking a challenging role in a reputed organization",
+    "good_label": "HIRED",
+    "good": "Backend engineer, 4 yrs, scaled payments to 1M users",
+    "strike_at": 1.6,
+    "good_at": 3.2
+   }
+  },
+  {
+   "visual": "score_cta",
+   "vo": "Get your free ATS score, then let Hiresume rewrite the weak lines. hiresume.in",
+   "tts": "Get your free A.T.S. score, then let hire resume rewrite the weak lines. hire resume dot in.",
+   "pause": 1.2,
+   "p": {
+    "title": "Free ATS score. Then fix it.",
+    "from": 41,
+    "to": 88
+   }
+  }
+ ],
+ "music_seed": 1
+}

@@ -1,0 +1,84 @@
+{
+ "voice": "am_michael",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "visual": "hook",
+   "vo": "Recruiters spend about seven seconds on your resume. Here's how to win them.",
+   "p": {
+    "kicker": "Resume tip",
+    "lines": [
+     "7 SECONDS."
+    ],
+    "size": 150,
+    "colors": [
+     [
+      255,
+      200,
+      60
+     ]
+    ],
+    "sub": "That's all your resume gets.",
+    "timer": 7,
+    "y": 470
+   }
+  },
+  {
+   "visual": "resume_scan",
+   "vo": "They scan the top first. Your name, your title, your latest role.",
+   "p": {
+    "labels": [
+     "Name",
+     "Title",
+     "Latest role"
+    ]
+   }
+  },
+  {
+   "visual": "bad_good",
+   "vo": "Lead every bullet with a result. Cut API latency by forty percent beats responsible for APIs.",
+   "tts": "Lead every bullet with a result. Cut A.P.I. latency by forty percent, beats, responsible for A.P.I.s.",
+   "p": {
+    "title": "Lead with results",
+    "bad": "Responsible for APIs",
+    "good": "Cut API latency by 40%",
+    "strike_at": 2.2,
+    "good_at": 2.6
+   }
+  },
+  {
+   "visual": "chips",
+   "vo": "And match keywords from the job description, or the ATS filters you out before a human ever looks.",
+   "p": {
+    "title": "Match the JD keywords",
+    "chips": [
+     "Python",
+     "LLMs",
+     "RAG",
+     "AWS",
+     "Docker",
+     "SQL"
+    ],
+    "match": [
+     0,
+     1,
+     2,
+     4
+    ],
+    "foot": "No match = filtered before a human sees it."
+   }
+  },
+  {
+   "visual": "score_cta",
+   "vo": "Check your ATS score free at hiresume.in",
+   "tts": "Check your A.T.S. score, free, at hire resume dot in.",
+   "pause": 1.2,
+   "p": {
+    "title": "Free ATS score check",
+    "from": 38,
+    "to": 86
+   }
+  }
+ ],
+ "music_seed": 0
+}
