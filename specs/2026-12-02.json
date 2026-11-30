@@ -1,0 +1,30 @@
+{
+ "handle": "@hiresume.ai",
+ "voice": "am_michael",
+ "speed": 1.08,
+ "music_seed": 2,
+ "bpm": 100,
+ "beats": [
+  {"vo": "Switching careers? Your resume is telling the wrong story.", "v": "big",
+   "p": {"kicker": "SWITCHING CAREERS?", "lines": ["Your resume", "tells the", "wrong story."], "colors": [[245,242,240],[245,242,240],[255,61,139]], "size": 145}},
+  {"vo": "Old industry jargon.", "v": "slam", "p": {"kicker": "PROBLEM 01", "word": "Old jargon", "size": 160}},
+  {"vo": "Your old title up top.", "v": "slam", "p": {"kicker": "PROBLEM 02", "word": "Old title", "size": 170}},
+  {"vo": "And no proof you can do the new job.", "v": "slam", "p": {"kicker": "PROBLEM 03", "word": "No proof", "size": 175}},
+  {"vo": "So the scan sees a teacher, not a designer.", "v": "phone_ats", "pad": 0.5,
+   "p": {"lines": ["Wrong words,", "low match."], "colors": [[245,242,240],[255,61,139]], "size": 100, "score": 41, "from": 0, "cy": 1180,
+         "keywords": [["Curriculum design", true], ["Storyboarding", false], ["Articulate 360", false], ["Learner analytics", false]]}},
+  {"vo": "Here's how to switch careers on paper.", "v": "guide_list",
+   "p": {"title_a": "Switch careers", "title_b": "on paper.", "items": ["Lead with the target", "Translate your skills", "Show real proof"], "header": "CAREER SWITCH RESUME"}},
+  {"vo": "One. Put the role you want in your headline.", "v": "step_rewrite",
+   "p": {"n": 1, "of": 3, "title_a": "Lead with", "title_b": "the new role.", "label_a": "OLD HEADLINE", "label_b": "NEW HEADLINE",
+         "before": "High school teacher", "after": "Instructional designer, 8 years teaching", "header": "CAREER SWITCH"}},
+  {"vo": "Two. Translate your work into the new field's keywords.", "v": "step_keywords",
+   "p": {"n": 2, "of": 3, "title_a": "Speak their", "title_b": "language.", "header": "CAREER SWITCH",
+         "pairs": [["Curriculum design", true], ["Lesson planning", false], ["Learner assessment", true], ["Grading papers", false]]}},
+  {"vo": "Three. Add a project that proves you can already do it.", "v": "step_rewrite",
+   "p": {"n": 3, "of": 3, "title_a": "Show proof,", "title_b": "not passion.", "header": "CAREER SWITCH",
+         "before": "Passionate about e-learning", "after": "Built a 6-module online course in Articulate 360"}},
+  {"vo": "Check your ATS score free. Link in bio.", "tts": "Check your A.T.S. score, free. Link in bio.", "v": "cta",
+   "p": {"lines": ["Check yours", "free."], "colors": [[245,242,240],[255,61,139]], "sub": "hiresume.in · link in bio", "from": 41, "to": 89}}
+ ]
+}
