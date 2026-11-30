@@ -1,0 +1,27 @@
+{
+ "handle": "@hiresume.ai",
+ "voice": "am_michael",
+ "speed": 1.08,
+ "music_seed": 2,
+ "bpm": 100,
+ "beats": [
+  {"vo": "Your resume might never reach a human.", "v": "big",
+   "p": {"kicker": "WHY NO CALLBACKS?", "lines": ["Your resume", "never reached", "a human."], "colors": [[245,242,240],[245,242,240],[255,61,139]], "size": 140}},
+  {"vo": "Not because of typos.", "v": "slam", "p": {"kicker": "NOT", "word": "typos"}},
+  {"vo": "Not your design.", "v": "slam", "p": {"kicker": "NOT", "word": "design"}},
+  {"vo": "Not your experience.", "v": "slam", "p": {"kicker": "NOT", "word": "experience", "size": 165}},
+  {"vo": "Just missing keywords.", "v": "phone_ats", "pad": 0.5,
+   "p": {"lines": ["Just", "missing keywords."], "colors": [[245,242,240],[255,61,139]], "size": 100, "score": 38, "from": 0, "cy": 1180,
+         "keywords": [["SQL", true], ["Stakeholder mgmt", false], ["Power BI", false], ["A/B testing", false]]}},
+  {"vo": "Here's how to fix it, step by step.", "v": "guide_list",
+   "p": {"title_a": "How to pass", "title_b": "the ATS.", "items": ["Mirror the title", "Use their words", "Keep it plain"]}},
+  {"vo": "One. Use the exact job title they posted.", "v": "step_title",
+   "p": {"n": 1, "of": 3, "title_a": "Mirror", "title_b": "the title.", "jd": "Data Analyst", "bad": "Data Ninja"}},
+  {"vo": "Two. Copy their exact keywords, not synonyms.", "v": "step_keywords",
+   "p": {"n": 2, "of": 3, "title_a": "Their words,", "title_b": "not yours.", "pairs": [["Stakeholder mgmt", true], ["People skills", false], ["A/B testing", true], ["Experiments", false]]}},
+  {"vo": "Three. Skip tables and columns. Many ATS scramble them.", "tts": "Three. Skip tables and columns. Many A.T.S. systems scramble them.", "v": "step_format",
+   "p": {"n": 3, "of": 3, "title_a": "Keep it", "title_b": "plain."}},
+  {"vo": "Check your ATS score free. Link in bio.", "tts": "Check your A.T.S. score, free. Link in bio.", "v": "cta",
+   "p": {"lines": ["Check yours", "free."], "colors": [[245,242,240],[255,61,139]], "sub": "hiresume.in · link in bio", "from": 38, "to": 91}}
+ ]
+}
