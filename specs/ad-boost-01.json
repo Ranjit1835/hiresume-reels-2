@@ -1,0 +1,154 @@
+{
+ "handle": "@hiresume.ai",
+ "voice": "am_michael",
+ "speed": 1.08,
+ "music_seed": 9,
+ "bpm": 100,
+ "beats": [
+  {
+   "vo": "You're wasting applications.",
+   "v": "big",
+   "pad": 0.15,
+   "p": {
+    "kicker": "BEFORE YOU APPLY AGAIN",
+    "lines": [
+     "You're wasting",
+     "applications."
+    ],
+    "colors": [
+     [
+      245,
+      242,
+      240
+     ],
+     [
+      255,
+      61,
+      139
+     ]
+    ],
+    "size": 135
+   }
+  },
+  {
+   "vo": "Check your resume's ATS score, free, before you apply again.",
+   "tts": "Check your resume's A.T.S. score. Free. Before you apply again.",
+   "v": "slam",
+   "p": {
+    "kicker": "FIRST, CHECK YOUR",
+    "word": "ATS score",
+    "size": 160,
+    "color": [
+     255,
+     61,
+     139
+    ]
+   }
+  },
+  {
+   "vo": "Upload your resume to Hiresume and see your score.",
+   "tts": "Upload your resume to hire resume, and see your score.",
+   "v": "phone_ats",
+   "pad": 0.6,
+   "p": {
+    "lines": [
+     "Upload.",
+     "See your score."
+    ],
+    "colors": [
+     [
+      245,
+      242,
+      240
+     ],
+     [
+      255,
+      61,
+      139
+     ]
+    ],
+    "size": 100,
+    "score": 42,
+    "from": 0,
+    "cy": 1180,
+    "keywords": [
+     [
+      "Python",
+      true
+     ],
+     [
+      "Stakeholder mgmt",
+      false
+     ],
+     [
+      "SQL",
+      true
+     ],
+     [
+      "A/B testing",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "See what's holding it back, then let AI fix it, line by line.",
+   "tts": "See what's holding it back. Then let A.I. fix it, line by line.",
+   "v": "guide_list",
+   "pad": 0.5,
+   "p": {
+    "title_a": "What you",
+    "title_b": "get.",
+    "header": "HIRESUME.IN",
+    "items": [
+     "Your ATS score \u00b7 free",
+     "What's holding it back",
+     "AI fix, line by line"
+    ]
+   }
+  },
+  {
+   "vo": "Weak lines become strong ones.",
+   "v": "step_rewrite",
+   "pad": 1.3,
+   "p": {
+    "n": 3,
+    "of": 3,
+    "header": "AI REWRITE",
+    "title_a": "Weak line",
+    "title_b": "\u2192 strong line.",
+    "before": "Responsible for the support team",
+    "after": "Led 6 agents and cut the ticket backlog by 35%"
+   }
+  },
+  {
+   "vo": "Get your free ATS score at hiresume.in",
+   "tts": "Get your free A.T.S. score, at hire resume dot in.",
+   "v": "cta",
+   "pad": 0.8,
+   "p": {
+    "kicker": "IT TAKES ONE UPLOAD",
+    "lines": [
+     "Check yours",
+     "free."
+    ],
+    "colors": [
+     [
+      245,
+      242,
+      240
+     ],
+     [
+      255,
+      61,
+      139
+     ]
+    ],
+    "sub": "hiresume.in",
+    "from": 42,
+    "to": 88
+   }
+  }
+ ],
+ "captions": false
+}

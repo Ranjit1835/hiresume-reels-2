@@ -363,7 +363,7 @@ def main(spec_path, out):
         VIS[bt["b"]["v"]](layer, ld, tl, bt["dur"], bt["b"].get("p", {}))
         im.alpha_composite(layer)
         idx = max([i for i, s in enumerate(bt["ws"]) if tg >= s], default=-1)
-        caption(ImageDraw.Draw(im), bt["words"], idx)
+        if spec.get("captions", True): caption(ImageDraw.Draw(im), bt["words"], idx)
         ff.stdin.write(im.tobytes())
     ff.stdin.close(); ff.wait(); os.remove(wav)
     print(f"{out}: {T:.1f}s, {len(beats)} beats")
