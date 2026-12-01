@@ -27,3 +27,6 @@ Set "header" on step cards to a short uppercase topic label. Pattern that works:
 - Main REEL: 00:35 IST on the target date (≈ US East 2 PM, UK 7 PM).
 - TRIAL_REEL (non-followers only, different topic): 18:30 IST same date (≈ US East 8 AM, UK 1 PM, Gulf 5 PM). Files: specs/DATE-trial.json, videos/DATE-trial.mp4; posted.md row with "(trial)".
 - Never overwrite an mp4 Metricool already fetched; if re-rendering, use a new filename (e.g. -v2) because raw.githubusercontent caches.
+
+## Hooks (both channels)
+Write 5 candidate hooks for every video and score them: `python3 vendor/youtube-agent-skill/yt-script/hookscore.py --hook "..."` (formulas in vendor/youtube-agent-skill/yt-script/hooks.json). Use the top scorer as the first beat (it must still be true and fit the topic). For YouTube titles, check title + cover text as a pair with vendor/youtube-agent-skill/yt-package/title.py. Tools are MIT-licensed (see vendor/youtube-agent-skill/LICENSE).

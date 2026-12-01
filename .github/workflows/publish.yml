@@ -1,0 +1,32 @@
+name: publish
+on:
+  schedule:
+    - cron: "*/15 * * * *"     # check the queue every 15 min (GitHub may delay a few minutes)
+  workflow_dispatch: {}
+concurrency: { group: publish, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - name: Publish due posts
+        env:
+          IG_TOKEN_HIRESUME: ${{ secrets.IG_TOKEN_HIRESUME }}
+          IG_USER_HIRESUME: ${{ secrets.IG_USER_HIRESUME }}
+          IG_TOKEN_CHANNEL: ${{ secrets.IG_TOKEN_CHANNEL }}
+          IG_USER_CHANNEL: ${{ secrets.IG_USER_CHANNEL }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_ENABLED: ${{ vars.YT_ENABLED }}
+        run: python publish/publish.py
+      - name: Save queue status
+        run: |
+          git config user.name "publish-bot"; git config user.email "Ranjit1835@users.noreply.github.com"
+          git add publish/queue.json
+          git diff --cached --quiet || (git commit -m "publish: update queue status" && git pull --rebase && git push)

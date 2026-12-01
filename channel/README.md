@@ -31,3 +31,6 @@ cd cards && python3 engine_cards.py specs/DATE-ai.py ../channel/videos/DATE-ai.m
 - Keep chip text short (< 28 chars), terminal lines < 46 chars; hero lines <= 12 chars at size 104; list values < 30 chars.
 - Check a contact sheet (ffmpeg fps=1 tile) before scheduling: no overflow, no overlap, nothing hidden behind header or captions.
 - Never overwrite an mp4 already given to Metricool — use a new filename (raw.githubusercontent caches ~5 min).
+
+## Hooks (both channels)
+Write 5 candidate hooks for every video and score them: `python3 vendor/youtube-agent-skill/yt-script/hookscore.py --hook "..."` (formulas in vendor/youtube-agent-skill/yt-script/hooks.json). Use the top scorer as the first beat (it must still be true and fit the topic). For YouTube titles, check title + cover text as a pair with vendor/youtube-agent-skill/yt-package/title.py. Tools are MIT-licensed (see vendor/youtube-agent-skill/LICENSE).

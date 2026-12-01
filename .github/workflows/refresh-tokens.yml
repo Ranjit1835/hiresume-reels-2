@@ -1,0 +1,18 @@
+name: refresh-instagram-tokens
+on:
+  schedule:
+    - cron: "17 3 */7 * *"     # every ~7 days; Instagram long-lived tokens last 60 days
+  workflow_dispatch: {}
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests pynacl
+      - env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+          IG_TOKEN_HIRESUME: ${{ secrets.IG_TOKEN_HIRESUME }}
+          IG_TOKEN_CHANNEL: ${{ secrets.IG_TOKEN_CHANNEL }}
+        run: python publish/refresh_ig_tokens.py
