@@ -29,6 +29,7 @@ def eo(x): x = clamp(x); return 1 - (1 - x) ** 4
 def eback(x):
     x = clamp(x); c1 = 1.4; c3 = c1 + 1
     return 1 + c3 * (x - 1) ** 3 + c1 * (x - 1) ** 2
+def esm(x): x = clamp(x); return x ** 3 * (x * (6 * x - 15) + 10)
 def prog(t, s, d): return clamp((t - s) / d)
 
 def tracked_len(d, text, font, tr):
@@ -278,7 +279,110 @@ def v_cta(im, d, t, dur, p):
             pd.text((300 - tw / 2, 666), txt, font=f, fill=WHITE + (255,))
     place_phone(im, ph, t, cy=1290, tilt=4, scale=.86)
 
-VIS = dict(big=v_big, slam=v_slam, phone_ats=v_phone_ats, guide_list=v_guide_list,
+PAPER = (248, 248, 250); LINE = (226, 226, 232); BLUEISH = (60, 110, 200)
+
+def _kicker(d, t, p, y=330):
+    if p.get("kicker"): mono(d, (70, y), p["kicker"], 28, PINK, 255 * eo(prog(t, 0, .25)))
+
+def v_search(im, d, t, dur, p):
+    """recruiter search: query types in, result rows drop in; optional 'you' row highlighted"""
+    _kicker(d, t, p)
+    x0, x1, y = 70, 1010, 390
+    d.rounded_rectangle((x0, y, x1, y + 110), 55, fill=PAPER + (255,))
+    d.ellipse((x0 + 38, y + 32, x0 + 78, y + 72), outline=GREY + (255,), width=6); d.line((x0 + 72, y + 66, x0 + 90, y + 84), fill=GREY + (255,), width=7)
+    q = p["query"]; n = int(clamp((t - .1) / .9) * len(q)); f = F("Inter-SemiBold.otf", 44)
+    d.text((x0 + 120, y + 30), q[:n], font=f, fill=INK + (255,))
+    if 0 < n < len(q) and int(t * 4) % 2 == 0:
+        cx = x0 + 120 + d.textlength(q[:n], font=f); d.rectangle((cx + 4, y + 30, cx + 10, y + 82), fill=PINK + (255,))
+    rows = list(p["results"]); yi = p.get("you_index")
+    if yi is not None: rows.insert(yi, ("YOU", p.get("you_headline", "")))
+    ry = y + 150
+    for i, (name, head) in enumerate(rows):
+        is_you = name == "YOU"; st = p.get("you_at", 1.3) if is_you else 1.0 + i * .12
+        k = eback(prog(t, st, .35)) if is_you else eo(prog(t, st, .3))
+        if k <= 0: continue
+        yy = ry + i * 150 + (1 - clamp(k)) * 30
+        fill = (232, 255, 245) if is_you else PAPER
+        d.rounded_rectangle((x0, yy, x1, yy + 130), 22, fill=fill + (int(255 * clamp(k)),), outline=(OK if is_you else LINE) + (int(255 * clamp(k)),), width=5 if is_you else 2)
+        d.ellipse((x0 + 26, yy + 25, x0 + 106, yy + 105), fill=((150, 220, 190) if is_you else (205, 205, 214)) + (255,))
+        d.text((x0 + 130, yy + 22), "You" if is_you else name, font=F("Inter-ExtraBold.otf", 38), fill=INK + (255,))
+        d.text((x0 + 130, yy + 72), head, font=F("Inter-Medium.otf", 30), fill=(GREY if not is_you else (20, 120, 80)) + (255,))
+    if p.get("badge"):
+        k = eback(prog(t, p.get("badge_at", 2.0), .35))
+        if k > 0:
+            col = OK if p.get("badge_ok") else PINK; f2 = F("Inter-ExtraBold.otf", 44); tw = d.textlength(p["badge"], font=f2)
+            by = ry + len(rows) * 150 + 20
+            d.rounded_rectangle((W / 2 - tw / 2 - 40, by, W / 2 + tw / 2 + 40, by + 90), 45, fill=col + (int(255 * clamp(k)),))
+            d.text((W / 2 - tw / 2, by + 18), p["badge"], font=f2, fill=(255, 255, 255, int(255 * clamp(k))))
+
+def v_profile(im, d, t, dur, p):
+    """generic profile card (no platform branding); morphs from 'before' to 'after' at p['morph_at']"""
+    _kicker(d, t, p)
+    x0, x1, y0 = 70, 1010, 390; k0 = eo(prog(t, 0, .35)); y0 += (1 - k0) * 30
+    m = esm(prog(t, p.get("morph_at", 99), .6)); after = m > .5
+    d.rounded_rectangle((x0, y0, x1, y0 + 1000), 30, fill=PAPER + (int(255 * k0),))
+    d.rounded_rectangle((x0, y0, x1, y0 + 170), 30, fill=((60, 60, 80) if not after else (40, 150, 120)) + (int(255 * k0),))
+    d.rectangle((x0, y0 + 140, x1, y0 + 170), fill=((60, 60, 80) if not after else (40, 150, 120)) + (int(255 * k0),))
+    d.ellipse((x0 + 50, y0 + 90, x0 + 210, y0 + 250), fill=(205, 205, 214, 255), outline=PAPER + (255,), width=8)
+    d.text((x0 + 50, y0 + 270), p.get("name", "Your Name"), font=F("Inter-ExtraBold.otf", 46), fill=INK + (255,))
+    hb, ha = p["headline"], p.get("headline_after", p["headline"])
+    fh = F("Inter-SemiBold.otf", 36)
+    if not after:
+        d.text((x0 + 50, y0 + 335), hb, font=fh, fill=GREY + (255,))
+        if p.get("strike_at") is not None and t > p["strike_at"]:
+            s = eo(prog(t, p["strike_at"], .4)); w = d.textlength(hb, font=fh); d.line((x0 + 48, y0 + 357, x0 + 50 + w * s, y0 + 357), fill=PINK + (255,), width=6)
+    else:
+        n = int(clamp((t - p["morph_at"] - .3) / 1.2) * len(ha)); lines = wrap(ha[:n], fh, 860, d)
+        for j, ln in enumerate(lines[:2]): d.text((x0 + 50, y0 + 335 + j * 46), ln, font=fh, fill=INK + (255,))
+    d.line((x0 + 50, y0 + 450, x1 - 50, y0 + 450), fill=LINE + (255,), width=3)
+    mono(d, (x0 + 50, y0 + 480), "ABOUT", 22, GREY)
+    if not after:
+        d.text((x0 + 50, y0 + 520), p.get("about_before", "(empty)"), font=F("Inter-Medium.otf", 32), fill=(170, 170, 180, 255))
+    else:
+        for j, ln in enumerate(p.get("about_after", [])):
+            kk = eo(prog(t, p["morph_at"] + 1.0 + j * .35, .3))
+            d.text((x0 + 50, y0 + 520 + j * 48), ln, font=F("Inter-Medium.otf", 32), fill=INK + (int(255 * kk),))
+    d.line((x0 + 50, y0 + 700, x1 - 50, y0 + 700), fill=LINE + (255,), width=3)
+    mono(d, (x0 + 50, y0 + 730), "SKILLS RECRUITERS SEARCH", 22, GREY)
+    cx, cy = x0 + 50, y0 + 780; fc = F("Inter-Bold.otf", 32)
+    for j, kw in enumerate(p.get("keywords", [])):
+        kk = eback(prog(t, (p["morph_at"] + 1.8 + j * .2) if after else (.6 + j * .15), .3))
+        if kk <= 0: continue
+        w = d.textlength(kw, font=fc) + 50
+        if cx + w > x1 - 50: cx, cy = x0 + 50, cy + 80
+        if after:
+            d.rounded_rectangle((cx, cy, cx + w, cy + 62), 31, fill=(220, 250, 238, int(255 * clamp(kk))), outline=OK + (int(255 * clamp(kk)),), width=3)
+            d.text((cx + 25, cy + 12), kw, font=fc, fill=(20, 120, 80, int(255 * clamp(kk))))
+        else:
+            d.rounded_rectangle((cx, cy, cx + w, cy + 62), 31, outline=(200, 200, 210, int(255 * clamp(kk))), width=3)
+            d.text((cx + 25, cy + 12), kw, font=fc, fill=(190, 190, 200, int(255 * clamp(kk))))
+            d.line((cx + 15, cy + 31, cx + w - 15, cy + 31), fill=PINK + (int(220 * clamp(kk)),), width=4)
+        cx += w + 16
+    if p.get("badge"):
+        k = eback(prog(t, p.get("badge_at", 2), .35))
+        if k > 0:
+            col = OK if after else PINK; f2 = F("Inter-ExtraBold.otf", 40); tw = d.textlength(p["badge"], font=f2)
+            d.rounded_rectangle((x1 - tw - 90, y0 + 190, x1 - 30, y0 + 270), 40, fill=col + (int(255 * clamp(k)),))
+            d.text((x1 - tw - 60, y0 + 205), p["badge"], font=f2, fill=(255, 255, 255, int(255 * clamp(k))))
+
+def v_offer(im, d, t, dur, p):
+    _kicker(d, t, p)
+    x0, x1, y0 = 70, 1010, 390; k0 = eo(prog(t, 0, .35)); y0 += (1 - k0) * 30
+    d.rounded_rectangle((x0 + 8, y0 + 14, x1 + 8, y0 + 1000), 30, fill=(0, 0, 0, 120))
+    d.rounded_rectangle((x0, y0, x1, y0 + 986), 30, fill=CREAM + (int(255 * k0),))
+    two_tone(d, (x0 + 50, y0 + 50), p["title_a"], p["title_b"], 86, t)
+    pk = eback(prog(t, p.get("price_at", .5), .4))
+    if pk > 0:
+        fp = F("InterDisplay-Black.otf", 120); d.text((x0 + 50, y0 + 250), p["price"], font=fp, fill=PINK + (int(255 * clamp(pk)),))
+        if p.get("price_alt"): d.text((x0 + 56, y0 + 390), p["price_alt"], font=F("Inter-Bold.otf", 36), fill=GREY + (int(255 * clamp(pk)),))
+    for j, it in enumerate(p["items"]):
+        kk = eo(prog(t, p.get("items_at", 1.0) + j * .3, .3)); yy = y0 + 480 + j * 92
+        if kk <= 0: continue
+        d.ellipse((x0 + 50, yy + 4, x0 + 98, yy + 52), fill=OK + (int(255 * kk),))
+        d.line([(x0 + 62, yy + 28), (x0 + 72, yy + 40), (x0 + 88, yy + 16)], fill=(255, 255, 255, int(255 * kk)), width=6)
+        d.text((x0 + 125, yy + 2), it, font=F("Inter-SemiBold.otf", 42), fill=INK + (int(255 * kk),))
+
+VIS = dict(search=v_search, profile=v_profile, offer=v_offer, big=v_big, slam=v_slam, phone_ats=v_phone_ats, guide_list=v_guide_list,
            step_title=v_step_title, step_keywords=v_step_keywords, step_rewrite=v_step_rewrite, step_format=v_step_format, cta=v_cta)
 
 def caption(d, words, idx):
@@ -308,6 +412,18 @@ def sfx_events(beats):
             for j in range(len(p.get("items", []))): ev.append((s + .5 + j * .3, "pop", .6, {"freq": 800 + 150 * j}))
         elif v == "step_title":
             ev += [(s + .4, "pop", .5), (s + .7, "pop", .5, {"freq": 1100}), (s + 1.1, "swish", 1.0), (s + 1.5, "pop", .7, {"freq": 1300})]
+        elif v == "search":
+            for j in range(12): ev.append((s + .1 + j * .075, "tick", .5))
+            for j in range(len(p.get("results", []))): ev.append((s + 1.0 + j * .12, "pop", .35, {"freq": 700}))
+            if p.get("you_index") is not None: ev.append((s + p.get("you_at", 1.3), "ding", .8))
+            if p.get("badge"): ev.append((s + p.get("badge_at", 2.0), "pop", .7, {"freq": 1300 if p.get("badge_ok") else 450}))
+        elif v == "profile":
+            if p.get("strike_at") is not None: ev.append((s + p["strike_at"], "swish", .9))
+            if p.get("morph_at") is not None: ev += [(s + p["morph_at"], "whoosh", .8), (s + p["morph_at"] + 1.8, "ding", .6)]
+            if p.get("badge"): ev.append((s + p.get("badge_at", 2), "pop", .7, {"freq": 1250}))
+        elif v == "offer":
+            ev.append((s + p.get("price_at", .5), "impact", .7))
+            for j in range(len(p.get("items", []))): ev.append((s + p.get("items_at", 1.0) + j * .3, "pop", .55, {"freq": 1000 + 120 * j}))
         elif v == "step_rewrite":
             ev += [(s + .3, "pop", .5, {"freq": 650}), (s + .8, "swish", 1.0), (s + 1.3, "pop", .7, {"freq": 1250})]
         elif v == "step_keywords":
