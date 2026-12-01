@@ -1,6 +1,6 @@
 # 30 Days SWE + 30 Days AI Engineer — content calendar
 
-Morning = Software Engineer (isometric engine: iso/engine_iso2.py). Evening = AI Engineer (cards engine: cards/engine_cards.py).
+Morning = Software Engineer, Evening = AI Engineer. Both in the cards engine (cards/engine_cards.py).
 Day N of each series is posted on the same date. Every video: hook in first 2 s, one practical demo (terminal / code / command),
 one interview question, "Next: Day N+1" teaser. Facts must be accurate; never invent numbers. Real tool output only (run it).
 

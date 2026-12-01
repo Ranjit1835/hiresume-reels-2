@@ -1,8 +1,12 @@
 # SWE + AI Engineer channel — daily automation
 
 Two shorts a day (Instagram Reels + YouTube Shorts), English, af_heart voice, global audience.
-- Morning 08:35 IST: Software Engineer Day N — `iso/engine_iso2.py` (portrait spec like `iso/specs/short-swe-day01-dns.py`, world like `iso/specs/dns_world.py`).
-- Evening 19:35 IST: AI Engineer Day N — `cards/engine_cards.py` (spec like `cards/specs/ai-day01-tokens.py`).
+BOTH series use ONE approved style: the dark "canvas of cards" engine `cards/engine_cards.py` (Ranjith approved this look for all videos).
+- Morning 08:35 IST: Software Engineer Day N — reference spec `cards/specs/2026-12-02-swe.py` (DNS). Header tag "SOFTWARE ENGINEER".
+- Evening 19:35 IST: AI Engineer Day N — reference spec `cards/specs/2026-12-02-ai.py` (Tokens). Header tag "AI ENGINEER".
+Card types: hero, list, hops (moving dot through a chain of systems; keyframes via "seq"), tokens, stat, cost, window, compare, term, question, cta.
+Beat-relative timing inside a card: any param "<x>_beat": n  -> becomes "<x>_at" = start of the n-th beat on that card. Beats with "first": False continue the same card.
+The isometric engine in iso/ is NOT used for the daily shorts.
 Topics: `channel/calendar.md`. Log: `channel/posted.md`. Videos: `channel/videos/DATE-swe.mp4`, `channel/videos/DATE-ai.mp4`.
 
 ## Setup in a fresh session
@@ -17,13 +21,13 @@ mkdir -p /tmp/tkcache && curl -sSL -o /tmp/tkcache/9b5ad71b2ce5302211f9c61530b32
   https://media.githubusercontent.com/media/anelson/aiknife/master/instoken/tokens/cl100k_base/cl100k_base.tiktoken
 sha256sum /tmp/tkcache/9b5ad71b2ce5302211f9c61530b329a4922fc6a4   # must be 223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7
 export TIKTOKEN_CACHE_DIR=/tmp/tkcache
-cd iso && python3 engine_iso2.py specs/<spec>.py ../channel/videos/DATE-swe.mp4
-cd cards && python3 engine_cards.py specs/<spec>.py ../channel/videos/DATE-ai.mp4
+cd cards && python3 engine_cards.py specs/DATE-swe.py ../channel/videos/DATE-swe.mp4
+cd cards && python3 engine_cards.py specs/DATE-ai.py ../channel/videos/DATE-ai.mp4
 ```
 
 ## Rules
 - Accuracy first. Any number, command output or tool behaviour shown must be true; run commands/code locally when possible and show real output. If unsure, leave it out.
 - Shorts 45–65 s. Hook on frame 0. One practical demo. One interview question. End with "Next: Day N+1 · <topic>".
-- Keep chip text short (< 28 chars), terminal lines < 46 chars (cards) / < 40 chars (iso portrait).
+- Keep chip text short (< 28 chars), terminal lines < 46 chars; hero lines <= 12 chars at size 104; list values < 30 chars.
 - Check a contact sheet (ffmpeg fps=1 tile) before scheduling: no overflow, no overlap, nothing hidden behind header or captions.
 - Never overwrite an mp4 already given to Metricool — use a new filename (raw.githubusercontent caches ~5 min).

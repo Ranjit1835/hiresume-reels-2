@@ -155,7 +155,45 @@ def p_cta(p, t):
         d.polygon([(cx - 10, 380), (cx, 356), (cx + 10, 380)], fill=A(BG, k2)); d.line([(cx, 360), (cx, 388)], fill=A(BG, k2), width=5)
     return im
 
-PAINT = dict(hero=p_hero, tokens=p_tokens, stat=p_stat, cost=p_cost, window=p_window, compare=p_compare, term=p_term, question=p_question, cta=p_cta)
+def p_list(p, t):
+    im, d = card_base(p["label"], p["title"], t)
+    for i, (k_, v_) in enumerate(p["rows"]):
+        k = eo(prog(t, p.get("at", .4) + i * p.get("gap", .6), .35)); y = 175 + i * 118
+        if k <= 0: continue
+        col = TOK[i % len(TOK)]; fk = F("mono", 28); kw = d.textlength(k_, font=fk) + 40
+        d.rounded_rectangle((44 + (1 - k) * 30, y, 44 + kw + (1 - k) * 30, y + 64), 14, fill=A(tuple(int(c * .22) for c in col), k), outline=A(col, k), width=3)
+        d.text((64 + (1 - k) * 30, y + 14), k_, font=fk, fill=A(col, k))
+        d.text((70 + kw + (1 - k) * 30, y + 8), v_, font=F("Inter-SemiBold.otf", 40), fill=A(TXT, k))
+    return im
+
+def p_hops(p, t):
+    """vertical chain of nodes; a dot travels node to node by keyframes p['_keys'] = [(time, node), ...]"""
+    im, d = card_base(p["label"], p["title"], t)
+    nodes = p["nodes"]; n = len(nodes); y0, y1 = 175, CH - 60; xs = 90
+    ys = [y0 + (y1 - y0) * i / (n - 1) for i in range(n)]
+    keys = p.get("_keys", [(0, 0)]); pos = keys[0][1]; visited = {keys[0][1]}
+    for (ta, na), (tb, nb) in zip(keys, keys[1:]):
+        if t >= tb: pos = nb; visited.add(nb)
+        elif t > ta: pos = lerp(na, nb, esm((t - ta) / min(.9, tb - ta))); break
+    done = t >= keys[-1][0] and p.get("done_green", True)
+    d.line([(xs, ys[0]), (xs, ys[-1])], fill=A(EDGE, 1), width=6)
+    for i, (nm, sub) in enumerate(nodes):
+        on = i in visited or abs(pos - i) < .5; col = ACC if on else DIM
+        d.ellipse((xs - 20, ys[i] - 20, xs + 20, ys[i] + 20), fill=A(CARD, 1), outline=A(col, 1), width=5)
+        if on: d.ellipse((xs - 9, ys[i] - 9, xs + 9, ys[i] + 9), fill=A(col, 1))
+        d.text((xs + 50, ys[i] - 30), nm, font=F("Inter-ExtraBold.otf", 38), fill=A(TXT if on else DIM, 1))
+        if sub: d.text((xs + 52 + d.textlength(nm, font=F("Inter-ExtraBold.otf", 38)) + 16, ys[i] - 16), sub, font=F("mono", 22), fill=A(DIM, 1))
+    py = lerp(ys[int(math.floor(pos))], ys[min(n - 1, int(math.floor(pos)) + 1)], pos - math.floor(pos))
+    pc = ACC if done else AMB
+    for g in range(3, 0, -1): d.ellipse((xs - 16 - g * 7, py - 16 - g * 7, xs + 16 + g * 7, py + 16 + g * 7), fill=A(pc, .12))
+    d.ellipse((xs - 16, py - 16, xs + 16, py + 16), fill=A(pc, 1))
+    if p.get("badge") and t > p.get("badge_at", 99):
+        k = eback(prog(t, p["badge_at"], .35)); bw = d.textlength(p["badge"], font=F("Inter-Bold.otf", 32)) + 40
+        d.rounded_rectangle((CW - 44 - bw, 40, CW - 44, 96), 28, fill=A(ACC, clamp(k)))
+        d.text((CW - 24 - bw, 48), p["badge"], font=F("Inter-Bold.otf", 32), fill=A(BG, clamp(k)))
+    return im
+
+PAINT = dict(list=p_list, hops=p_hops,hero=p_hero, tokens=p_tokens, stat=p_stat, cost=p_cost, window=p_window, compare=p_compare, term=p_term, question=p_question, cta=p_cta)
 
 # ---------------- render ----------------
 def render(spec, out):
@@ -199,6 +237,8 @@ def render(spec, out):
         starts = [bt["start"] - act.get(c["id"], 0) for bt in beats if bt["b"]["card"] == c["id"]]
         for key in [k for k in c["p"] if k.endswith("_beat")]:
             n = c["p"][key]; c["p"][key[:-5] + "_at"] = (starts[n] if n < len(starts) else 99) + .3
+        if "seq" in c["p"]:  # [(beat_on_this_card, offset_s, node_index), ...]
+            c["p"]["_keys"] = [((starts[b] if b < len(starts) else 99) + o, nd) for b, o, nd in c["p"]["seq"]]
     dotlayer = None
     for fi in range(int(T * FPS) + 1):
         tg = fi / FPS
@@ -240,8 +280,17 @@ def render(spec, out):
         # kinetic captions: phrase of up to 5 words, past=white, current=accent box, future=dim
         idx = max([i for i, s_ in enumerate(bt["ws"]) if tg >= s_], default=-1)
         if idx >= 0:
-            n_ = 5; cs = (idx // n_) * n_; chunk = [w.upper() for w in bt["words"][cs:cs + n_]]
-            f = F("Inter-ExtraBold.otf", 50); spw = d.textlength(" ", font=f); ws_ = [d.textlength(w, font=f) for w in chunk]
+            f = F("Inter-ExtraBold.otf", 50); spw = d.textlength(" ", font=f)
+            if "groups" not in bt:  # greedy word groups that fit the screen width (max 5 words)
+                gs, cur_, wsum = [], [], 0
+                for wi, w in enumerate(bt["words"]):
+                    ww = d.textlength(w.upper(), font=f)
+                    if cur_ and (wsum + spw + ww > W - 110 or len(cur_) >= 5): gs.append(cur_); cur_, wsum = [], 0
+                    cur_.append(wi); wsum += (spw if len(cur_) > 1 else 0) + ww
+                if cur_: gs.append(cur_)
+                bt["groups"] = gs
+            g = next(g for g in bt["groups"] if idx in g); cs = g[0]
+            chunk = [bt["words"][i].upper() for i in g]; ws_ = [d.textlength(w, font=f) for w in chunk]
             tot = sum(ws_) + spw * (len(chunk) - 1); x = (W - tot) / 2; y = H * .76
             for j, w in enumerate(chunk):
                 gi = cs + j
