@@ -5,3 +5,5 @@
 | 2026-12-01 | 3 resume lines that get you rejected (responsible for, team player, objective) | noir: big, slam+step_rewrite x3, cta |
 | 2026-12-02 | Career switch resume: lead with target role, translate skills to their keywords, show proof project | noir: big, slam x3, phone_ats, guide_list, step_rewrite, step_keywords, step_rewrite, cta |
 | 2026-12-01 (trial) | X-Y-Z bullet formula: achievement, measure, method | noir: big, slam x3, guide_list, step_rewrite x3, cta |
+| 2026-12-03 | Employment gaps: name it in one line, show what you did, lead with fresh skills | noir: big, slam x3, guide_list, step_rewrite x3, cta |
+| 2026-12-03 (trial) | Skills section fix: use their hard skills, cut the fluff, prove it in bullets | noir: big, slam x3, phone_ats, guide_list, step_keywords, step_rewrite x2, cta |

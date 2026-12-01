@@ -1,0 +1,30 @@
+{
+ "handle": "@hiresume.ai",
+ "voice": "am_michael",
+ "speed": 1.08,
+ "music_seed": 6,
+ "bpm": 100,
+ "beats": [
+  {"vo": "Your skills section is costing you interviews.", "v": "big",
+   "p": {"kicker": "YOUR SKILLS SECTION", "lines": ["Your skills", "list is", "costing you."], "colors": [[245,242,240],[245,242,240],[255,61,139]], "size": 150}},
+  {"vo": "Too generic.", "v": "slam", "p": {"kicker": "TOO", "word": "Generic", "size": 190}},
+  {"vo": "All soft skills.", "v": "slam", "p": {"kicker": "ALL", "word": "Soft skills", "size": 175}},
+  {"vo": "No proof.", "v": "slam", "p": {"kicker": "NO", "word": "Proof", "size": 190}},
+  {"vo": "The scan looks for the hard skills in the job post.", "v": "phone_ats", "pad": 0.5,
+   "p": {"lines": ["Generic skills,", "low match."], "colors": [[245,242,240],[255,61,139]], "size": 100, "score": 38, "from": 0, "cy": 1180,
+         "keywords": [["SQL", true], ["Tableau", false], ["A/B testing", false], ["Python", false]]}},
+  {"vo": "Here's how to fix your skills section.", "v": "guide_list", "pad": 0.5,
+   "p": {"title_a": "Fix your", "title_b": "skills list.", "items": ["Use their hard skills", "Cut the fluff", "Prove it in bullets"], "header": "SKILLS SECTION"}},
+  {"vo": "One. List the hard skills the job post names, in their exact words.", "v": "step_keywords",
+   "p": {"n": 1, "of": 3, "title_a": "Use their", "title_b": "exact words.", "header": "SKILLS SECTION",
+         "pairs": [["Data visualization", true], ["Making charts", false], ["Stakeholder mgmt", true], ["People skills", false]]}},
+  {"vo": "Two. Cut the fluff nobody can verify.", "v": "step_rewrite", "pad": 1.1,
+   "p": {"n": 2, "of": 3, "title_a": "Cut the", "title_b": "fluff.", "header": "SKILLS SECTION", "label_a": "FLUFF", "label_b": "HARD SKILLS",
+         "before": "Hard-working, team player, MS Word", "after": "SQL · Python · Tableau · A/B testing"}},
+  {"vo": "Three. Prove each skill in a bullet.", "v": "step_rewrite", "pad": 1.1,
+   "p": {"n": 3, "of": 3, "title_a": "Prove it", "title_b": "in bullets.", "header": "SKILLS SECTION", "label_a": "LISTED", "label_b": "PROVEN",
+         "before": "Skills: Python", "after": "Automated weekly reports in Python, saving 5 hours"}},
+  {"vo": "Check your ATS score free. Link in bio.", "tts": "Check your A.T.S. score, free. Link in bio.", "v": "cta",
+   "p": {"lines": ["Check yours", "free."], "colors": [[245,242,240],[255,61,139]], "sub": "hiresume.in · link in bio", "from": 38, "to": 88}}
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "handle": "@hiresume.ai",
+ "voice": "am_michael",
+ "speed": 1.08,
+ "music_seed": 3,
+ "bpm": 100,
+ "beats": [
+  {"vo": "Got a gap on your resume? Don't hide it. Explain it.", "v": "big",
+   "p": {"kicker": "GOT A CAREER GAP?", "lines": ["Don't hide", "the gap.", "Explain it."], "colors": [[245,242,240],[245,242,240],[255,61,139]], "size": 150}},
+  {"vo": "Fudging the dates.", "v": "slam", "p": {"kicker": "MISTAKE 01", "word": "Fudged dates", "size": 150}},
+  {"vo": "Leaving it blank.", "v": "slam", "p": {"kicker": "MISTAKE 02", "word": "Silence", "size": 190}},
+  {"vo": "Or oversharing.", "v": "slam", "p": {"kicker": "MISTAKE 03", "word": "Oversharing", "size": 155}},
+  {"vo": "Here's how to handle a gap.", "v": "guide_list", "pad": 0.5,
+   "p": {"title_a": "Own the gap", "title_b": "on paper.", "items": ["Name it in one line", "Show what you did", "Lead with fresh skills"], "header": "EMPLOYMENT GAPS"}},
+  {"vo": "One. Name it in one honest line.", "v": "step_rewrite", "pad": 1.1,
+   "p": {"n": 1, "of": 3, "title_a": "Name it", "title_b": "in one line.", "header": "EMPLOYMENT GAPS", "label_a": "BLANK", "label_b": "HONEST",
+         "before": "2022 to 2023: nothing listed", "after": "Career break, family caregiving, 2022 to 2023"}},
+  {"vo": "Two. Show what you learned or did during it.", "v": "step_rewrite", "pad": 1.1,
+   "p": {"n": 2, "of": 3, "title_a": "Show what", "title_b": "you did.", "header": "EMPLOYMENT GAPS",
+         "before": "Took some time off", "after": "Earned AWS Cloud Practitioner certification"}},
+  {"vo": "Three. Lead with skills that are current.", "v": "step_rewrite", "pad": 1.1,
+   "p": {"n": 3, "of": 3, "title_a": "Lead with", "title_b": "what's fresh.", "header": "EMPLOYMENT GAPS", "label_a": "OLD SUMMARY", "label_b": "NEW SUMMARY",
+         "before": "Sales rep with 10 years experience", "after": "Sales lead, newly Salesforce Admin certified"}},
+  {"vo": "Check your ATS score free. Link in bio.", "tts": "Check your A.T.S. score, free. Link in bio.", "v": "cta",
+   "p": {"lines": ["Check yours", "free."], "colors": [[245,242,240],[255,61,139]], "sub": "hiresume.in · link in bio", "from": 40, "to": 87}}
+ ]
+}
