@@ -6,27 +6,148 @@
  "bpm": 100,
  "captions": false,
  "beats": [
-  {"vo": "A recruiter searches for your exact role. You're not in the results.", "v": "search", "pad": 0.4,
-   "p": {"kicker": "A RECRUITER SEARCHES", "query": "Backend Engineer Java AWS",
-         "results": [["Priya S.", "Backend Engineer · Java · AWS"], ["Daniel M.", "Java Developer · Spring · AWS"], ["Arjun R.", "Backend Engineer · Microservices"]],
-         "badge": "You're not here.", "badge_at": 2.6}},
-  {"vo": "Here's why. A generic headline, an empty About, and none of the keywords they searched for.", "v": "profile", "pad": 0.3,
-   "p": {"kicker": "HERE'S WHY", "name": "Your Profile", "headline": "Software Engineer at XYZ", "strike_at": 1.6,
-         "about_before": "(empty)", "keywords": ["Java", "AWS", "Microservices", "Spring Boot"], "badge": "Generic", "badge_at": 1.6}},
-  {"vo": "We rewrite your headline, About and experience around the job you want.", "v": "profile", "pad": 0.9,
-   "p": {"kicker": "AFTER THE MAKEOVER", "name": "Your Profile", "headline": "Software Engineer at XYZ", "morph_at": 0.2,
-         "headline_after": "Backend Engineer · Java, AWS, Microservices · Scaled payments to 1M users",
-         "about_after": ["I build Java + AWS backends that handle", "real traffic. Recently: payments service", "scaled to 1M users, 40% faster APIs."],
-         "keywords": ["Java", "AWS", "Microservices", "Spring Boot"], "badge": "Keyword-ready", "badge_at": 2.8}},
-  {"vo": "So when recruiters search, you show up.", "v": "search", "pad": 0.6,
-   "p": {"kicker": "SAME SEARCH, AFTER", "query": "Backend Engineer Java AWS",
-         "results": [["Priya S.", "Backend Engineer · Java · AWS"], ["Daniel M.", "Java Developer · Spring · AWS"]],
-         "you_index": 1, "you_headline": "Backend Engineer · Java, AWS, Microservices", "you_at": 1.2,
-         "badge": "Now you show up.", "badge_ok": true, "badge_at": 1.8}},
-  {"vo": "LinkedIn makeover, done for you in 48 hours.", "tts": "LinkedIn makeover. Done for you, in forty eight hours.", "v": "offer", "pad": 1.0,
-   "p": {"kicker": "DONE FOR YOU", "title_a": "LinkedIn", "title_b": "makeover.", "price": "₹999", "price_alt": "$49 outside India", "price_at": 0.4,
-         "items": ["Headline + About rewrite", "Experience with results", "Keywords recruiters search", "Delivered in 48 hours"], "items_at": 0.9}},
-  {"vo": "DM us MAKEOVER to get started.", "tts": "D.M. us, makeover, to get started.", "v": "big", "pad": 1.4,
-   "p": {"kicker": "TAP MESSAGE · SEND", "lines": ["DM us", "\"MAKEOVER\""], "colors": [[245,242,240],[255,61,139]], "size": 130}}
+  {
+   "vo": "A recruiter searches for your exact role. You're not in the results.",
+   "v": "search",
+   "pad": 0.4,
+   "p": {
+    "kicker": "A RECRUITER SEARCHES",
+    "query": "Backend Engineer Java AWS",
+    "results": [
+     [
+      "Priya S.",
+      "Backend Engineer · Java · AWS"
+     ],
+     [
+      "Daniel M.",
+      "Java Developer · Spring · AWS"
+     ],
+     [
+      "Arjun R.",
+      "Backend Engineer · Microservices"
+     ]
+    ],
+    "badge": "You're not here.",
+    "badge_at": 2.6
+   }
+  },
+  {
+   "vo": "Here's why. A generic headline, an empty About, and none of the keywords they searched for.",
+   "v": "profile",
+   "pad": 0.3,
+   "p": {
+    "kicker": "HERE'S WHY",
+    "name": "Your Profile",
+    "headline": "Software Engineer at XYZ",
+    "strike_at": 1.6,
+    "about_before": "(empty)",
+    "keywords": [
+     "Java",
+     "AWS",
+     "Microservices",
+     "Spring Boot"
+    ],
+    "badge": "Generic",
+    "badge_at": 1.6
+   }
+  },
+  {
+   "vo": "We rewrite your headline, About and experience around the job you want.",
+   "v": "profile",
+   "pad": 0.9,
+   "p": {
+    "kicker": "AFTER THE MAKEOVER",
+    "name": "Your Profile",
+    "headline": "Software Engineer at XYZ",
+    "morph_at": 0.2,
+    "headline_after": "Backend Engineer · Java, AWS, Microservices · Scaled payments to 1M users",
+    "about_after": [
+     "I build Java + AWS backends that handle",
+     "real traffic. Recently: payments service",
+     "scaled to 1M users, 40% faster APIs."
+    ],
+    "keywords": [
+     "Java",
+     "AWS",
+     "Microservices",
+     "Spring Boot"
+    ],
+    "badge": "Keyword-ready",
+    "badge_at": 2.8
+   }
+  },
+  {
+   "vo": "So when recruiters search, you show up.",
+   "v": "search",
+   "pad": 0.6,
+   "p": {
+    "kicker": "SAME SEARCH, AFTER",
+    "query": "Backend Engineer Java AWS",
+    "results": [
+     [
+      "Priya S.",
+      "Backend Engineer · Java · AWS"
+     ],
+     [
+      "Daniel M.",
+      "Java Developer · Spring · AWS"
+     ]
+    ],
+    "you_index": 1,
+    "you_headline": "Backend Engineer · Java, AWS, Microservices",
+    "you_at": 1.2,
+    "badge": "Now you show up.",
+    "badge_ok": true,
+    "badge_at": 1.8
+   }
+  },
+  {
+   "vo": "LinkedIn makeover, done for you in 48 hours.",
+   "tts": "LinkedIn makeover. Done for you, in forty eight hours.",
+   "v": "offer",
+   "pad": 1.3,
+   "p": {
+    "kicker": "DONE FOR YOU",
+    "title_a": "LinkedIn",
+    "title_b": "makeover.",
+    "price": "$49",
+    "price_alt": "Special offer for India: ₹999",
+    "price_at": 0.4,
+    "items": [
+     "Headline + About rewrite",
+     "Experience with results",
+     "Keywords recruiters search",
+     "Delivered in 48 hours"
+    ],
+    "items_at": 1.4,
+    "price_old": "Agencies charge $199+"
+   }
+  },
+  {
+   "vo": "DM us MAKEOVER to get started.",
+   "tts": "D.M. us, makeover, to get started.",
+   "v": "big",
+   "pad": 1.4,
+   "p": {
+    "kicker": "TAP MESSAGE · SEND",
+    "lines": [
+     "DM us",
+     "\"MAKEOVER\""
+    ],
+    "colors": [
+     [
+      245,
+      242,
+      240
+     ],
+     [
+      255,
+      61,
+      139
+     ]
+    ],
+    "size": 130
+   }
+  }
  ]
 }

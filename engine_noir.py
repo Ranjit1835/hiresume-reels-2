@@ -371,12 +371,19 @@ def v_offer(im, d, t, dur, p):
     d.rounded_rectangle((x0 + 8, y0 + 14, x1 + 8, y0 + 1000), 30, fill=(0, 0, 0, 120))
     d.rounded_rectangle((x0, y0, x1, y0 + 986), 30, fill=CREAM + (int(255 * k0),))
     two_tone(d, (x0 + 50, y0 + 50), p["title_a"], p["title_b"], 86, t)
-    pk = eback(prog(t, p.get("price_at", .5), .4))
+    dy = 0
+    if p.get("price_old"):
+        ko = eo(prog(t, p.get("price_at", .5) - .3, .3)); fo = F("Inter-Bold.otf", 44)
+        d.text((x0 + 52, y0 + 262), p["price_old"], font=fo, fill=GREY + (int(255 * ko),))
+        so = eo(prog(t, p.get("price_at", .5), .35)); wo = d.textlength(p["price_old"], font=fo)
+        if so > 0: d.line((x0 + 48, y0 + 290, x0 + 52 + wo * so, y0 + 290), fill=PINK + (255,), width=6)
+        dy = 92
+    pk = eback(prog(t, p.get("price_at", .5) + (.4 if p.get("price_old") else 0), .4))
     if pk > 0:
-        fp = F("InterDisplay-Black.otf", 120); d.text((x0 + 50, y0 + 250), p["price"], font=fp, fill=PINK + (int(255 * clamp(pk)),))
-        if p.get("price_alt"): d.text((x0 + 56, y0 + 390), p["price_alt"], font=F("Inter-Bold.otf", 36), fill=GREY + (int(255 * clamp(pk)),))
+        fp = F("InterDisplay-Black.otf", 120); d.text((x0 + 50, y0 + 250 + dy), p["price"], font=fp, fill=PINK + (int(255 * clamp(pk)),))
+        if p.get("price_alt"): d.text((x0 + 56, y0 + 390 + dy), p["price_alt"], font=F("Inter-Bold.otf", 36), fill=INK + (int(255 * clamp(pk)),))
     for j, it in enumerate(p["items"]):
-        kk = eo(prog(t, p.get("items_at", 1.0) + j * .3, .3)); yy = y0 + 480 + j * 92
+        kk = eo(prog(t, p.get("items_at", 1.0) + j * .3, .3)); yy = y0 + 480 + dy + j * 92
         if kk <= 0: continue
         d.ellipse((x0 + 50, yy + 4, x0 + 98, yy + 52), fill=OK + (int(255 * kk),))
         d.line([(x0 + 62, yy + 28), (x0 + 72, yy + 40), (x0 + 88, yy + 16)], fill=(255, 255, 255, int(255 * kk)), width=6)
