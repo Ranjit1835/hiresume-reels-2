@@ -1,0 +1,5 @@
+# Channel log (newest last)
+| Date | Slot | Series day | Topic | File | Status |
+|---|---|---|---|---|---|
+| 2026-12-02 | 08:35 SWE | 01 | How DNS works | videos/2026-12-02-swe.mp4 | rendered (awaiting accounts) |
+| 2026-12-02 | 19:35 AI | 01 | Tokens | videos/2026-12-02-ai.mp4 | rendered (awaiting accounts) |
