@@ -225,7 +225,8 @@ def render(spec, out):
             n = sum(len(l if isinstance(l, str) else l[0]) for l in c["p"]["lines"])
             for j in range(0, n, 3): ev.append((bt["start"] + c["p"].get("start", .3) + j / c["p"].get("speed", 30), "tick", .3))
         if c["type"] in ("hero", "cta") and b.get("first", True): ev.append((bt["start"] + .1, "impact", .5))
-    vt = vt + sfx.render(ev, len(vt) / sr)[:len(vt)] * .45; vt = vt / max(1., np.max(np.abs(vt)) / .97)
+    fx = sfx.render(ev, len(vt) / sr)[:len(vt)]; fx = np.pad(fx, (0, len(vt) - len(fx)))  # sfx can be 1 sample short (rounding)
+    vt = vt + fx * .45; vt = vt / max(1., np.max(np.abs(vt)) / .97)
     wav = out + ".wav"; sf.write(wav, vt.astype(np.float32), sr)
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                            "-i", wav, "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
