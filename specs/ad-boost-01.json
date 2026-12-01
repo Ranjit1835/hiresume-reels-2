@@ -125,7 +125,7 @@
    "vo": "Get your free ATS score at hiresume.in",
    "tts": "Get your free A.T.S. score, at hire resume dot in.",
    "v": "cta",
-   "pad": 0.8,
+   "pad": 0.4,
    "p": {
     "kicker": "IT TAKES ONE UPLOAD",
     "lines": [
@@ -147,6 +147,38 @@
     "sub": "hiresume.in",
     "from": 42,
     "to": 88
+   }
+  },
+  {
+   "vo": "Want it done for you? DM us MAKEOVER for a LinkedIn profile makeover.",
+   "tts": "Want it done for you? D.M. us, makeover. For a LinkedIn profile makeover.",
+   "v": "big",
+   "pad": 1.2,
+   "p": {
+    "kicker": "DONE FOR YOU",
+    "lines": [
+     "LinkedIn",
+     "makeover?",
+     "DM \"MAKEOVER\""
+    ],
+    "colors": [
+     [
+      245,
+      242,
+      240
+     ],
+     [
+      245,
+      242,
+      240
+     ],
+     [
+      255,
+      61,
+      139
+     ]
+    ],
+    "size": 100
    }
   }
  ],
