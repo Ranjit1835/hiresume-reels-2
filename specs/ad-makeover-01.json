@@ -1,0 +1,23 @@
+{
+ "handle": "@hiresume.ai",
+ "voice": "am_michael",
+ "speed": 1.08,
+ "music_seed": 11,
+ "bpm": 100,
+ "captions": false,
+ "beats": [
+  {"vo": "You could be losing interviews before you even apply.", "v": "big", "pad": 0.2,
+   "p": {"kicker": "BEFORE YOU APPLY AGAIN", "lines": ["Losing", "interviews", "before you apply?"], "colors": [[245,242,240],[245,242,240],[255,61,139]], "size": 118}},
+  {"vo": "Your LinkedIn profile might be why.", "v": "slam", "pad": 0.3,
+   "p": {"kicker": "THE REASON MIGHT BE YOUR", "word": "LinkedIn", "size": 190, "color": [255,61,139]}},
+  {"vo": "A generic headline. An empty About section. None of the keywords recruiters search for.", "v": "guide_list", "pad": 0.4,
+   "p": {"title_a": "What recruiters", "title_b": "skip.", "header": "LINKEDIN CHECK", "items": ["Generic headline", "Empty About section", "Missing search keywords"]}},
+  {"vo": "We rewrite it around the job you want.", "v": "step_rewrite", "pad": 1.6,
+   "p": {"n": 1, "of": 1, "header": "LINKEDIN HEADLINE", "title_a": "Before", "title_b": "→ after.", "before": "Software Engineer at XYZ",
+         "after": "Backend Engineer · Java, AWS · Scaled payments to 1M users"}},
+  {"vo": "Headline, About, experience, and keywords. Done for you in 48 hours.", "tts": "Headline. About. Experience. And keywords. Done for you, in forty eight hours.", "v": "guide_list", "pad": 0.4,
+   "p": {"title_a": "LinkedIn", "title_b": "makeover.", "header": "DONE FOR YOU", "items": ["Headline + About rewrite", "Experience with results", "Keywords recruiters search"]}},
+  {"vo": "DM us MAKEOVER to get started.", "tts": "D.M. us, makeover, to get started.", "v": "big", "pad": 1.4,
+   "p": {"kicker": "DONE IN 48 HOURS", "lines": ["DM us", "\"MAKEOVER\""], "colors": [[245,242,240],[255,61,139]], "size": 130}}
+ ]
+}
