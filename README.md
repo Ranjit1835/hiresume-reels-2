@@ -25,7 +25,7 @@ Set "header" on step cards to a short uppercase topic label. Pattern that works:
 
 ## Posting schedule (global audience)
 - Main REEL: 00:35 IST on the target date (≈ US East 2 PM, UK 7 PM).
-- TRIAL_REEL (non-followers only, different topic): 18:30 IST same date (≈ US East 8 AM, UK 1 PM, Gulf 5 PM). Files: specs/DATE-trial.json, videos/DATE-trial.mp4; posted.md row with "(trial)".
+- SECOND REEL (normal REEL, NOT a trial reel — hiresume.ai is below Instagram's follower requirement for Trial Reels; Instagram rejected one on 2026-12-01), different topic: 18:30 IST same date (≈ US East 8 AM, UK 1 PM, Gulf 5 PM). Files: specs/DATE-trial.json, videos/DATE-trial.mp4; posted.md row with "(trial)".
 - Never overwrite an mp4 Metricool already fetched; if re-rendering, use a new filename (e.g. -v2) because raw.githubusercontent caches.
 
 ## Hooks (both channels)
