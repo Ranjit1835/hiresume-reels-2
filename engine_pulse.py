@@ -7,7 +7,7 @@ Usage: python3 engine_pulse.py spec.json out.mp4
 Spec: {"handle": "hiresume.in", "label": "FOR JOB SEEKERS", "voice": "am_michael", "speed": 1.08, "music_seed": 5,
        "captions": false,
        "beats": [{"vo": "...", "tts": "...", "v": "<visual>", "bg": "dark|light|violet|pink", "p": {...}, "pad": 0.1, "min": 0.9}]}
-Visuals: hook, word, counter, rows, chat, shortlist, strike, stack, end   (see docstrings below)
+Visuals: hook, word, counter, rows, chat, shortlist, strike, stack, end, fixnow (urgent closing card)   (see docstrings below)
 Music/SFX levels and hook_offset/tail behave exactly like engine_noir.py.
 """
 import json, sys, subprocess, os, re
@@ -284,8 +284,60 @@ def v_end(im, d, t, dur, p, th):
         g.putalpha(m); im.alpha_composite(g, (int(W / 2 - bw / 2), by))
         text(im, d, (W / 2, by + 24), p["button"], fb, WHITE, clamp(c), 0, center=True)
 
+def cue(p, word, after=-1, default=1.0):
+    """start time (s, beat-relative) of the first VO word matching `word` after word index `after`"""
+    ws, words = p.get("_ws", []), p.get("_words", [])
+    for i, w in enumerate(words):
+        if i > after and re.sub(r"\W", "", w).lower() == word.lower(): return ws[i], i
+    return default, after
+
+def v_fixnow(im, d, t, dur, p, th):
+    """Urgent closing card. label (mono), line_a ('Fix your resume'), line_b ('now.'), checks: [[cue_word, text], ...]
+    (each check pops in when the VO says cue_word), button, wordmark. Stopwatch hand spins; button pulses."""
+    white = th[3] != "grad"; fg = th[2]
+    # stopwatch
+    cx, cy, r = W / 2, 360, 54; a = eo(prog(t, 0, .25))
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=tuple(fg[:3]) + (int(255 * a),), width=8)
+    d.rounded_rectangle((cx - 16, cy - r - 26, cx + 16, cy - r - 8), 6, fill=tuple(fg[:3]) + (int(255 * a),))
+    ang = t * 2 * np.pi * (.6 + .5 * t)
+    d.line((cx, cy, cx + (r - 16) * np.sin(ang), cy - (r - 16) * np.cos(ang)), fill=tuple(fg[:3]) + (int(255 * a),), width=8)
+    d.ellipse((cx - 8, cy - 8, cx + 8, cy + 8), fill=tuple(fg[:3]) + (int(255 * a),))
+    if p.get("label"): mono(d, (W / 2, 450), p["label"], 22, fg if white else VIO, 255 * a, 5, center=True)
+    k = eo(prog(t, 0, .3)); f1 = F("InterDisplay-ExtraBold.otf", fit(d, p.get("line_a", "Fix your resume"), "InterDisplay-ExtraBold.otf", 104, 920))
+    text(im, d, (W / 2, 510 + 20 * (1 - k)), p.get("line_a", "Fix your resume"), f1, fg, k, -3, center=True)
+    t_now, _ = cue(p, p.get("now_cue", "now"), default=.5)
+    kn = eback(prog(t, t_now - .05, .3))
+    if kn > 0:
+        pulse = 1 + .03 * np.sin(max(0, t - t_now - .4) * 2 * np.pi * 2.2) if t > t_now + .4 else 1
+        sz = 230 * (.8 + .2 * kn) * pulse; f2 = F("InterDisplay-Black.otf", sz)
+        text(im, d, (W / 2, 735 - sz / 2), p.get("line_b", "now."), f2, acc(th) if not white else fg, clamp(kn), -sz * .04, center=True)
+    after = -1; y = 980
+    for j, (cw, ctext) in enumerate(p.get("checks", [])):
+        tc, after = cue(p, cw, after, default=1.2 + j * 1.2)
+        kc = eback(prog(t, tc - .05, .3))
+        if kc > 0:
+            ac = clamp(kc); f = F("Inter-Bold.otf", 38); w = tlen(d, ctext, f, 0) + 150; x0 = W / 2 - w / 2; yy = y + j * 112
+            d.rounded_rectangle((x0, yy, x0 + w, yy + 92), 46, fill=(255, 255, 255, int(255 * ac)))
+            d.ellipse((x0 + 22, yy + 20, x0 + 74, yy + 72), fill=OK + (int(255 * ac),))
+            d.line((x0 + 35, yy + 47, x0 + 45, yy + 58, x0 + 62, yy + 35), fill=(255, 255, 255, int(255 * ac)), width=6)
+            text(im, d, (x0 + 96, yy + 22), ctext, f, INK, ac, 0)
+    tb = p.get("button_at", max(1.0, dur - 1.6))
+    c = eback(prog(t, tb, .3))
+    if c > 0 and p.get("button"):
+        pulse = 1 + .05 * max(0, np.sin(max(0, t - tb - .3) * 2 * np.pi * 2.5))
+        fb = F("Inter-ExtraBold.otf", 46 * pulse); bw = (tlen(d, p["button"], fb, 0) + 130); bh = 112 * pulse; by = 1250 - bh / 2 + 56
+        if white:
+            d.rounded_rectangle((W / 2 - bw / 2, by, W / 2 + bw / 2, by + bh), bh / 2, fill=(255, 255, 255, int(255 * clamp(c))))
+            text(im, d, (W / 2, by + bh / 2 - 30 * pulse), p["button"], fb, PINK, clamp(c), 0, center=True)
+        else:
+            g = grad_strip(int(bw), int(bh)).copy(); m = Image.new("L", (int(bw), int(bh)), 0)
+            ImageDraw.Draw(m).rounded_rectangle((0, 0, int(bw) - 1, int(bh) - 1), int(bh / 2), fill=int(255 * clamp(c)))
+            g.putalpha(m); im.alpha_composite(g, (int(W / 2 - bw / 2), int(by)))
+            text(im, d, (W / 2, by + bh / 2 - 30 * pulse), p["button"], fb, WHITE, clamp(c), 0, center=True)
+        text(im, d, (W / 2, 1400), p.get("wordmark", "hiresume.in"), F("Inter-ExtraBold.otf", 40), fg if white else "grad", clamp(c), -1, center=True)
+
 VIS = dict(hook=v_hook, word=v_word, counter=v_counter, rows=v_rows, chat=v_chat, shortlist=v_shortlist,
-           strike=v_strike, stack=v_stack, end=v_end)
+           strike=v_strike, stack=v_stack, end=v_end, fixnow=v_fixnow)
 
 # ---------- glitch cut ----------
 def glitch(layer, amt, seed):
@@ -326,10 +378,28 @@ def sfx_events(beats):
             for j in range(len(p.get("msgs", []))): ev.append((s + .4 + j * .3, "pop", .6, {"freq": 900 + 150 * j}))
             if p.get("badge"): ev.append((s + .5 + len(p["msgs"]) * .3, "ding", .7))
         elif v == "strike": ev += [(s + .45, "swish", 1.0), (s + .9, "pop", .7, {"freq": 1250})]
-        elif v == "stack":
+        if i + 1 < len(beats) and beats[i + 1]["b"]["v"] == "fixnow":
+            tt = .2
+            while tt < bt["dur"]: ev.append((s + tt, "clock", .55, {"freq": 1900 if int(tt / .5) % 2 == 0 else 1300})); tt += .5
+        if v == "stack":
             stp = p.get("step", min(.45, bt["dur"] * .7 / max(1, len(p.get("lines", [])))))
             for j in range(len(p.get("lines", []))): ev.append((s + j * stp, "impact" if j == 0 else "pop", .55, {} if j == 0 else {"freq": 900 + 100 * j}))
         elif v == "end": ev += [(s - .6, "riser", .8), (s + .05, "impact", .8), (s + .85, "ding", 1.0)]
+        elif v == "fixnow":
+            pp = dict(p, _ws=[w - s for w in bt["ws"]], _words=bt["words"]); dur = bt["dur"]
+            # clock that speeds up for the whole card (hurry-up feel) + heartbeat underneath
+            tt, j, iv = 0.0, 0, .45
+            while tt < dur - .5:
+                ev.append((s + tt, "clock", .9, {"freq": 1900 if j % 2 == 0 else 1300})); j += 1
+                iv = max(.13, iv * .93); tt += iv
+            hb = .1
+            while hb < dur - .9: ev.append((s + hb, "heartbeat", .7)); hb += max(.42, .75 - hb * .06)
+            tn, _ = cue(pp, p.get("now_cue", "now"), default=.5); ev.append((s + tn, "impact", 1.0))
+            after = -1
+            for k2, (cw, _) in enumerate(p.get("checks", [])):
+                tc, after = cue(pp, cw, after, default=1.2 + k2 * 1.2); ev += [(s + tc, "pop", .8, {"freq": 1200 + 150 * k2}), (s + tc + .05, "swish", .5)]
+            tb = p.get("button_at", max(1.0, dur - 1.6))
+            ev += [(s + tb - .7, "riser", 1.0), (s + tb, "impact", .9), (s + tb + .05, "ding", 1.0)]
     return ev
 
 def main(spec_path, out):
@@ -373,7 +443,8 @@ def main(spec_path, out):
         tl = tg - bt["start"]
         if bi == 0: tl += spec.get("hook_offset", 0.9) + bt["b"].get("hook_extra", 0)
         layer = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(layer)
-        VIS[bt["b"]["v"]](layer, ld, tl, bt["dur"], bt["b"].get("p", {}), th)
+        pp = dict(bt["b"].get("p", {}), _ws=[w - bt["start"] for w in bt["ws"]], _words=bt["words"])
+        VIS[bt["b"]["v"]](layer, ld, tl, bt["dur"], pp, th)
         if bi > 0 and spec.get("glitch", True): layer = glitch(layer, 1 - prog(tg - bt["start"], 0, .16), fi)
         im.alpha_composite(layer)
         cl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(cl)

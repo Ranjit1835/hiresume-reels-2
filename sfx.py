@@ -43,7 +43,20 @@ def riser(sec=0.8):
     n = np.convolve(n, np.ones(6) / 6, mode="same")
     return 0.3 * n * (t / sec) ** 2
 
-BANK = dict(whoosh=whoosh, impact=impact, pop=pop, tick=tick, swish=swish, ding=ding, riser=riser)
+def clock(freq=1800, sec=0.06):
+    """woody clock tick (tick = high freq, tock = lower)"""
+    t = _t(sec); n = _rng.standard_normal(len(t)) * np.exp(-t * 400) * .5
+    return 0.5 * (np.sin(2 * np.pi * freq * t) * np.exp(-t * 120) + n)
+
+def heartbeat(sec=0.42):
+    """low double thump for tension"""
+    t = _t(sec); out = np.zeros_like(t)
+    for t0, a in ((0, 1), (.16, .7)):
+        tt = np.clip(t - t0, 0, None)
+        out += a * (t >= t0) * np.sin(2 * np.pi * 55 * tt) * np.exp(-tt * 18)
+    return 0.8 * out
+
+BANK = dict(whoosh=whoosh, impact=impact, pop=pop, tick=tick, swish=swish, ding=ding, riser=riser, clock=clock, heartbeat=heartbeat)
 
 def render(events, total_sec):
     """events: list of (time_sec, name, gain[, kwargs])"""

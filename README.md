@@ -28,10 +28,13 @@ Look: every beat gets its own full-screen background (`"bg"`: dark / light / vio
 centered type; violet→pink gradient accent; glitch-slice cut into every beat; no captions (the on-screen words carry it); VO stays on.
 Story arc that works: rolling counter or one-line hook (fully formed on frame 0 — set `"hook_extra": 1.6` on a counter hook) → 3–4 one-word "VERB." beats with a timestamp `sub` (APPLIED. 9:02 AM …), `"min": 0.8` each →
 product-UI proof card (rows/chat/shortlist, `"sample": true` puts a SAMPLE DATA tag on illustrative data) → light-bg reframe hook → violet/pink 3-step `rows` card ("01  …") → strike (old way → new way) →
-stack (4 short lines alternating white/accent) → end card (light bg).
+stack (4 short lines alternating white/accent) → **fixnow** closing card (pink bg).
 Visuals (params in engine_pulse.py docstrings): hook, word, counter, rows, chat, shortlist, strike, stack, end.
 Text limits: word ≤ ~12 chars (auto-fits), row labels ≤ ~28 chars, stack lines ≤ ~16 chars, chat bubbles ≤ ~60 chars. 9–12 beats, 20–30 s.
-End card: button text "Check my resume  →", line_a/line_b about the FREE ATS score; never say the fix is free.
+CLOSING CARD (Ranjith, 2026-12-03): always end with `"v": "fixnow"`, `"bg": "pink"`, `"pad": 1.5`, `"speed": 1.15`, VO "Fix your resume now. No subscriptions, we hate them. Not even a sign-up required."
+(tts "Fix your resume, now! No subscriptions. We hate them. Not even a sign-up required."), p: label "BEFORE YOUR NEXT APPLICATION", line_a "Fix your resume", line_b "now.",
+checks [["No", "No subscriptions. We hate them."], ["Not", "Not even a sign-up required."]] (each pops in when the VO says its cue word), button "Fix my resume  →", wordmark "hiresume.in".
+It carries the hurry-up feel: a clock that speeds up (starts softly on the beat before), heartbeat, impact on "now.", pops per check, riser + impact + ding on the pulsing button. Never say the fix is free.
 
 ## Rules
 - Facts must be accurate; no invented stats. Product claims: ATS score is FREE; resume fix is PAID (never say fix is free).

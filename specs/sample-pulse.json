@@ -178,18 +178,28 @@
    }
   },
   {
-   "vo": "Check your ATS score free at hiresume.in.",
-   "tts": "Check your A.T.S. score free, at hire resume dot in.",
-   "v": "end",
-   "bg": "light",
-   "pad": 0.6,
+   "vo": "Fix your resume now. No subscriptions, we hate them. Not even a sign-up required.",
+   "tts": "Fix your resume, now! No subscriptions. We hate them. Not even a sign-up required.",
+   "v": "fixnow",
+   "bg": "pink",
+   "pad": 1.5,
+   "speed": 1.15,
    "p": {
-    "wordmark": "hiresume.in",
-    "tagline": "Resumes that get past the scan.",
-    "label": "FREE ATS SCORE",
-    "line_a": "See your match score",
-    "line_b": "before you apply.",
-    "button": "Check my resume  \u2192"
+    "label": "BEFORE YOUR NEXT APPLICATION",
+    "line_a": "Fix your resume",
+    "line_b": "now.",
+    "checks": [
+     [
+      "No",
+      "No subscriptions. We hate them."
+     ],
+     [
+      "Not",
+      "Not even a sign-up required."
+     ]
+    ],
+    "button": "Fix my resume  \u2192",
+    "wordmark": "hiresume.in"
    }
   }
  ]
