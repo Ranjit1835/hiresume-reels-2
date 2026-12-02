@@ -1,0 +1,27 @@
+{
+ "handle": "@hiresume.ai",
+ "voice": "am_michael",
+ "speed": 1.08,
+ "music_seed": 7,
+ "bpm": 100,
+ "beats": [
+  {"vo": "Resume too long? Cut these 3 things before you apply.", "v": "big",
+   "p": {"kicker": "RESUME TOO LONG?", "lines": ["Too long?", "Cut these", "3 things."], "colors": [[245,242,240],[245,242,240],[255,61,139]], "size": 150}},
+  {"vo": "Three pages.", "v": "slam", "p": {"kicker": "PAGE COUNT", "word": "Three", "size": 190}},
+  {"vo": "A wall of text.", "v": "slam", "p": {"kicker": "A WALL OF", "word": "Text", "size": 190}},
+  {"vo": "Then skipped.", "v": "slam", "p": {"kicker": "THEN", "word": "Skipped", "size": 190}},
+  {"vo": "Aim for one page early on. Two at most with experience.", "v": "guide_list", "pad": 0.5,
+   "p": {"title_a": "Cut it to", "title_b": "fit.", "items": ["Shrink old roles", "Keep your best bullets", "Delete the extras"], "header": "RESUME LENGTH"}},
+  {"vo": "One. Shrink old, unrelated roles to one line.", "v": "step_rewrite", "pad": 1.1,
+   "p": {"n": 1, "of": 3, "title_a": "Shrink", "title_b": "old roles.", "header": "RESUME LENGTH", "label_a": "FULL DETAIL", "label_b": "ONE LINE",
+         "before": "Cashier: handled cash, stocked shelves, opened store", "after": "Earlier roles: retail and customer service"}},
+  {"vo": "Two. Keep three to five bullets per role, best first.", "v": "step_rewrite", "pad": 1.1,
+   "p": {"n": 2, "of": 3, "title_a": "Keep your", "title_b": "best bullets.", "header": "RESUME LENGTH", "label_a": "BLOATED", "label_b": "FOCUSED",
+         "before": "10 bullets per job, all routine duties", "after": "3 to 5 bullets, biggest results first"}},
+  {"vo": "Three. Delete what they don't need.", "v": "step_rewrite", "pad": 1.1,
+   "p": {"n": 3, "of": 3, "title_a": "Delete the", "title_b": "extras.", "header": "RESUME LENGTH", "label_a": "FILLER", "label_b": "KEEP",
+         "before": "References available upon request", "after": "Name, email, phone, city, LinkedIn"}},
+  {"vo": "Check your ATS score free. Link in bio.", "tts": "Check your A.T.S. score, free. Link in bio.", "v": "cta",
+   "p": {"lines": ["Check yours", "free."], "colors": [[245,242,240],[255,61,139]], "sub": "hiresume.in · link in bio", "from": 39, "to": 85}}
+ ]
+}

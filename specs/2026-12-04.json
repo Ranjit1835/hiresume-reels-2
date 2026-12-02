@@ -1,0 +1,26 @@
+{
+ "handle": "@hiresume.ai",
+ "voice": "am_michael",
+ "speed": 1.08,
+ "music_seed": 4,
+ "bpm": 100,
+ "beats": [
+  {"vo": "Your top 3 resume lines decide if they keep reading.", "v": "big",
+   "p": {"kicker": "YOUR RESUME SUMMARY", "lines": ["Your top", "3 lines", "decide it."], "colors": [[245,242,240],[245,242,240],[255,61,139]], "size": 150}},
+  {"vo": "Too vague.", "v": "slam", "p": {"kicker": "TOO", "word": "Vague", "size": 190}},
+  {"vo": "All buzzwords.", "v": "slam", "p": {"kicker": "ALL", "word": "Buzzwords", "size": 180}},
+  {"vo": "No target role.", "v": "slam", "p": {"kicker": "NO TARGET", "word": "Role", "size": 190}},
+  {"vo": "Here's how to write a summary that works.", "v": "guide_list", "pad": 0.5,
+   "p": {"title_a": "Fix your", "title_b": "summary.", "items": ["Cut the buzzwords", "Add one real result", "Mirror their title"], "header": "RESUME SUMMARY"}},
+  {"vo": "One. Cut the buzzwords. Say what you do.", "v": "step_rewrite", "pad": 1.1,
+   "p": {"n": 1, "of": 3, "title_a": "Cut the", "title_b": "buzzwords.", "header": "RESUME SUMMARY", "label_a": "BUZZWORDS", "label_b": "CLEAR",
+         "before": "Hardworking, passionate team player", "after": "Product designer, 6 years in B2B software"}},
+  {"vo": "Two. Swap claims for one real result.", "v": "step_rewrite", "pad": 1.1,
+   "p": {"n": 2, "of": 3, "title_a": "Add one", "title_b": "real result.", "header": "RESUME SUMMARY", "label_a": "CLAIM", "label_b": "PROOF",
+         "before": "Proven track record of success", "after": "Redesigned checkout, lifting sign-ups 18%"}},
+  {"vo": "Three. Use the job title they posted.", "v": "step_title",
+   "p": {"n": 3, "of": 3, "title_a": "Mirror", "title_b": "their title.", "header": "RESUME SUMMARY", "jd": "UX Designer", "bad": "Pixel Wizard"}},
+  {"vo": "Check your ATS score free. Link in bio.", "tts": "Check your A.T.S. score, free. Link in bio.", "v": "cta",
+   "p": {"lines": ["Check yours", "free."], "colors": [[245,242,240],[255,61,139]], "sub": "hiresume.in · link in bio", "from": 41, "to": 86}}
+ ]
+}
