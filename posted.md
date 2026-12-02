@@ -9,3 +9,4 @@
 | 2026-12-03 (trial) | Skills section fix: use their hard skills, cut the fluff, prove it in bullets | noir: big, slam x3, phone_ats, guide_list, step_keywords, step_rewrite x2, cta |
 | 2026-12-04 | Resume summary: cut the buzzwords, add one real result, mirror their job title | noir: big, slam x3, guide_list, step_rewrite x2, step_title, cta |
 | 2026-12-04 (second) | Resume length: shrink old roles, keep 3-5 best bullets, delete the extras | noir: big, slam x3, guide_list, step_rewrite x3, cta |
+| 2026-12-03 (extra) | Tailoring per job: mirror their title, use their exact keywords, lead with relevant wins (sample-pulse-v3, posted manually) | pulse: inbox, word x4, rows, hook, rows, strike, stack, fixnow |
