@@ -7,7 +7,7 @@ Usage: python3 engine_pulse.py spec.json out.mp4
 Spec: {"handle": "hiresume.in", "label": "FOR JOB SEEKERS", "voice": "am_michael", "speed": 1.08, "music_seed": 5,
        "captions": false,
        "beats": [{"vo": "...", "tts": "...", "v": "<visual>", "bg": "dark|light|violet|pink", "p": {...}, "pad": 0.1, "min": 0.9}]}
-Visuals: hook, word, counter, rows, chat, shortlist, strike, stack, end, fixnow (urgent closing card)   (see docstrings below)
+Visuals: inbox (scroll-stopping hook), hook, word, counter, rows, chat, shortlist, strike, stack, end, fixnow (urgent closing card)   (see docstrings below)
 Music/SFX levels and hook_offset/tail behave exactly like engine_noir.py.
 """
 import json, sys, subprocess, os, re
@@ -336,8 +336,48 @@ def v_fixnow(im, d, t, dur, p, th):
             text(im, d, (W / 2, by + bh / 2 - 30 * pulse), p["button"], fb, WHITE, clamp(c), 0, center=True)
         text(im, d, (W / 2, 1400), p.get("wordmark", "hiresume.in"), F("Inter-ExtraBold.otf", 40), fg if white else "grad", clamp(c), -1, center=True)
 
+INBOX_ROWS = [["Talent Team", "Unfortunately, we've decided to move…"], ["Recruiting", "Thank you for applying. After careful…"],
+              ["Careers", "We regret to inform you that…"], ["Hiring Team", "We've chosen other candidates whose…"],
+              ["HR Department", "Your application was not selected…"], ["People Team", "Unfortunately, the position has…"]]
+AV = [(139, 92, 246), (255, 61, 139), (56, 189, 248), (34, 197, 120), (251, 146, 60), (236, 72, 153)]
+
+def v_inbox(im, d, t, dur, p, th):
+    """Scroll-stopping hook: rejection emails keep landing in an inbox (newest slides in on top) while a counter climbs.
+    title ('REJECTED.'), kicker (mono), count_from, count_label, every (s between emails), rows: [[sender, subject]]"""
+    every = p.get("every", .17); rows = p.get("rows", INBOX_ROWS)
+    n = int(t / every) + 1; frac = eo((t % every) / (every * .7))
+    # title + live counter
+    if p.get("kicker"): mono(d, (W / 2, 250), p["kicker"], 22, PINK, 255, 5, center=True)
+    f = F("InterDisplay-Black.otf", fit(d, p.get("title", "REJECTED."), "InterDisplay-Black.otf", 176, 940, -.035))
+    bump = 1 + .05 * (1 - frac)
+    fb = F("InterDisplay-Black.otf", f.size * bump)
+    text(im, d, (W / 2, 290 - (fb.size - f.size) / 2), p.get("title", "REJECTED."), fb, "grad", 1, -fb.size * .035, center=True)
+    cnt = p.get("count_from", 30) + n
+    lab = f"{cnt} {p.get('count_label', 'REJECTION EMAILS')}"
+    fl = F("Inter-ExtraBold.otf", 40); w = tlen(d, lab, fl, 0) + 70
+    d.rounded_rectangle((W / 2 - w / 2, 500, W / 2 + w / 2, 572), 36, fill=PINK + (255,))
+    text(im, d, (W / 2, 513), lab, fl, WHITE, 1, 0, center=True)
+    # inbox list, newest on top
+    x0, x1, top, rh, gap = 90, W - 90, 620, 124, 14
+    for j in range(min(n, 7)):
+        idx = n - 1 - j; r = rows[idx % len(rows)]
+        y = top if j == 0 else top + (j - (1 - frac)) * (rh + gap)
+        a = frac if j == 0 else 1
+        if y + rh > 1500: a *= clamp((1500 - y) / rh)
+        if a <= 0: continue
+        sc = .94 + .06 * frac if j == 0 else 1
+        cx = W / 2; hw = (x1 - x0) / 2 * sc
+        d.rounded_rectangle((cx - hw, y, cx + hw, y + rh), 24, fill=(255, 255, 255, int(255 * a)))
+        col = AV[idx % len(AV)]
+        d.ellipse((cx - hw + 26, y + 30, cx - hw + 90, y + 94), fill=col + (int(255 * a),))
+        text(im, d, (cx - hw + 58, y + 46), r[0][0], F("Inter-ExtraBold.otf", 30), WHITE, a, 0, center=True)
+        text(im, d, (cx - hw + 112, y + 24), r[0], F("Inter-ExtraBold.otf", 32), INK, a, 0)
+        text(im, d, (cx - hw + 112, y + 70), r[1], F("Inter-Medium.otf", 27), (110, 104, 130), a, 0)
+        mono(d, (cx + hw - 110, y + 30), "NOW", 20, PINK, 255 * a, 3)
+        d.ellipse((cx + hw - 44, y + 34, cx + hw - 28, y + 50), fill=PINK + (int(255 * a),))
+
 VIS = dict(hook=v_hook, word=v_word, counter=v_counter, rows=v_rows, chat=v_chat, shortlist=v_shortlist,
-           strike=v_strike, stack=v_stack, end=v_end, fixnow=v_fixnow)
+           strike=v_strike, stack=v_stack, end=v_end, fixnow=v_fixnow, inbox=v_inbox)
 
 # ---------- glitch cut ----------
 def glitch(layer, amt, seed):
@@ -358,10 +398,21 @@ def caption(d, words, idx, th):
     for i, w in enumerate(chunk):
         d.text((x, 1480), w, font=f, fill=(PINK if cs + i == idx else th[2]) + (255,)); x += ws[i] + sp
 
+HOOK_OFFSET = 0.9
+
 def sfx_events(beats):
     ev = []
     for i, bt in enumerate(beats):
         s, v, p = bt["start"], bt["b"]["v"], bt["b"].get("p", {})
+        if v == "inbox":
+            off = (HOOK_OFFSET + bt["b"].get("hook_extra", 0)) if i == 0 else 0
+            ev.append((s, "impact", 1.0))
+            k, every = 1, p.get("every", .17)
+            while k * every - off < bt["dur"]:
+                tt = k * every - off
+                if tt >= 0: ev += [(s + tt, "pop", .7, {"freq": 1500}), (s + tt + .05, "pop", .5, {"freq": 2100})]
+                k += 1
+            continue
         if i > 0: ev.append((s - .1, "whoosh", .6))
         if v == "word": ev.append((s, "impact", .9))
         elif v == "hook":
@@ -405,6 +456,7 @@ def sfx_events(beats):
 def main(spec_path, out):
     from kokoro_onnx import Kokoro
     spec = json.load(open(spec_path))
+    global HOOK_OFFSET; HOOK_OFFSET = spec.get("hook_offset", 0.9)
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from music import make_track, duck_mix
     k = Kokoro(os.path.join(TTS_DIR, "kokoro.onnx"), os.path.join(TTS_DIR, "voices.bin"))

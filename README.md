@@ -26,7 +26,9 @@ python3 engine_pulse.py specs/YYYY-MM-DD.json videos/YYYY-MM-DD-pulse.mp4
 Reference spec: specs/sample-pulse.json (tailoring per job; sample only, never posted).
 Look: every beat gets its own full-screen background (`"bg"`: dark / light / violet / pink) and colours alternate beat to beat; segmented story bar + hiresume.in wordmark + mono label on top;
 centered type; violet→pink gradient accent; glitch-slice cut into every beat; no captions (the on-screen words carry it); VO stays on.
-Story arc that works: rolling counter or one-line hook (fully formed on frame 0 — set `"hook_extra": 1.6` on a counter hook) → 3–4 one-word "VERB." beats with a timestamp `sub` (APPLIED. 9:02 AM …), `"min": 0.8` each →
+HOOK RULE (Ranjith, 2026-12-03: "hook must stop the scroll", the old counter hook was too slow): beat 1 is ALWAYS `"v": "inbox"` — rejection emails keep landing in an inbox with a ping each (~6 per second) and a climbing pink counter, impact hit on frame 0, fully formed on frame 0.
+Use `"speed": 1.15`, `"hook_extra": 0.2`, `"sample": true`, VO max ~10 words / under 3 s (e.g. "Rejected again? It's not you. It's your resume."). Adapt `title` (≤ 10 chars: REJECTED. / GHOSTED. / NO REPLY.), `kicker`, `count_label` and optional `rows` ([[sender, subject ≤ 40 chars]], generic senders only, never real company names) to the topic.
+Story arc that works: inbox hook → 3–4 one-word "VERB." beats with a timestamp `sub` (APPLIED. 9:02 AM …), `"min": 0.8` each →
 product-UI proof card (rows/chat/shortlist, `"sample": true` puts a SAMPLE DATA tag on illustrative data) → light-bg reframe hook → violet/pink 3-step `rows` card ("01  …") → strike (old way → new way) →
 stack (4 short lines alternating white/accent) → **fixnow** closing card (pink bg).
 Visuals (params in engine_pulse.py docstrings): hook, word, counter, rows, chat, shortlist, strike, stack, end.

@@ -7,22 +7,20 @@
  "bpm": 100,
  "beats": [
   {
-   "vo": "A hundred and twenty applications. Still no replies?",
-   "v": "counter",
+   "vo": "Rejected again? It's not you. It's your resume.",
+   "v": "inbox",
    "bg": "dark",
-   "pad": 0.2,
+   "speed": 1.15,
+   "pad": 0.1,
+   "hook_extra": 0.2,
    "p": {
-    "caption": "Applications you sent",
-    "from": 0,
-    "to": 120,
-    "after": [
-     "Still no",
-     "replies?"
-    ],
-    "after_at": 1.4,
+    "kicker": "YOUR INBOX · THIS WEEK",
+    "title": "REJECTED.",
+    "count_from": 40,
+    "count_label": "REJECTION EMAILS",
+    "every": 0.17,
     "sample": true
-   },
-   "hook_extra": 1.6
+   }
   },
   {
    "vo": "Applied.",
@@ -198,7 +196,7 @@
       "Not even a sign-up required."
      ]
     ],
-    "button": "Fix my resume  \u2192",
+    "button": "Fix my resume  →",
     "wordmark": "hiresume.in"
    }
   }
