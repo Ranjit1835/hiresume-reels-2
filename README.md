@@ -18,6 +18,21 @@ Give step_rewrite beats "pad": 1.1 (and guide_list 0.5) so the AFTER line is on 
 Set "header" on step cards to a short uppercase topic label. Pattern that works: hook -> 2-3 fast slams -> proof visual -> guide steps -> cta. 18-30s.
 `vo` = on-screen caption text, `tts` = pronunciation override (say "hire resume dot in", "A.T.S.").
 
+## CURRENT STYLE = PULSE (from 2026-12-05 on) — engine_pulse.py
+Ranjith asked on 2026-12-02 for all next videos to follow a story-ad reference (hirin.ai style). `engine_noir.py` is now the previous style; keep it only for re-renders of old reels.
+```
+python3 engine_pulse.py specs/YYYY-MM-DD.json videos/YYYY-MM-DD-pulse.mp4
+```
+Reference spec: specs/sample-pulse.json (tailoring per job; sample only, never posted).
+Look: every beat gets its own full-screen background (`"bg"`: dark / light / violet / pink) and colours alternate beat to beat; segmented story bar + hiresume.in wordmark + mono label on top;
+centered type; violet→pink gradient accent; glitch-slice cut into every beat; no captions (the on-screen words carry it); VO stays on.
+Story arc that works: rolling counter or one-line hook (fully formed on frame 0 — set `"hook_extra": 1.6` on a counter hook) → 3–4 one-word "VERB." beats with a timestamp `sub` (APPLIED. 9:02 AM …), `"min": 0.8` each →
+product-UI proof card (rows/chat/shortlist, `"sample": true` puts a SAMPLE DATA tag on illustrative data) → light-bg reframe hook → violet/pink 3-step `rows` card ("01  …") → strike (old way → new way) →
+stack (4 short lines alternating white/accent) → end card (light bg).
+Visuals (params in engine_pulse.py docstrings): hook, word, counter, rows, chat, shortlist, strike, stack, end.
+Text limits: word ≤ ~12 chars (auto-fits), row labels ≤ ~28 chars, stack lines ≤ ~16 chars, chat bubbles ≤ ~60 chars. 9–12 beats, 20–30 s.
+End card: button text "Check my resume  →", line_a/line_b about the FREE ATS score; never say the fix is free.
+
 ## Rules
 - Facts must be accurate; no invented stats. Product claims: ATS score is FREE; resume fix is PAID (never say fix is free).
 - Global examples (no India-only references, no ₹, no "freshers"). ~25–35s, 5 scenes, last scene = score_cta.

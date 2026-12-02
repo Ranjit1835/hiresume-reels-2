@@ -1,0 +1,196 @@
+{
+ "handle": "hiresume.in",
+ "label": "FOR JOB SEEKERS",
+ "voice": "am_michael",
+ "speed": 1.08,
+ "music_seed": 5,
+ "bpm": 100,
+ "beats": [
+  {
+   "vo": "A hundred and twenty applications. Still no replies?",
+   "v": "counter",
+   "bg": "dark",
+   "pad": 0.2,
+   "p": {
+    "caption": "Applications you sent",
+    "from": 0,
+    "to": 120,
+    "after": [
+     "Still no",
+     "replies?"
+    ],
+    "after_at": 1.4,
+    "sample": true
+   },
+   "hook_extra": 1.6
+  },
+  {
+   "vo": "Applied.",
+   "v": "word",
+   "bg": "light",
+   "min": 0.8,
+   "p": {
+    "word": "APPLIED.",
+    "sub": "9:02 AM"
+   }
+  },
+  {
+   "vo": "Scanned.",
+   "v": "word",
+   "bg": "violet",
+   "min": 0.8,
+   "p": {
+    "word": "SCANNED.",
+    "sub": "9:02 AM"
+   }
+  },
+  {
+   "vo": "Ignored.",
+   "v": "word",
+   "bg": "pink",
+   "min": 0.8,
+   "p": {
+    "word": "IGNORED.",
+    "sub": "3 WEEKS LATER"
+   }
+  },
+  {
+   "vo": "Same resume. Every job.",
+   "v": "word",
+   "bg": "dark",
+   "p": {
+    "word": "SAME RESUME.",
+    "sub": "EVERY SINGLE JOB",
+    "color": "accent"
+   }
+  },
+  {
+   "vo": "And it's missing half of what this job asks for.",
+   "v": "rows",
+   "bg": "dark",
+   "pad": 0.4,
+   "p": {
+    "title": "MATCHED.",
+    "num": 41,
+    "suffix": "%",
+    "sub": "YOUR RESUME VS THIS JOB POST",
+    "sample": true,
+    "rows": [
+     [
+      "Project management",
+      "in the job post",
+      "FOUND",
+      true
+     ],
+     [
+      "Stakeholder reporting",
+      "in the job post",
+      "MISSING",
+      false
+     ],
+     [
+      "Jira",
+      "in the job post",
+      "MISSING",
+      false
+     ],
+     [
+      "Budget tracking",
+      "in the job post",
+      "FOUND",
+      true
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Your best resume is the one written for this job.",
+   "v": "hook",
+   "bg": "light",
+   "pad": 0.3,
+   "p": {
+    "lines": [
+     "Your best resume",
+     "is the one written",
+     "for this job."
+    ],
+    "accent": [
+     2
+    ]
+   }
+  },
+  {
+   "vo": "Mirror their title. Use their keywords. Put your most relevant wins first.",
+   "v": "rows",
+   "bg": "violet",
+   "pad": 0.4,
+   "p": {
+    "title": "TAILOR.",
+    "sub": "BEFORE EVERY APPLICATION",
+    "rows": [
+     [
+      "01  Mirror their job title"
+     ],
+     [
+      "02  Use their exact keywords"
+     ],
+     [
+      "03  Lead with relevant wins"
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Not one resume for every job.",
+   "v": "strike",
+   "bg": "dark",
+   "pad": 0.3,
+   "p": {
+    "old": "One resume for all",
+    "new": "One resume per job.",
+    "sub": "Same experience. Rewritten for each post."
+   }
+  },
+  {
+   "vo": "Same skills. Right order. Right keywords.",
+   "v": "stack",
+   "bg": "dark",
+   "pad": 0.4,
+   "p": {
+    "lines": [
+     [
+      "SAME",
+      "w"
+     ],
+     [
+      "SKILLS.",
+      "a"
+     ],
+     [
+      "RIGHT ORDER.",
+      "w"
+     ],
+     [
+      "RIGHT KEYWORDS.",
+      "a"
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Check your ATS score free at hiresume.in.",
+   "tts": "Check your A.T.S. score free, at hire resume dot in.",
+   "v": "end",
+   "bg": "light",
+   "pad": 0.6,
+   "p": {
+    "wordmark": "hiresume.in",
+    "tagline": "Resumes that get past the scan.",
+    "label": "FREE ATS SCORE",
+    "line_a": "See your match score",
+    "line_b": "before you apply.",
+    "button": "Check my resume  \u2192"
+   }
+  }
+ ]
+}
