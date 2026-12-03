@@ -1,0 +1,245 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IB;src:url(../fonts/Inter-Bold.otf)} @font-face{font-family:IX;src:url(../fonts/Inter-ExtraBold.otf)}
+@font-face{font-family:IS;src:url(../fonts/Inter-SemiBold.otf)} @font-face{font-family:ID;src:url(../fonts/InterDisplay-Black.otf)}
+@font-face{font-family:MO;src:url(../fonts/DejaVuSansMono-Bold.ttf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#2a2a2d}
+canvas{position:absolute;left:0;top:0}
+#ov{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+.hdr{position:absolute;top:64px;font:26px MO;color:#eef0f4;letter-spacing:1px}
+.chip{position:absolute;left:50%;top:190px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;padding:18px 30px 18px 22px;border-radius:44px;
+ background:rgba(18,19,23,.86);border:2px solid rgba(255,255,255,.12);font:40px IX;color:#f2f4f7;white-space:nowrap;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.ic{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.lab{position:absolute;padding:10px 18px;border-radius:14px;background:rgba(14,15,18,.88);border:2px solid rgba(255,255,255,.14);font:30px IB;color:#f2f4f7;white-space:nowrap;display:flex;align-items:center;gap:12px}
+.lab i{display:inline-block;width:10px;height:30px;border-radius:5px}
+.panel{position:absolute;left:60px;right:60px;top:1110px;padding:30px 36px;border-radius:30px;background:rgba(14,15,18,.9);border:2px solid rgba(255,255,255,.12)}
+.row{display:flex;align-items:baseline;gap:22px;margin:8px 0}
+.row b{font:56px ID;color:#38f2cd;min-width:360px;white-space:nowrap} .row span{font:30px IS;color:#a9afba}
+.hero{position:absolute;left:70px;top:300px;font:150px/1.0 ID;color:#f4f5f7;text-shadow:0 8px 40px rgba(0,0,0,.5)}
+.cap{position:absolute;left:0;right:0;top:1650px;text-align:center;font:52px IX;letter-spacing:.5px}
+.cap span{padding:2px 8px;border-radius:8px;margin:0 2px}
+#lines{position:absolute;left:0;top:0}
+</style></head><body>
+<div id="ov"><svg id="lines" width="1080" height="1920"></svg><div id="dyn"></div>
+<div class="hdr" style="left:52px">WHATSAPP MESSAGE · 3D</div><div class="hdr" style="right:52px;color:#38f2cd">HOW IT WORKS</div>
+<div class="cap" id="cap"></div></div>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const W=1080,H=1920, ACC=0x38f2cd, AMB=0xffc446;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), esm=x=>{x=clamp(x);return x*x*x*(x*(6*x-15)+10)}, eo=x=>1-Math.pow(1-clamp(x),3);
+const eback=x=>{x=clamp(x);const c1=1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const lerp=(a,b,t)=>a+(b-a)*t, V=(x,y,z)=>new THREE.Vector3(x,y,z);
+
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); R.setSize(W,H); R.setPixelRatio(1);
+R.shadowMap.enabled=true; R.shadowMap.type=THREE.PCFSoftShadowMap; R.toneMapping=THREE.ACESFilmicToneMapping; R.toneMappingExposure=.95;
+document.body.prepend(R.domElement);
+const S=new THREE.Scene(); S.background=new THREE.Color(0x2a2a2d); S.fog=new THREE.Fog(0x2a2a2d,40,140);
+S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture; S.environmentIntensity=.55;
+const cam=new THREE.PerspectiveCamera(50,W/H,.1,400);
+S.add(new THREE.HemisphereLight(0xffffff,0x303036,.6));
+const sun=new THREE.DirectionalLight(0xffffff,2.2); sun.position.set(14,22,10); sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14,near:1,far:80}); sun.shadow.bias=-.0004; S.add(sun,sun.target);
+// floor
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshStandardMaterial({color:0x2c2c30,roughness:.92})); floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; S.add(floor);
+const M=(c,m=.2,r=.5,e)=>new THREE.MeshStandardMaterial(Object.assign({color:c,metalness:m,roughness:r},e?{emissive:e[0],emissiveIntensity:e[1]}:{}));
+const add=(g,m,p,parent=S)=>{const o=new THREE.Mesh(g,m);o.position.copy(p);o.castShadow=o.receiveShadow=true;parent.add(o);return o};
+function slab(z,w,d){ // dark plinth with light trim like a museum stand
+  add(new RoundedBoxGeometry(w,.24,d,3,.06),M(0x141417,.3,.55),V(0,.12,z));
+  const t=add(new THREE.BoxGeometry(w-.3,.03,.05),M(0xd9dde3,.6,.3),V(0,.26,z+d/2-.25)); t.castShadow=false;
+}
+// ---------- phone ----------
+function phone(z,label){
+  const g=new THREE.Group(); g.position.set(0,0,z); S.add(g); slab(z,3.2,3.2);
+  const stand=add(new THREE.BoxGeometry(.9,.5,.5),M(0x1d1e22,.4,.4),V(0,.5,-.15),g);
+  const body=new THREE.Group(); body.position.set(0,1.85,0); body.rotation.set(-.12,Math.PI/4,0); g.add(body);
+  add(new RoundedBoxGeometry(1.36,2.8,.14,6,.16),M(0x1b1c20,.85,.28),V(0,0,0),body);
+  const cv=document.createElement('canvas'); cv.width=512; cv.height=1056; const tex=new THREE.CanvasTexture(cv); tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=8;
+  const scr=new THREE.Mesh(new THREE.PlaneGeometry(1.24,2.56),new THREE.MeshBasicMaterial({map:tex,toneMapped:false})); scr.position.z=.072; body.add(scr);
+  return {g,body,cv,tex,ctx:cv.getContext('2d'),state:''};
+}
+function tickPath(c,x,y,s,col){c.strokeStyle=col;c.lineWidth=s*.18;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(x,y+s*.5);c.lineTo(x+s*.35,y+s*.85);c.lineTo(x+s,y+s*.1);c.stroke()}
+function drawScreen(P,o){ // o: {who, text, scrambled, ticks:0|1|2|3, typing}
+  const key=JSON.stringify(o); if(P.state===key)return; P.state=key; const c=P.ctx, w=512, h=1056;
+  c.fillStyle='#0b141a'; c.fillRect(0,0,w,h);
+  c.fillStyle='#1f2c34'; c.fillRect(0,0,w,150);
+  c.fillStyle='#8696a0'; c.beginPath(); c.arc(70,95,34,0,7); c.fill();
+  c.fillStyle='#e9edef'; c.font='34px IB'; c.fillText(o.who,120,92); c.fillStyle='#8696a0'; c.font='24px IS'; c.fillText(o.sub||'online',120,126);
+  // older chat for context
+  const bub=(x,y,bw,bh,col)=>{c.fillStyle=col;c.beginPath();c.roundRect(x,y,bw,bh,22);c.fill()};
+  bub(28,210,300,74,'#202c33'); c.fillStyle='#e9edef'; c.font='30px IS'; c.fillText('Hey! How are you?',48,258);
+  if(o.text){
+    const out=o.side!=='in'; const t=o.scrambled?'x9#Lq@7!vZ':o.text; c.font='40px IB'; const tw=Math.max(150,c.measureText(t).width+(out?120:60));
+    const x=out?w-28-tw:28; bub(x,340,tw,90,out?'#005c4b':'#202c33'); c.fillStyle=o.scrambled?'#7fe3c9':'#e9edef'; c.font=o.scrambled?'34px MO':'40px IB'; c.fillText(t,x+26,400);
+    if(out&&o.ticks){const col=o.ticks===3?'#53bdeb':'#8696a0'; tickPath(c,x+tw-74,378,26,col); if(o.ticks>=2) tickPath(c,x+tw-56,378,26,col)}
+  }
+  c.fillStyle='#1f2c34'; c.fillRect(0,h-110,w,110); c.fillStyle='#2a3942'; c.beginPath(); c.roundRect(24,h-88,w-130,66,33); c.fill();
+  c.fillStyle='#8696a0'; c.font='28px IS'; c.fillText(o.typing||'Message',52,h-44); c.fillStyle='#00a884'; c.beginPath(); c.arc(w-56,h-55,34,0,7); c.fill();
+  P.tex.needsUpdate=true;
+}
+const PA=phone(0), PB=phone(-62);
+// ---------- padlock ----------
+function lock(){
+  const g=new THREE.Group(); S.add(g); const gold=M(0xf2b544,.9,.25);
+  add(new RoundedBoxGeometry(.6,.48,.24,4,.06),gold,V(0,0,0),g);
+  const sh=add(new THREE.TorusGeometry(.2,.055,16,40,Math.PI),M(0xd8dce2,.95,.2),V(0,.24,0),g); g.userData.sh=sh;
+  add(new THREE.CylinderGeometry(.055,.055,.16,16),M(0xd8dce2,.95,.2),V(.2,.2,0),g).userData.leg=1;
+  return g;
+}
+const LA=lock(), LB=lock();
+// ---------- router (home wifi) ----------
+slab(-9,3,2.6);
+add(new RoundedBoxGeometry(1.8,.36,1.1,4,.08),M(0xf1f2f4,.1,.35),V(0,.46,-9));
+const leds=[]; for(let i=0;i<5;i++) leds.push(add(new THREE.BoxGeometry(.08,.04,.02),M(0x111,0,.5,[ACC,0]),V(-.5+i*.25,.48,-8.44)));
+[-.6,.6].forEach(x=>{const a=add(new THREE.CylinderGeometry(.045,.045,1.1,12),M(0x222326,.3,.5),V(x,1.05,-9.45)); a.rotation.z=x*.25});
+// ISP routers (rack boxes)
+const ispL=[]; [-17,-20,-23].forEach((z,i)=>{slab(z,2.4,2.2); add(new RoundedBoxGeometry(1.6,.7,1.1,4,.06),M(0x2b2f38,.6,.35),V(0,.6,z));
+  for(let k=0;k<4;k++) ispL.push(add(new THREE.BoxGeometry(.12,.06,.02),M(0x111,0,.5,[k%2?AMB:ACC,0]),V(-.45+k*.3,.7,z+.56)))});
+// cables between routers
+function tube(pts,r,mat){const c=new THREE.CatmullRomCurve3(pts);const m=add(new THREE.TubeGeometry(c,64,r,10),mat,V(0,0,0));return m}
+tube([V(0,.3,-1.6),V(0,.27,-5),V(0,.3,-7.7)],.05,M(0x111214,.2,.6));
+tube([V(0,.3,-10.3),V(0,.27,-14),V(0,.3,-15.9)],.05,M(0x111214,.2,.6));
+tube([V(0,.3,-18.1),V(0,.27,-19),V(0,.3,-18.9)],.04,M(0x111214,.2,.6));
+// ---------- ocean + undersea cable cutaway ----------
+const sea=add(new RoundedBoxGeometry(5.4,.3,20,3,.1),M(0x0d2233,.1,.8),V(0,.15,-36)); sea.receiveShadow=true;
+const sand=add(new THREE.BoxGeometry(5,.06,19.4),M(0x3a3a33,.0,1),V(0,.32,-36));
+const water=new THREE.Mesh(new THREE.BoxGeometry(5.2,2.6,19.8),new THREE.MeshStandardMaterial({color:0x2a7fb8,transparent:true,opacity:.12,roughness:.1,depthWrite:false})); water.position.set(0,1.6,-36); /*no water*/
+const CZ0=-28, CZ1=-44, CY=.95; const cab=new THREE.Group(); cab.position.set(0,CY,(CZ0+CZ1)/2); S.add(cab);
+// layers: radius, color, metal, rough, how much is cut away (open toward +x/+y)
+const layers=[[.62,0x1a1b1f,.1,.55,'PE outer jacket'],[.53,0x8b939e,.9,.35,'steel armor'],[.42,0xb8652e,.95,.3,'copper'],[.33,0x8e949c,.1,.6,'insulation']];
+const cutLen=[5.2,3.6,2.0,0]; // successive layers stripped further (stepped cutaway like a cable sample)
+layers.forEach(([r,c,m,ro],i)=>{
+  const L=16-cutLen[i]; const geo=new THREE.CylinderGeometry(r,r,L,72,1,true,Math.PI*.475,Math.PI*1.45);
+  const mesh=add(geo,new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:ro,side:THREE.DoubleSide}),V(0,0,-cutLen[i]/2),cab);
+  mesh.rotation.x=Math.PI/2; mesh.rotation.y=Math.PI*.5;
+});
+// fibers (core)
+const fibers=[]; const fiberMat=new THREE.MeshStandardMaterial({color:0x9fdcff,emissive:0x2aa8ff,emissiveIntensity:.3,roughness:.15,metalness:0});
+for(let k=0;k<8;k++){const a=k/8*Math.PI*2, rr=k?0.14:0; const f=add(new THREE.CylinderGeometry(.026,.026,16+1.4,12),fiberMat,V(Math.cos(a)*rr*(k?1:0),Math.sin(a)*rr*(k?1:0),.7),cab); f.rotation.x=Math.PI/2; fibers.push(f)}
+const pulses=[]; const pulseMat=new THREE.MeshBasicMaterial({color:0xbff6ff}); for(let i=0;i<18;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.034,10,10),pulseMat); p.scale.set(1,1,4); cab.add(p); pulses.push({m:p,k:i%8,ph:Math.random()})}
+// supports
+[-31,-36,-41].forEach(z=>add(new THREE.BoxGeometry(.5,.4,.3),M(0x1a1b1f,.3,.5),V(0,.5,z)));
+// ---------- server ----------
+slab(-52,3,3);
+add(new RoundedBoxGeometry(1.7,3.2,1.4,4,.06),M(0x1e2026,.7,.35),V(0,1.84,-52));
+const sLeds=[]; for(let r=0;r<8;r++){add(new THREE.BoxGeometry(1.5,.3,.04),M(0x2c3038,.6,.35),V(0,.62+r*.36,-51.29)); for(let k=0;k<4;k++) sLeds.push(add(new THREE.BoxGeometry(.06,.06,.03),M(0x111,0,.5,[k===0?AMB:ACC,0]),V(.35+k*.12,.62+r*.36,-51.26)))}
+// ---------- path for packets ----------
+const PTS=[V(0,2.0,0),V(0,1.1,-9),V(0,1.25,-17),V(0,1.25,-20),V(0,1.25,-23),V(0,CY,CZ0),V(0,CY,CZ1),V(0,2.2,-52),V(0,2.0,-62)];
+function pathAt(u){u=clamp(u,0,PTS.length-1);const i=Math.min(PTS.length-2,Math.floor(u)),f=u-i;const p=PTS[i].clone().lerp(PTS[i+1],f);
+  if(i!==5) p.y+=Math.sin(f*Math.PI)*(i===7?1.2:.7); return p}
+const pk=[]; const pkMat=new THREE.MeshStandardMaterial({color:ACC,emissive:ACC,emissiveIntensity:1.3,roughness:.3});
+for(let i=0;i<5;i++){const m=new THREE.Mesh(new RoundedBoxGeometry(.22,.22,.22,2,.04),pkMat); S.add(m); pk.push(m)}
+// push notification arc server -> phone B
+const arcC=new THREE.QuadraticBezierCurve3(V(0,3.5,-52),V(0,7,-57),V(0,3.2,-62)); const arc=new THREE.Mesh(new THREE.TubeGeometry(arcC,80,.05,8),new THREE.MeshBasicMaterial({color:AMB})); S.add(arc);
+// recap trail
+const trailC=new THREE.CatmullRomCurve3(Array.from({length:161},(_,i)=>pathAt(i/20)));
+const trail=new THREE.Mesh(new THREE.TubeGeometry(trailC,600,.08,8),new THREE.MeshBasicMaterial({color:ACC})); S.add(trail);
+
+const comp=new EffectComposer(R); comp.addPass(new RenderPass(S,cam)); const bloom=new UnrealBloomPass(new THREE.Vector2(W/2,H/2),.35,.35,.9); comp.addPass(bloom); comp.addPass(new OutputPass());
+
+// ---------- timeline ----------
+let TL=null, B={};
+const CAMS={hook:[[4.2,3.2,5.2],[0,2.5,0],[3.6,3.0,4.4]], encrypt:[[3.6,3.8,4.2],[0,2.7,0],[3.2,3.6,3.7]],
+  packets:[[19,9,-3],[0,1.2,-4.5],[18,8.5,-5]], routers:[[16,7.5,-16],[0,1,-20],[15,7,-19]],
+  ocean:[[12,8,-26],[0,.8,-36],[11,7,-29]], inside:[[4.4,2.7,-23.2],[0,.85,-30],[3.9,2.4,-24.4]], speed:[[5,2.2,-27],[0,.9,-38],[4.6,2,-30]],
+  server:[[8,4.5,-45],[0,2.1,-52],[7,4.2,-46.5]], offline:[[20,11,-55],[0,2.6,-57.5],[19,10.5,-56.5]],
+  deliver:[[4.2,3.4,-56.8],[0,2.4,-62],[3.6,3.1,-57.6]], read:[[3.0,3.0,-58.8],[0,2.0,-62],[2.8,2.9,-59.1]],
+  recap:[[22,70,-6],[0,0,-30],[20,73,-7]], cta:[[20,73,-7],[0,0,-30],[19,75,-8]]};
+const ORDER=['hook','encrypt','packets','routers','ocean','inside','speed','server','offline','deliver','read','recap','cta'];
+const PRANGE={hook:[0,0],encrypt:[0,0],packets:[0,1],routers:[1,5],ocean:[5,5.3],inside:[5.3,5.7],speed:[5.7,6],server:[6,7],offline:[7,7],deliver:[7,8],read:[8,8],recap:[8,8],cta:[8,8]};
+window.setup=async tl=>{TL=tl; tl.beats.forEach((b,i)=>{B[b.id]=b;b.i=i}); await document.fonts.load('40px IB'); await document.fonts.load('34px MO'); await document.fonts.load('30px IS'); await document.fonts.ready; return true};
+
+const dyn=document.getElementById('dyn'), svg=document.getElementById('lines'), capEl=document.getElementById('cap');
+const ICON={ok:['#2bd46b','<svg width="26" height="26" viewBox="0 0 26 26"><path d="M5 13l5 5 11-11" stroke="#0b0c0e" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'],
+  warn:['#ffc446','<b style="font:30px IX;color:#0b0c0e">!</b>'], lock:['#f2b544','<svg width="24" height="26" viewBox="0 0 24 26"><rect x="3" y="11" width="18" height="13" rx="3" fill="#0b0c0e"/><path d="M7 11V8a5 5 0 0110 0v3" stroke="#0b0c0e" stroke-width="3.4" fill="none"/></svg>'],
+  info:['#38f2cd','<b style="font:28px IX;color:#0b0c0e">i</b>'], bell:['#ffc446','<svg width="26" height="26" viewBox="0 0 26 26"><path d="M13 3a7 7 0 00-7 7v5l-2 4h18l-2-4v-5a7 7 0 00-7-7z" fill="#0b0c0e"/><circle cx="13" cy="22" r="2.6" fill="#0b0c0e"/></svg>'],
+  t1:['#3b4a54','<svg width="30" height="26" viewBox="0 0 30 26"><path d="M6 13l5 5 11-11" stroke="#c7d0d6" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'],
+  t2:['#3b4a54','<svg width="34" height="26" viewBox="0 0 34 26"><path d="M3 13l5 5 11-11M13 18l1 1 11-12" stroke="#c7d0d6" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'],
+  t3:['#0f3b52','<svg width="34" height="26" viewBox="0 0 34 26"><path d="M3 13l5 5 11-11M13 18l1 1 11-12" stroke="#53bdeb" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>']};
+function chip(kind,text,k){const [bg,svgI]=ICON[kind];return `<div class="chip" style="opacity:${clamp(k)};transform:translateX(-50%) translateY(${(1-k)*-24}px) scale(${.9+.1*clamp(k)})"><div class="ic" style="background:${bg}">${svgI}</div>${text}</div>`}
+function proj(p){const v=p.clone().project(cam);return [(v.x+1)/2*W,(1-v.y)/2*H,v.z]}
+// labels: [text, worldPoint, dx, dy, color, appearAt]
+function labels(list,lt){let h='',l='';for(const [txt,wp,dx,dy,col,at] of list){const k=eo((lt-(at||.4))/.4);if(k<=0)continue;const [x,y,z]=proj(wp);if(z>1)continue;
+  const lx=x+dx, ly=y+dy; l+=`<line x1="${x}" y1="${y}" x2="${lx}" y2="${ly+26}" stroke="rgba(255,255,255,${.75*k})" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${7*k}" fill="#fff"/>`;
+  h+=`<div class="lab" style="left:${dx<0?lx-0:lx}px;top:${ly}px;opacity:${k};${dx<0?'transform:translateX(-100%)':''}"><i style="background:${col||'#38f2cd'}"></i>${txt}</div>`}
+  svg.innerHTML=l; return h}
+function panel(rows,lt,at=.5,gap=1.2){let h='';rows.forEach(([b,s],i)=>{const k=eo((lt-at-i*gap)/.45);h+=`<div class="row" style="opacity:${k};transform:translateX(${(1-k)*30}px)"><b>${b}</b><span>${s}</span></div>`});
+  return `<div class="panel" style="opacity:${clamp(eo((lt-at+.2)/.3))}">${h}</div>`}
+
+window.frame=tg=>{
+  let bi=0; TL.beats.forEach((b,i)=>{if(b.start<=tg)bi=i}); const b=TL.beats[bi], id=b.id, lt=tg-b.start, u=clamp(lt/b.dur);
+  const prev=bi?TL.beats[bi-1].id:id;
+  // camera: drift within beat, smooth move from previous beat's end pose
+  const pose=(k,f)=>{const c=CAMS[k];return [V(...c[0]).lerp(V(...c[2]),f),V(...c[1])]};
+  let [cp,cl]=pose(id,esm(u)*0.999);
+  if(prev!==id){const m=esm(lt/1.3); const [pp,pl]=pose(prev,1); cp=pp.lerp(cp,m); cl=pl.lerp(cl,m);}
+  cam.position.copy(cp); cam.lookAt(cl); cam.updateMatrixWorld();
+  sun.position.set(cl.x+14,22,cl.z+10); sun.target.position.copy(cl);
+  // packets
+  const [p0,p1]=PRANGE[id]; let P=lerp(p0,p1,esm(clamp((lt-.3)/(b.dur-.6))));
+  const showPk=['packets','routers','ocean','server','offline','deliver'].includes(id);
+  pk.forEach((m,i)=>{let uu=P-i*.06*(id==='ocean'?0:1); if(id==='packets') uu=Math.max(0,uu);
+    const born=id==='packets'?eback((lt-.4-i*.12)/.35):1; const inCable=uu>5.02&&uu<5.98;
+    m.visible=showPk&&born>0&&!inCable&&!(id==='deliver'&&lt>b.dur*.62)&&uu>=0;
+    if(id==='offline'){const a=tg*1.6+i*1.256;m.position.copy(PTS[7]).add(V(Math.cos(a)*.9,Math.sin(a*1.3)*.15+1.4,Math.sin(a)*.9))} else m.position.copy(pathAt(uu));
+    m.scale.setScalar(Math.max(.01,born)); m.rotation.set(tg*1.3+i,tg*.9,0)});
+  // fiber pulses run when packets are in the cable
+  const flow=['ocean','inside','speed'].includes(id)?1:(id==='routers'?clamp((u-.85)/.15):(id==='server'?1-clamp(u/.4):0));
+  pulses.forEach(p=>{const f=fibers[p.k]; const z=((p.ph+tg*.55)%1)*16-8; p.m.position.set(f.position.x,f.position.y,-z+.7); p.m.visible=flow>.02});
+  fiberMat.emissiveIntensity=.25+flow*.5;
+  // LEDs
+  const blink=(arr,sp)=>arr.forEach((m,i)=>{m.material.emissiveIntensity=(Math.sin(tg*sp+i*2.1)>.2?2.2:.2)}); blink(leds,9); blink(ispL,11); blink(sLeds,7);
+  // locks
+  const lockOn=id==='encrypt'?eback((lt-1.0)/.5):0; LA.visible=lockOn>0; LA.position.set(0,3.75,0); LA.scale.setScalar(Math.max(.01,lockOn)*1.0); LA.rotation.y=Math.PI/4;
+  const closeA=esm((lt-2.0)/.6); LA.userData.sh.position.y=.24+(1-closeA)*.18;
+  const lbOn=id==='deliver'?eback((lt-b.dur*.45)/.5):0; LB.visible=lbOn>0&&lt<b.dur*.95; LB.position.set(0,3.75,-62); LB.scale.setScalar(Math.max(.01,lbOn)); LB.rotation.y=Math.PI/4;
+  const openB=esm((lt-b.dur*.62)/.5); LB.userData.sh.position.y=.24+openB*.22; LB.userData.sh.rotation.y=openB*1.2;
+  // screens
+  const iA=ORDER.indexOf(id);
+  let a={who:'Alex · New York',text:'',ticks:0};
+  if(id==='hook'){const n=Math.floor(clamp((lt-.6)/.5)*3); a.typing=n<3?['Message','H','Hi'][n]:'Message'; if(lt>1.6){a.text='Hi!';a.typing='Message'}}
+  else { a.text='Hi!'; a.scrambled=(id==='encrypt'&&lt>2.0)||(iA>=2&&iA<9);
+    a.ticks= iA>=10?3: iA>=9&&lt>b.dur*.7||iA>=10?2: iA>=7&&!(id==='server'&&lt<1.6)?1:0; if(iA>=9) a.scrambled=false; if(id==='deliver'&&lt>b.dur*.7)a.ticks=2; }
+  if(iA>=10) a.ticks=3;
+  drawScreen(PA,a);
+  let bS={who:'Ravi · Hyderabad',text:'',side:'in',sub:iA>=8&&iA<9?'last seen recently':'online'};
+  if(iA>=9&&(iA>9||lt>b.dur*.62)){bS.text=lt>b.dur*.62||iA>9?'Hi!':''}
+  if(id==='deliver'&&lt>b.dur*.5&&lt<b.dur*.62){bS.text='Hi!';bS.scrambled=true}
+  drawScreen(PB,bS);
+  arc.visible=id==='offline'; if(arc.visible){const k=esm((lt-.4)/1.6); arc.geometry.setDrawRange(0,Math.floor(k*arc.geometry.index.count/3)*3)}
+  trail.visible=id==='recap'||id==='cta'; if(trail.visible){const k=id==='cta'?1:esm((lt-.5)/(b.dur-1.2)); trail.geometry.setDrawRange(0,Math.floor(k*trail.geometry.index.count/3)*3)}
+  // ---------- overlays ----------
+  let h=''; svg.innerHTML='';
+  const ck=eback((lt-.25)/.4);
+  if(id==='hook'){const k1=eo((lt-.05)/.35),k2=eo((lt-.3)/.35); h+=`<div class="hero"><div style="opacity:${k1};transform:translateY(${(1-k1)*24}px)">One “Hi”.</div><div style="color:#38f2cd;opacity:${k2};transform:translateY(${(1-k2)*24}px)">13,000 km.</div></div>`;
+    h+=labels([['Your phone · Hyderabad',V(0,1.0,0.5),-60,220,'#38f2cd',2.2]],lt)}
+  if(id==='encrypt'){h+=chip('lock','End-to-end encrypted',ck); h+=labels([['Signal Protocol',V(0,3.8,0),-250,-240,'#f2b544',1.6]],lt); h+=lt>2.6?panel([['KEY','Only your friend’s phone can open it']],lt,2.8).replace('class="panel" style="','class="panel" style="top:1330px;'):''}
+  if(id==='packets'){h+=chip('info','Split into packets',ck); h+=labels([['Wi-Fi router',V(0,.7,-9),-80,260,'#38f2cd',2.4]],lt)}
+  if(id==='routers'){h+=chip('info','Router → router → router',ck); h+=labels([['Internet provider',V(0,1.0,-20),-60,300,'#ffc446',1.0]],lt)}
+  if(id==='ocean'){h+=chip('info','Under the ocean',ck); h+=labels([['Undersea cable',V(0,1.4,-33),-40,-330,'#38f2cd',1.2]],lt)}
+  if(id==='inside'){h+=labels([['Outer jacket',V(.5,CY+.35,-34),40,-300,'#55595f',.3],['Steel armor',V(.45,CY+.28,-32.4),-30,-340,'#b5bcc6',.5],['Copper · power',V(.38,CY+.22,-30.8),-30,330,'#c8743a',1.6],['Glass fibers',V(.05,CY+.07,-29),-40,-330,'#7fd8ff',3.2]],lt)}
+  if(id==='speed'){h+=chip('info','Speed of light in glass',ck); h+=panel([['13,000 km','Hyderabad → New York, straight line'],['≈200,000 km/s','light in glass fiber'],['≈65 ms','minimum, one way']],lt,.6,2.0)}
+  if(id==='server'){h+=chip('t1','One tick: server has it',eback((lt-1.6)/.4)); h+=labels([['WhatsApp server',V(0,3.4,-52),-80,-330,'#38f2cd',.6],['Still locked',V(0,2.4,-51.5),60,340,'#f2b544',3.6]],lt)}
+  if(id==='offline'){h+=chip('bell','Push: Apple / Google',ck); h+=lt>4.2?panel([['30 days','Phone offline? The locked message waits'],]  ,lt,4.4):''; h+=labels([['Friend’s phone',V(0,1.4,-62),-60,-380,'#38f2cd',2.0]],lt)}
+  if(id==='deliver'){h+=lt>b.dur*.7?chip('t2','Two ticks: delivered',eback((lt-b.dur*.7)/.4)):chip('lock','Unlocking…',ck); }
+  if(id==='read'){h+=chip('t3','Blue ticks: read',ck)}
+  if(id==='recap'){const st=[['Your phone',0,0],['Wi-Fi',-9,1],['Routers',-20,2],['Undersea cable',-36,3],['Server',-52,4],['Their phone',-62,5]];
+    h+=labels(st.map(([t,z,i])=>[t,V(0,1,z),[110,110,110,-110,-110,-110][i],-26,i===3?'#7fd8ff':'#38f2cd',.4+i*.75]),lt)}
+  if(id==='cta'){const k=eback((lt-.2)/.45); h+=`<div class="panel" style="top:760px;text-align:center;opacity:${clamp(k)};transform:scale(${.9+.1*clamp(k)})"><div style="font:60px ID;color:#f4f5f7;line-height:1.15">What should we<br>open up next?</div>
+     <div style="margin-top:26px;display:inline-block;padding:16px 34px;border-radius:40px;background:#38f2cd;font:38px IX;color:#0b0c0e">Comment · Follow</div></div>`}
+  dyn.innerHTML=h;
+  // captions (phrase of <=4 words, current word highlighted)
+  let idx=-1; b.ws.forEach((s,i)=>{if(tg>=s)idx=i}); let ch='';
+  if(idx>=0&&id!=='cta'){const g0=Math.floor(idx/4)*4; for(let i=g0;i<Math.min(b.words.length,g0+4);i++){const w=b.words[i].toUpperCase(); ch+=i===idx?`<span style="background:#38f2cd;color:#0b0c0e">${w}</span>`:`<span style="color:${i<idx?'#f2f4f7':'rgba(255,255,255,.35)'}">${w}</span>`}}
+  capEl.innerHTML=ch;
+  comp.render(); return true;
+};
+window.ready=true;
+</script></body></html>

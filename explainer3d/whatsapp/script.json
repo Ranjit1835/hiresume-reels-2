@@ -1,0 +1,25 @@
+{
+  "title": "How a WhatsApp message reaches the US",
+  "music_seed": 11, "bpm": 96,
+  "beats": [
+    {"id": "hook", "vo": "You send Hi to a friend in New York. It travels at least 13,000 kilometers. Here's the whole trip.",
+     "tts": "You send, Hi, to a friend in New York. It travels at least thirteen thousand kilometers. Here's the whole trip.", "pad": 0.3},
+    {"id": "encrypt", "vo": "Step one happens on your phone. WhatsApp encrypts the message end to end, with the Signal Protocol. Now only your friend's phone holds the key.", "pad": 0.3},
+    {"id": "packets", "vo": "Then it's split into small packets and sent over Wi-Fi or mobile data to your internet provider.",
+     "tts": "Then it's split into small packets, and sent over Wi-Fi, or mobile data, to your internet provider.", "pad": 0.2},
+    {"id": "routers", "vo": "Routers pass the packets along, hop by hop. Each one picks the next step toward WhatsApp's servers.", "pad": 0.2},
+    {"id": "ocean", "vo": "To cross the ocean, they go under it. Undersea cables carry almost all data between continents.", "pad": 0.2},
+    {"id": "inside", "vo": "Inside: steel armor, copper that carries power, and hair-thin glass fibers. Your message is now flashes of light.", "pad": 0.3},
+    {"id": "speed", "vo": "Light in glass moves about 200,000 kilometers per second. So even a perfectly straight path takes about 65 milliseconds.",
+     "tts": "Light in glass moves about two hundred thousand kilometers per second. So even a perfectly straight path, takes about sixty five milliseconds.", "pad": 0.4},
+    {"id": "server", "vo": "WhatsApp's server receives it. One grey tick. The server has your message, but can't read it. It's still locked.", "pad": 0.3},
+    {"id": "offline", "vo": "It alerts your friend's phone through Apple or Google push notifications. If the phone is offline, the locked message waits on the server for up to 30 days.",
+     "tts": "It alerts your friend's phone, through Apple or Google push notifications. If the phone is offline, the locked message waits on the server, for up to thirty days.", "pad": 0.3},
+    {"id": "deliver", "vo": "When the phone is reachable, the packets arrive, get put back in order, and the key unlocks them. Two grey ticks: delivered.",
+     "tts": "When the phone is reachable, the packets arrive, get put back in order, and the key unlocks them. Two grey ticks. Delivered.", "pad": 0.3},
+    {"id": "read", "vo": "Your friend opens the chat. Blue ticks.", "pad": 0.5},
+    {"id": "recap", "vo": "Your phone. Routers. A cable under the ocean. A server. Their phone. All for one Hi.",
+     "tts": "Your phone. Routers. A cable, under the ocean. A server. Their phone. All, for one, Hi.", "pad": 0.4},
+    {"id": "cta", "vo": "What should we open up next? Comment below, and follow for more.", "pad": 0.8}
+  ]
+}
