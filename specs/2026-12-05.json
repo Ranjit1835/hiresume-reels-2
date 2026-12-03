@@ -1,0 +1,192 @@
+{
+ "handle": "hiresume.in",
+ "label": "FOR JOB SEEKERS",
+ "voice": "am_michael",
+ "speed": 1.08,
+ "music_seed": 5,
+ "bpm": 100,
+ "beats": [
+  {
+   "vo": "Stop designing your resume. Start formatting it.",
+   "v": "inbox",
+   "bg": "dark",
+   "speed": 1.15,
+   "pad": 0.1,
+   "hook_extra": 0.2,
+   "p": {
+    "kicker": "YOUR INBOX · THIS MONTH",
+    "title": "REJECTED.",
+    "count_from": 40,
+    "count_label": "REJECTION EMAILS",
+    "every": 0.17,
+    "sample": true
+   }
+  },
+  {
+   "vo": "Designed.",
+   "v": "word",
+   "bg": "light",
+   "min": 0.8,
+   "p": {
+    "word": "DESIGNED.",
+    "sub": "2 COLUMNS · ICONS"
+   }
+  },
+  {
+   "vo": "Uploaded.",
+   "v": "word",
+   "bg": "violet",
+   "min": 0.8,
+   "p": {
+    "word": "UPLOADED.",
+    "sub": "11:48 PM"
+   }
+  },
+  {
+   "vo": "Scrambled.",
+   "v": "word",
+   "bg": "pink",
+   "min": 0.8,
+   "p": {
+    "word": "SCRAMBLED.",
+    "sub": "BY THE A.T.S."
+   }
+  },
+  {
+   "vo": "Columns, icons, text boxes. Some systems read them as a mess.",
+   "v": "rows",
+   "bg": "dark",
+   "pad": 0.4,
+   "p": {
+    "title": "PARSED.",
+    "sub": "WHAT THE SOFTWARE PULLED OUT",
+    "sample": true,
+    "rows": [
+     [
+      "Contact details",
+      "inside a header box",
+      "MISSING",
+      false
+     ],
+     [
+      "Work history",
+      "two-column layout",
+      "JUMBLED",
+      false
+     ],
+     [
+      "Skills",
+      "shown as icons",
+      "MISSING",
+      false
+     ],
+     [
+      "Education",
+      "plain text",
+      "FOUND",
+      true
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Plain beats pretty when software reads it first.",
+   "v": "hook",
+   "bg": "light",
+   "pad": 0.3,
+   "p": {
+    "lines": [
+     "Plain beats pretty",
+     "when software",
+     "reads it first."
+    ],
+    "accent": [
+     2
+    ]
+   }
+  },
+  {
+   "vo": "One column. Standard headings like Experience and Skills. Plain text, no graphics.",
+   "v": "rows",
+   "bg": "violet",
+   "pad": 0.4,
+   "p": {
+    "title": "FORMAT.",
+    "sub": "BEFORE YOU HIT SUBMIT",
+    "rows": [
+     [
+      "01  One column, top to bottom"
+     ],
+     [
+      "02  Standard section headings"
+     ],
+     [
+      "03  Plain text, no graphics"
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Ditch the two-column template.",
+   "v": "strike",
+   "bg": "light",
+   "pad": 0.3,
+   "p": {
+    "old": "Two-column template",
+    "new": "One clean column.",
+    "sub": "Same content. Readable by people and software."
+   }
+  },
+  {
+   "vo": "Same resume. Finally read.",
+   "v": "stack",
+   "bg": "dark",
+   "pad": 0.4,
+   "p": {
+    "lines": [
+     [
+      "SAME",
+      "w"
+     ],
+     [
+      "RESUME.",
+      "a"
+     ],
+     [
+      "FINALLY",
+      "w"
+     ],
+     [
+      "READ.",
+      "a"
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Fix your resume now. No subscriptions, we hate them. Not even a sign-up required.",
+   "tts": "Fix your resume, now! No subscriptions. We hate them. Not even a sign-up required.",
+   "v": "fixnow",
+   "bg": "pink",
+   "pad": 1.5,
+   "speed": 1.15,
+   "p": {
+    "label": "BEFORE YOUR NEXT APPLICATION",
+    "line_a": "Fix your resume",
+    "line_b": "now.",
+    "checks": [
+     [
+      "No",
+      "No subscriptions. We hate them."
+     ],
+     [
+      "Not",
+      "Not even a sign-up required."
+     ]
+    ],
+    "button": "Fix my resume  →",
+    "wordmark": "hiresume.in"
+   }
+  }
+ ]
+}
