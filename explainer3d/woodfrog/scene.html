@@ -1,0 +1,228 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IB;src:url(../fonts/Inter-Bold.otf)} @font-face{font-family:IX;src:url(../fonts/Inter-ExtraBold.otf)}
+@font-face{font-family:IS;src:url(../fonts/Inter-SemiBold.otf)} @font-face{font-family:ID;src:url(../fonts/InterDisplay-Black.otf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#c9d8e6}
+canvas{position:absolute;left:0;top:0}
+#ov{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+#lines{position:absolute;left:0;top:0}
+.cap{position:absolute;left:0;right:0;top:1400px;text-align:center;font:104px ID;color:#fff;letter-spacing:1px;
+ -webkit-text-stroke:16px #101216;paint-order:stroke fill;text-transform:lowercase}
+.hero{position:absolute;left:0;right:0;top:210px;text-align:center;font:118px/1.02 ID;color:#fff;-webkit-text-stroke:18px #101216;paint-order:stroke fill}
+.chip{position:absolute;left:50%;top:200px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;padding:20px 34px 20px 24px;border-radius:48px;
+ background:rgba(255,255,255,.94);font:44px IX;color:#14161a;white-space:nowrap;box-shadow:0 12px 40px rgba(0,0,0,.18)}
+.dot{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:30px IX;color:#fff}
+.lab{position:absolute;padding:12px 22px;border-radius:16px;background:rgba(255,255,255,.95);font:36px IX;color:#14161a;white-space:nowrap;display:flex;align-items:center;gap:12px;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.lab i{display:inline-block;width:12px;height:34px;border-radius:6px}
+.card{position:absolute;left:90px;right:90px;padding:28px 36px;border-radius:34px;background:rgba(255,255,255,.95);box-shadow:0 14px 50px rgba(0,0,0,.2)}
+.row{display:flex;align-items:center;gap:22px;margin:10px 0;font:44px IX;color:#14161a}
+.x{width:54px;height:54px;border-radius:50%;background:#ff4d5e;color:#fff;display:flex;align-items:center;justify-content:center;font:34px IX}
+.big{font:84px ID;color:#1f7fd1;line-height:1} .sub{font:36px IS;color:#4a505a;margin-top:6px}
+</style></head><body>
+<div id="ov"><svg id="lines" width="1080" height="1920"></svg><div id="dyn"></div><div class="cap" id="cap"></div></div>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const W=1080,H=1920;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), esm=x=>{x=clamp(x);return x*x*x*(x*(6*x-15)+10)}, eo=x=>1-Math.pow(1-clamp(x),3);
+const eback=x=>{x=clamp(x);const c1=1.6,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const lerp=(a,b,t)=>a+(b-a)*t, V=(x,y,z)=>new THREE.Vector3(x,y,z);
+let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); R.setSize(W,H); R.setPixelRatio(1);
+R.shadowMap.enabled=true; R.shadowMap.type=THREE.PCFSoftShadowMap; R.toneMapping=THREE.ACESFilmicToneMapping; R.toneMappingExposure=1.0;
+document.body.prepend(R.domElement);
+const S=new THREE.Scene(); S.background=new THREE.Color(0xc9d8e6); S.fog=new THREE.Fog(0xc9d8e6,14,40);
+S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture; S.environmentIntensity=.5;
+const cam=new THREE.PerspectiveCamera(54,W/H,.05,200);
+const hemi=new THREE.HemisphereLight(0xffffff,0x8a7a66,1.1); S.add(hemi);
+const sun=new THREE.DirectionalLight(0xfff4e6,2.4); sun.position.set(6,12,8); sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:40}); sun.shadow.bias=-.0005; S.add(sun,sun.target);
+
+const M=(c,r=.6,e)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:r,metalness:0},e||{}));
+const add=(g,m,p,parent=S,sc)=>{const o=new THREE.Mesh(g,m);o.position.copy(p);if(sc)o.scale.set(...sc);o.castShadow=o.receiveShadow=true;parent.add(o);return o};
+const SPH=new THREE.SphereGeometry(1,40,28);
+
+// ---------- ground, leaves, trees ----------
+const ground=add(new THREE.PlaneGeometry(200,200),M(0x6e5238,.95),V(0,0,0)); ground.rotation.x=-Math.PI/2;
+const leafCols=[0xc8752e,0xa4521f,0xd99a3a,0x8a4a22,0xb8862f,0x7a5a2a];
+const leafG=new THREE.CircleGeometry(.22,10); const leaves=[];
+for(let i=0;i<420;i++){const a=rnd()*Math.PI*2, r=1.1+Math.pow(rnd(),.8)*11; const x=Math.cos(a)*r, z=Math.sin(a)*r+ (rnd()<.4?4:0);
+  const l=add(leafG,M(leafCols[i%6],.8,{side:THREE.DoubleSide}),V(x,.012+rnd()*.03,z),S,[1,1.7+rnd(),1]); l.rotation.set(-Math.PI/2+(rnd()-.5)*.4,0,rnd()*6.28); l.castShadow=false; leaves.push(l)}
+for(let i=0;i<26;i++){const x=(rnd()-.5)*30, z=-6-rnd()*22; if(Math.abs(x)<2&&z>-9)continue; const h=14+rnd()*6;
+  add(new THREE.CylinderGeometry(.25+rnd()*.25,.4+rnd()*.3,h,14),M(0x5b4636,.9),V(x,h/2,z))}
+// snow cover + falling snow
+const snowM=M(0xe6edf5,.85,{transparent:true,opacity:0}); const snowCover=add(new THREE.CircleGeometry(16,48),snowM,V(0,.06,0)); snowCover.rotation.x=-Math.PI/2; snowCover.castShadow=false;
+const NS=900, snowGeo=new THREE.BufferGeometry(), sp=new Float32Array(NS*3), sv=[];
+for(let i=0;i<NS;i++){sv.push([(rnd()-.5)*16,rnd()*9,(rnd()-.5)*16,.5+rnd()*.6,rnd()*6.28])}
+snowGeo.setAttribute('position',new THREE.BufferAttribute(sp,3));
+const snowPts=new THREE.Points(snowGeo,new THREE.PointsMaterial({color:0xffffff,size:.06,transparent:true,opacity:0,depthWrite:false})); S.add(snowPts);
+
+// ---------- frog ----------
+const frog=new THREE.Group(); S.add(frog); const FM=[]; // materials w/ base colors
+const fm=(c,r=.45)=>{const m=M(c,r,{transparent:true}); m.userData.base=new THREE.Color(c); FM.push(m); return m};
+const skin=fm(0xb98552), skinD=fm(0x9a6a3e), belly=fm(0xefe2c4), mask=fm(0x3b2618), eyeI=fm(0xc9a24a,.25), pupil=fm(0x0c0c0e,.2), mouth=fm(0x4a2e1e);
+const bodyG=new THREE.Group(); frog.add(bodyG); bodyG.position.y=0;
+const body=add(SPH,skin,V(0,.52,-.05),bodyG,[.62,.42,.78]); body.rotation.x=-.25;
+add(SPH,belly,V(0,.42,.05),bodyG,[.55,.3,.66]).rotation.x=-.25;
+const head=add(SPH,skin,V(0,.78,.62),bodyG,[.52,.33,.46]);
+const throat=add(SPH,belly,V(0,.6,.72),bodyG,[.38,.16,.3]);
+for(const s of [-1,1]){
+  add(SPH,mask,V(s*.43,.85,.6),bodyG,[.1,.09,.2]);                 // dark robber mask
+  add(SPH,skin,V(s*.27,1.0,.72),bodyG,[.17,.17,.17]);               // eye bump
+  add(SPH,eyeI,V(s*.3,1.03,.79),bodyG,[.13,.13,.12]);
+  add(SPH,pupil,V(s*.33,1.05,.88),bodyG,[.05,.045,.03]);
+  add(new THREE.SphereGeometry(.025,8,6),M(0xffffff,.1),V(s*.31,1.09,.9),bodyG);
+  for(let k=0;k<3;k++) add(SPH,skinD,V(s*(.16+k*.1),.86-k*.05,-.1-k*.22),bodyG,[.09,.04,.12]); // back spots
+}
+const smile=add(new THREE.TorusGeometry(.32,.016,8,40,Math.PI*.7),mouth,V(0,.76,.78),bodyG); smile.rotation.set(Math.PI/2-.15,0,Math.PI*1.15);
+const legs=[];
+for(const s of [-1,1]){
+  const hip=new THREE.Group(); hip.position.set(s*.42,.4,-.45); bodyG.add(hip);
+  add(SPH,skin,V(s*.12,0,.18),hip,[.22,.18,.42]).rotation.y=s*.3;
+  const shin=new THREE.Group(); shin.position.set(s*.22,-.12,.5); hip.add(shin);
+  add(SPH,skinD,V(0,0,-.28),shin,[.13,.11,.36]);
+  const foot=add(SPH,skin,V(s*.05,-.22,-.45),shin,[.16,.04,.3]);
+  legs.push({hip,shin,s});
+  const arm=add(SPH,skin,V(s*.38,.3,.62),bodyG,[.08,.22,.08]); arm.rotation.z=s*.25;
+  add(SPH,skin,V(s*.42,.08,.74),bodyG,[.12,.035,.14]);
+}
+// frost shell + ice shards
+const shellM=new THREE.MeshPhysicalMaterial({color:0xb5ddff,roughness:.15,transparent:true,opacity:0,clearcoat:1,depthWrite:false});
+add(SPH,shellM,V(0,.52,-.05),bodyG,[.67,.47,.83]).rotation.x=-.25; add(SPH,shellM,V(0,.78,.62),bodyG,[.57,.38,.51]);
+const shardM=new THREE.MeshPhysicalMaterial({color:0xeaf6ff,roughness:.05,transparent:true,opacity:.9,clearcoat:1,emissive:0x9fd3ff,emissiveIntensity:.25});
+const shards=[], ORIG=V(-.5,.05,-.6);
+for(let i=0;i<110;i++){let p,n; if(i<75){const th=rnd()*6.28, ph=Math.acos(rnd()*1.6-.6); n=V(Math.sin(ph)*Math.cos(th),Math.cos(ph),Math.sin(ph)*Math.sin(th)); p=V(n.x*.64,n.y*.44+.52,n.z*.8-.05)}
+  else {const th=rnd()*6.28, ph=Math.acos(rnd()*1.4-.4); n=V(Math.sin(ph)*Math.cos(th),Math.cos(ph),Math.sin(ph)*Math.sin(th)); p=V(n.x*.54,n.y*.35+.78,n.z*.48+.62)}
+  const o=add(new THREE.OctahedronGeometry(.07+rnd()*.06,0),shardM,p,bodyG); o.lookAt(p.clone().add(n)); o.scale.set(.5,.5,1.6); o.userData={d:p.distanceTo(ORIG),k:rnd()}; o.visible=false; shards.push(o)}
+const maxD=Math.max(...shards.map(s=>s.userData.d));
+// ground ice crystal (touching skin)
+const gIce=add(new THREE.OctahedronGeometry(.18,0),shardM,V(-.62,.05,-.75)); gIce.scale.set(.001,.001,.001);
+// organs (x-ray)
+const liver=add(SPH,M(0xb8323a,.4,{emissive:0xff3344,emissiveIntensity:0}),V(.05,.5,.2),bodyG,[.3,.14,.22]); liver.visible=false;
+const NSUG=140, sugM=M(0xffffff,.3,{emissive:0xffffff,emissiveIntensity:.6}), sug=new THREE.InstancedMesh(new THREE.BoxGeometry(.035,.035,.035),sugM,NSUG); bodyG.add(sug); sug.visible=false;
+const sugT=[]; for(let i=0;i<NSUG;i++){const isHead=rnd()<.25; sugT.push({to:isHead?V((rnd()-.5)*.7,.75+(rnd()-.5)*.35,.62+(rnd()-.5)*.5):V((rnd()-.5)*1.0,.52+(rnd()-.5)*.6,-.05+(rnd()-.5)*1.3),d:rnd()*.8,r:rnd()*6})}
+const dm=new THREE.Object3D();
+
+// ---------- cell view (far away) ----------
+const CX=80, cell=new THREE.Group(); cell.position.set(CX,0,0); S.add(cell);
+const memb=add(SPH,new THREE.MeshPhysicalMaterial({color:0xff9fb0,roughness:.3,transparent:true,opacity:.32,clearcoat:.6,side:THREE.DoubleSide,depthWrite:false}),V(0,2,0),cell,[2.4,2.4,2.4]);
+add(SPH,M(0xc0506a,.5),V(.6,2.4,-.4),cell,[.7,.7,.7]);
+const csug=new THREE.InstancedMesh(new THREE.BoxGeometry(.16,.16,.16),sugM,120); cell.add(csug); const csT=[];
+for(let i=0;i<120;i++){let p;do{p=V((rnd()-.5)*4,(rnd()-.5)*4,(rnd()-.5)*4)}while(p.length()>2.0||p.distanceTo(V(.6,.4,-.4))<.9); csT.push({p,r:rnd()*6,d:rnd()})}
+const cice=[]; for(let i=0;i<70;i++){const n=V(rnd()-.5,rnd()-.5,rnd()-.5).normalize(); const r=2.9+rnd()*2.6; const o=add(new THREE.OctahedronGeometry(.25+rnd()*.3,0),shardM,n.clone().multiplyScalar(r).add(V(0,2,0)),cell); o.scale.set(.5,.5,1.8); o.lookAt(o.position.clone().add(n).add(cell.position)); o.userData={d:rnd()}; cice.push(o)}
+
+const comp=new EffectComposer(R); comp.addPass(new RenderPass(S,cam)); comp.addPass(new UnrealBloomPass(new THREE.Vector2(W/2,H/2),.25,.4,.92)); comp.addPass(new OutputPass());
+
+let TL,B={}; window.setup=async tl=>{TL=tl; tl.beats.forEach((b,i)=>{B[b.id]=b;b.i=i}); await document.fonts.load('80px ID'); await document.fonts.load('40px IX'); await document.fonts.load('30px IS'); await document.fonts.ready; return true};
+const dyn=document.getElementById('dyn'), svg=document.getElementById('lines'), capEl=document.getElementById('cap');
+const wt=(b,word,off=0)=>{const i=b.words.findIndex(w=>w.toLowerCase().replace(/\W/g,'')===word); return (i<0?0:b.ws[i]-b.start)+off};
+function proj(p){const v=p.clone().project(cam);return [(v.x+1)/2*W,(1-v.y)/2*H,v.z]}
+function labels(list,lt){let h='',l='';for(const [txt,wp,dx,dy,col,at] of list){const k=eo((lt-at)/.4);if(k<=0)continue;const [x,y,z]=proj(wp);if(z>1)continue;
+  const lx=x+dx, ly=y+dy; l+=`<line x1="${x}" y1="${y}" x2="${lx}" y2="${ly+30}" stroke="rgba(255,255,255,${.95*k})" stroke-width="5"/><circle cx="${x}" cy="${y}" r="${10*k}" fill="#fff" stroke="#14161a" stroke-width="3"/>`;
+  h+=`<div class="lab" style="left:${lx}px;top:${ly}px;opacity:${k};${dx<0?'transform:translateX(-100%)':''}"><i style="background:${col}"></i>${txt}</div>`}
+  svg.innerHTML=l; return h}
+const chip=(col,icon,text,k)=>`<div class="chip" style="opacity:${clamp(k)};transform:translateX(-50%) translateY(${(1-clamp(k))*-24}px) scale(${.9+.1*clamp(k)})"><div class="dot" style="background:${col}">${icon}</div>${text}</div>`;
+function ekg(beating,phase,flatK){let pts=[];for(let x=0;x<=520;x+=4){let y=0;if(beating&&x<520-flatK*520){const q=((x+phase)%130);y=q>50&&q<58?-(q-50)*9:q>=58&&q<66?-(66-q)*9+ (q>62?(q-62)*8:0):q>70&&q<80?Math.sin((q-70)/10*Math.PI)*-10:0}pts.push(`${x},${60+y}`)}return pts.join(' ')}
+function heartCard(beating,phase,flatK,top=200,status){const col=beating&&flatK<1?'#ff4d5e':'#9aa1ab';
+  return `<div class="card" style="top:${top}px;display:flex;align-items:center;gap:26px"><svg width="96" height="90" viewBox="0 0 32 30" style="transform:scale(${beating&&flatK<1?1+.12*Math.max(0,Math.sin(phase/130*Math.PI*2*1)):1})"><path d="M16 28S2 19 2 10a7 7 0 0114-2 7 7 0 0114 2c0 9-14 18-14 18z" fill="${col}"/></svg>
+   <div><div style="font:34px IX;color:#14161a">HEARTBEAT · <span style="color:${col}">${status}</span></div><svg width="520" height="120"><polyline points="${ekg(beating,phase,flatK)}" fill="none" stroke="${col}" stroke-width="6" stroke-linejoin="round"/></svg></div></div>`}
+
+const CAM={ // [pos0,tgt0,pos1,tgt1]
+ hook:[V(2.6,1.9,4.8),V(0,.55,0),V(2.2,1.7,4.2),V(0,.6,.2)],
+ meet:[V(0,6,11),V(0,.4,0),V(3.0,2.0,5.0),V(0,.55,0)],
+ freeze:[V(-3.2,1.4,3.2),V(-.3,.4,-.2),V(-2.8,1.7,3.8),V(0,.55,0)],
+ stop:[V(0,1.5,4.6),V(0,.6,0),V(0,1.4,4.0),V(0,.62,0)],
+ why:[V(4.2,1.6,1.4),V(0,.55,.15),V(3.7,1.5,1.4),V(0,.55,.15)],
+ sugar:[V(CX+1,3,14.5),V(CX,2.4,0),V(CX+.5,2.6,12),V(CX,2.4,0)],
+ alaska:[V(3.4,3.4,6.4),V(0,.4,0),V(2.2,2.0,4.4),V(0,.5,0)],
+ thaw:[V(2.6,1.8,4.6),V(0,.6,0),V(2.2,1.6,4.0),V(0,.62,0)],
+ hop:[null,null,null,null],
+ cta:[V(0,3.2,9.5),V(0,.4,3.6),V(0,2.8,8.6),V(0,.4,3.6)]};
+const SKY={hook:0xc9d8e6,meet:0xe3cfaa,freeze:0xc4d4e3,stop:0xc4d4e3,why:0x2a2f3a,sugar:0x0f2236,alaska:0x56789f,thaw:0xd3e3d0,hop:0xd4ead0,cta:0xd4ead0};
+const sky=new THREE.Color(), cA=new THREE.Color(), cB=new THREE.Color(), ICE=new THREE.Color(0x8cc8f2);
+
+function hopPose(k){ // k 0..1 within a hop
+  const s=Math.sin(Math.PI*clamp(k)); return {y:s*.55,pitch:-s*.35,leg:s};}
+function setLegs(ext){for(const L of legs){L.hip.rotation.x=ext*1.0; L.shin.rotation.x=ext*.9}}
+
+window.frame=tg=>{
+  let b=TL.beats[0]; for(const x of TL.beats) if(tg>=x.start) b=x; const lt=tg-b.start, u=lt/b.dur, id=b.id;
+  const prev=TL.beats[Math.max(0,b.i-1)];
+  // ---- frog state ----
+  let frost=0, snow=0, snowing=0, xray=0, alive=1, fz=0, fy=0, pitch=0, legExt=0, liverK=0, sugK=-1;
+  if(id==='hook'){const th=wt(b,'hops'); frost=1-esm((lt-(th-1.3))/1.0); alive=lt>th-.3?1:0; snow=.35*(1-esm((lt-(th-1.3))/1.0));
+    const hk=(lt-th+.1)/.75; if(hk>0){const p=hopPose(hk); fy=p.y; pitch=p.pitch; legExt=p.leg; fz=clamp(hk)*.9}}
+  if(id==='meet'){frost=0}
+  if(id==='freeze'){const t0=wt(b,'ice')-.2; gIce.scale.setScalar(Math.max(.001,eback((lt-t0)/.6))); frost=esm((lt-wt(b,'spreads')+.3)/(b.dur-wt(b,'spreads')-.2)); snowing=1; snow=esm(u)*.6; alive=frost<.6?1:0}
+  else gIce.scale.setScalar(.001);
+  if(id==='stop'){frost=1;snow=.6;snowing=.6;alive=0}
+  if(id==='why'){frost=1;snow=0;alive=0;xray=esm(lt/.6); liverK=esm((lt-wt(b,'liver'))/.5); sugK=(lt-wt(b,'dumps'))/2.2}
+  if(id==='alaska'){frost=1;snow=.7;snowing=1;alive=0}
+  if(id==='thaw'){frost=1-esm((lt-wt(b,'melts')+.4)/1.4); snow=1-esm((lt-.3)/2); alive=lt>wt(b,'heart')?1:0}
+  if(id==='hop'||id==='cta'){frost=0;snow=0;
+    const tt=id==='hop'?lt:lt+B.hop.dur; const hops=[[.3,0],[1.25,1.8],[2.3,3.6]]; fz=0; for(const [t0,z0] of hops){const k=(tt-t0)/.8; if(k>=0){fz=z0+clamp(k)*1.8; if(k<1){const p=hopPose(k);fy=p.y;pitch=p.pitch;legExt=p.leg}}}
+    fz=Math.min(fz,3.6)}
+  frog.position.set(0,fy,fz); bodyG.rotation.x=pitch; setLegs(legExt);
+  const breathe=alive&&!xray?1+.12*Math.max(0,Math.sin(tg*6.5)):1; throat.scale.set(.38,.16*breathe,.3*breathe);
+  // blink
+  const bl=alive&&(tg%3.1)<.12?.15:1; bodyG.children.forEach(o=>{if(o.material===eyeI||o.material===pupil)o.scale.y=(o.material===eyeI?.13:.045)*bl});
+  for(const m of FM){m.color.copy(m.userData.base).lerp(ICE,frost*.42); m.opacity=lerp(1,.16,xray); m.depthWrite=xray<.5}
+  shellM.opacity=frost*.28*(1-xray);
+  for(const s of shards){const th=s.userData.d/maxD*.85; const k=eo((frost-th)/.15); s.visible=k>.01&&xray<.5; s.scale.set(.32*k,.32*k,1.0*k)}
+  liver.visible=xray>.05; liver.material.emissiveIntensity=liverK*(.6+.3*Math.sin(tg*8));
+  sug.visible=sugK>0&&xray>.5; if(sug.visible){for(let i=0;i<NSUG;i++){const T=sugT[i]; const k=esm((sugK-T.d*.5)/.6); dm.position.copy(liver.position).lerp(T.to,k); dm.position.y+=Math.sin(tg*3+T.r)*.02; dm.rotation.set(tg+T.r,tg*1.3,0); dm.scale.setScalar(k>0?1:0); dm.updateMatrix(); sug.setMatrixAt(i,dm.matrix)} sug.instanceMatrix.needsUpdate=true}
+  snowM.opacity=snow*.92; snowCover.position.y=.06+snow*.08;
+  for(const l of leaves) l.visible=snow<.98&&id!=='sugar'; ground.visible=id!=='sugar';
+  snowPts.material.opacity=snowing*.9; if(snowing>0){for(let i=0;i<NS;i++){const v=sv[i]; let y=(v[1]-tg*v[3]*1.2)%9; if(y<0)y+=9; sp[i*3]=v[0]+Math.sin(tg+v[4])*.3; sp[i*3+1]=y; sp[i*3+2]=v[2]} snowGeo.attributes.position.needsUpdate=true}
+  // cell view
+  if(id==='sugar'){for(let i=0;i<120;i++){const T=csT[i]; dm.position.copy(T.p).add(V(Math.sin(tg*1.5+T.r)*.08,2+Math.cos(tg*1.2+T.r)*.08,0)); dm.rotation.set(tg*.7+T.r,tg+T.r,0); const k=eback((lt-.2-T.d*.8)/.4); dm.scale.setScalar(Math.max(0,k)); dm.updateMatrix(); csug.setMatrixAt(i,dm.matrix)} csug.instanceMatrix.needsUpdate=true;
+    const ti=wt(b,'ice')-.2; for(const o of cice){const k=eo((lt-ti-o.userData.d*1.2)/.5); o.scale.set(.5*k+.001,.5*k+.001,1.8*k+.001)} cell.rotation.y=tg*.15}
+  // sky
+  cA.setHex(SKY[prev.id]); cB.setHex(SKY[id]); sky.copy(cA).lerp(cB,b.i===0?1:esm(lt/.6)); S.background.copy(sky); S.fog.color.copy(sky);
+  hemi.intensity=id==='why'?.5:1.1; sun.intensity=id==='why'?1.2:2.4;
+  // camera
+  let c=CAM[id];
+  if(id==='hop'){const p=V(5.2,2.0,fz+1.4), t=V(0,.5,fz+.5); cam.position.copy(p); cam.lookAt(t)}
+  else {const k=esm(u); cam.position.copy(c[0]).lerp(c[2],k); const t=c[1].clone().lerp(c[3],k); if(id==='hook') t.z+=fz*.6; cam.lookAt(t)}
+  cam.updateMatrixWorld();
+  // ---- overlays ----
+  let h=''; svg.innerHTML='';
+  if(id==='hook'){const th=wt(b,'hops'); const k1=eo(lt/.01), k2=eback((lt-th+.4)/.4);
+    h+=`<div class="hero">${lt<th-.4?'FROZEN<br>SOLID.':`<span style="display:inline-block;transform:scale(${.7+.3*k2})">…AND<br><span style="color:#7dff9a">ALIVE.</span></span>`}</div>`}
+  if(id==='meet'){h+=chip('#c8752e','<b>i</b>','Wood frog',eback((lt-.3)/.4));
+    h+=labels([['North America → Alaska',V(0,1.15,.2),-40,-330,'#2a9df4',wt(b,'north')],['Dead leaves',V(1.4,.05,1.1),-60,140,'#c8752e',wt(b,'dead')]],lt)}
+  if(id==='freeze'){h+=labels([['Ice touches skin',V(-.62,.12,-.75),60,170,'#6cc4ff',wt(b,'ice')]],lt);
+    const k=eo((lt-wt(b,'until')+.2)/.4), f=Math.min(frost,1)*2/3;
+    if(k>0)h+=`<div class="card" style="top:200px;opacity:${k}"><div style="font:36px IX;color:#14161a">BODY WATER FROZEN</div><div style="margin-top:18px;height:44px;border-radius:22px;background:#e6ebf1;overflow:hidden"><div style="height:100%;width:${f*100}%;background:linear-gradient(90deg,#9fd8ff,#2a9df4)"></div></div><div class="sub">up to <b style="color:#1f7fd1">two-thirds</b></div></div>`}
+  if(id==='stop'){const flat=esm((lt-wt(b,'stops')+.2)/.5); h+=heartCard(true,tg*170,flat,180,flat>.5?'STOPPED':'…');
+    const rows=[['Heartbeat','stops'],['Blood flow','flows'],['Breathing','breathing']]; let r='';
+    rows.forEach(([t,w])=>{const k=eback((lt-wt(b,w))/.35); r+=`<div class="row" style="opacity:${clamp(k)};transform:translateX(${(1-clamp(k))*40}px)"><div class="x">✕</div>${t}</div>`});
+    if(lt>wt(b,'stops')-.1)h+=`<div class="card" style="top:470px;padding:18px 36px">${r}</div>`}
+  if(id==='why'){h+=chip('#ff4d5e','<b>?</b>','Why doesn’t it die?',eback((lt-.2)/.4)*(1-clamp((lt-wt(b,'moment'))/.3)));
+    if(lt>wt(b,'moment'))h+=chip('#ff4d5e','<b>+</b>','Liver → sugar',eback((lt-wt(b,'moment'))/.4));
+    h+=labels([['Liver',V(.05,.5,.2),-60,260,'#ff4d5e',wt(b,'liver')],['Sugar',V(-.25,.7,-.4),-40,-300,'#ffffff',wt(b,'sugar')]],lt)}
+  if(id==='sugar'){h+=labels([['Cell',V(CX-1.7,3.7,0),-40,-260,'#ff8fa3',.4],['Sugar inside',V(CX-.3,1.5,1.6),110,110,'#ffffff',wt(b,'sugar')+.4],['Ice outside',V(CX+2.4,4.4,1.2),-60,-330,'#6cc4ff',wt(b,'ice')+.3]],lt)}
+  if(id==='alaska'){const k1=eback((lt-wt(b,'seven')+.3)/.4), k2=eback((lt-wt(b,'minus')+.2)/.4);
+    if(k1>0)h+=`<div class="card" style="top:190px;opacity:${clamp(k1*3)};display:flex;gap:30px;justify-content:space-around;text-align:center">
+     <div style="opacity:${clamp(k1)};transform:scale(${.8+.2*clamp(k1)})"><div class="big">7 mo</div><div class="sub">frozen (up to)</div></div>
+     <div style="opacity:${clamp(k2)};transform:scale(${.8+.2*clamp(k2)})"><div class="big">−18°C</div><div class="sub">Alaska, in the wild</div></div></div>`;
+}
+  if(id==='thaw'){const on=lt>wt(b,'heart'); h+=heartCard(on,tg*170,on?0:1,190,on?'BEATING':'STOPPED')}
+  if(id==='hop'){h+=chip('#3fbf5f','<b>♥</b>','Off to find a mate',eback((lt-.3)/.4))}
+  if(id==='cta'){const k=eback((lt-.2)/.45); h+=`<div class="card" style="top:300px;text-align:center;opacity:${clamp(k)};transform:scale(${.9+.1*clamp(k)})"><div style="font:72px ID;color:#14161a;line-height:1.1">Which animal<br>next?</div>
+     <div style="margin-top:28px;display:inline-block;padding:18px 40px;border-radius:44px;background:#3fbf5f;font:42px IX;color:#fff">Comment · Follow</div></div>`}
+  dyn.innerHTML=h;
+  // caption: one word at a time
+  let idx=-1; b.ws.forEach((s,i)=>{if(tg>=s)idx=i});
+  capEl.innerHTML=(idx>=0&&id!=='cta'&&!(id==='hook'&&false))?b.words[idx].replace(/[.,!?]+$/,''):'';
+  comp.render(); return true;
+};
+window.ready=true;
+</script></body></html>

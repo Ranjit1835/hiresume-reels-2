@@ -22,7 +22,7 @@ audio.append(np.zeros(int(.6 * sr))); beats[-1]["dur"] += .6; T += .6
 vt = np.concatenate(audio)
 vt = duck_mix(vt, make_track(len(vt) / sr + .1, sr, bpm=S.get("bpm", 96), seed=S.get("music_seed", 7)), sr, bed=.07, ducked=.022)
 ev = [(0.05, "impact", .5)] + [(bt["start"] - .15, "whoosh", .5) for bt in beats[1:]]
-ev += [(bt["start"] + .35, "pop", .35, {"freq": 1000}) for bt in beats if bt["id"] in ("encrypt", "packets", "server", "deliver", "read")]
+ev += [(bt["start"] + .35, "pop", .35, {"freq": 1000}) for bt in beats if bt["id"] in S.get("pops", ("encrypt", "packets", "server", "deliver", "read"))]
 ev += [(beats[-1]["start"] + .2, "ding", .4)]
 fx = sfx.render(ev, len(vt) / sr)[:len(vt)]; fx = np.pad(fx, (0, len(vt) - len(fx)))
 vt = vt + fx * .45; vt = vt / max(1., np.max(np.abs(vt)) / .97)

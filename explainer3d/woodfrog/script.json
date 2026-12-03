@@ -1,0 +1,19 @@
+{
+  "title": "How does a frog survive being frozen solid?",
+  "music_seed": 3, "bpm": 92, "voice": "af_heart", "speed": 1.06,
+  "pops": ["freeze", "why", "thaw", "hop"],
+  "beats": [
+    {"id": "hook", "vo": "Every winter, this frog freezes solid. No heartbeat. No breathing. And in spring, it hops away.", "pad": 0.3},
+    {"id": "meet", "vo": "Meet the wood frog. It lives across North America, all the way up to Alaska. It doesn't dig deep to escape the cold. It just hides in dead leaves on the forest floor.", "pad": 0.25},
+    {"id": "freeze", "vo": "When ice touches its skin, freezing begins. Ice spreads through its body, until up to two thirds of its body water is frozen.",
+     "tts": "When ice touches its skin, freezing begins. Ice spreads through its body, until up to two-thirds of its body water, is frozen.", "pad": 0.25},
+    {"id": "stop", "vo": "Its heart stops. No blood flows. It stops breathing. To you, it would look dead.", "pad": 0.3},
+    {"id": "why", "vo": "So why doesn't the ice kill it? The moment freezing starts, its liver dumps huge amounts of sugar into its blood.", "pad": 0.2},
+    {"id": "sugar", "vo": "That sugar packs its cells like antifreeze. Ice forms outside the cells, while the inside stays protected.", "pad": 0.3},
+    {"id": "alaska", "vo": "In Alaska, wood frogs can stay frozen for up to seven months, at minus eighteen degrees Celsius.",
+     "tts": "In Alaska, wood frogs can stay frozen for up to seven months, at minus eighteen degrees Celsius.", "pad": 0.3},
+    {"id": "thaw", "vo": "Then spring comes. The ice melts, and within hours, its heart starts beating again.", "pad": 0.2},
+    {"id": "hop", "vo": "Soon it's hopping off to find a mate. Like nothing happened.", "pad": 0.4},
+    {"id": "cta", "vo": "Which animal should we explain next? Follow for more.", "pad": 0.8}
+  ]
+}
