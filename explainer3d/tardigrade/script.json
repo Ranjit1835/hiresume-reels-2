@@ -1,19 +1,66 @@
 {
-  "title": "How does a tardigrade survive open space?",
-  "music_seed": 4, "bpm": 94, "voice": "af_heart", "speed": 1.08,
-  "pops": ["dry", "glass", "space", "revive"],
-  "beats": [
-    {"id": "hook", "vo": "This tiny animal survived ten days in open space. No suit. No air. And it came back alive.", "pad": 0.3},
-    {"id": "meet", "vo": "Meet the tardigrade, the water bear. It's about half a millimeter long, has eight stubby legs, and lives in damp moss almost everywhere on Earth.",
-     "tts": "Meet the tardigrade. The water bear. It's about half a millimeter long, has eight stubby legs, and lives in damp moss, almost everywhere on Earth.", "pad": 0.25},
-    {"id": "dry", "vo": "When the moss dries out, it can't run. So it pulls in its head and legs, curls into a dry ball called a tun, and loses almost all its water.", "pad": 0.25},
-    {"id": "pause", "vo": "Its metabolism almost stops. Not dead. Just paused.", "pad": 0.3},
-    {"id": "glass", "vo": "Inside, special proteins turn into a glass-like gel. It holds the parts of each cell in place, so nothing falls apart while it's dry.", "pad": 0.25},
-    {"id": "dsup", "vo": "One species even has a protein called Dsup that wraps its DNA and helps shield it from radiation.",
-     "tts": "One species even has a protein called, D-sup, that wraps its D.N.A., and helps shield it from radiation.", "pad": 0.3},
-    {"id": "space", "vo": "In 2007, dried tardigrades rode a satellite into orbit and were exposed to open space for ten days. Back on Earth, many woke up, and some even laid eggs that hatched.",
-     "tts": "In two thousand seven, dried tardigrades rode a satellite into orbit, and were exposed to open space for ten days. Back on Earth, many woke up. And some even laid eggs that hatched.", "pad": 0.3},
-    {"id": "revive", "vo": "How do they wake up? Just add water. The tun soaks it up, unrolls, and starts walking again.", "pad": 0.4},
-    {"id": "cta", "vo": "Which animal should we explain next? Follow for more.", "pad": 0.8}
-  ]
+ "title": "How does a tardigrade survive open space?",
+ "music_seed": 4,
+ "bpm": 76,
+ "voice": "am_michael",
+ "speed": 1.1,
+ "pops": [
+  "dry",
+  "glass",
+  "space",
+  "revive"
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "vo": "This tiny animal survived ten days in open space. No suit. No air. And it came back alive.",
+   "pad": 0.3
+  },
+  {
+   "id": "meet",
+   "vo": "Meet the tardigrade, the water bear. It's about half a millimeter long, has eight stubby legs, and lives in damp moss almost everywhere on Earth.",
+   "tts": "Meet the tardigrade. The water bear. It's about half a millimeter long, has eight stubby legs, and lives in damp moss, almost everywhere on Earth.",
+   "pad": 0.25
+  },
+  {
+   "id": "dry",
+   "vo": "When the moss dries out, it can't run. So it pulls in its head and legs, curls into a dry ball called a tun, and loses almost all its water.",
+   "pad": 0.25
+  },
+  {
+   "id": "pause",
+   "vo": "Its metabolism almost stops. Not dead. Just paused.",
+   "pad": 0.3
+  },
+  {
+   "id": "glass",
+   "vo": "Inside, special proteins turn into a glass-like gel. It holds the parts of each cell in place, so nothing falls apart while it's dry.",
+   "pad": 0.25
+  },
+  {
+   "id": "dsup",
+   "vo": "One species even has a protein called Dsup that wraps its DNA and helps shield it from radiation.",
+   "tts": "One species even has a protein called, D-sup, that wraps its D.N.A., and helps shield it from radiation.",
+   "pad": 0.3
+  },
+  {
+   "id": "space",
+   "vo": "In 2007, dried tardigrades rode a satellite into orbit and were exposed to open space for ten days. Back on Earth, many woke up, and some even laid eggs that hatched.",
+   "tts": "In two thousand seven, dried tardigrades rode a satellite into orbit, and were exposed to open space for ten days. Back on Earth, many woke up. And some even laid eggs that hatched.",
+   "pad": 0.3
+  },
+  {
+   "id": "revive",
+   "vo": "How do they wake up? Just add water. The tun soaks it up, unrolls, and starts walking again.",
+   "pad": 0.4
+  },
+  {
+   "id": "cta",
+   "vo": "Which animal should we explain next? Follow for more.",
+   "pad": 0.8
+  }
+ ],
+ "bgm": "cinematic",
+ "bed": 0.3,
+ "ducked": 0.12
 }

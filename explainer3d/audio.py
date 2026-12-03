@@ -3,7 +3,7 @@ Writes project_dir/audio.wav and project_dir/timeline.json (beat starts, duratio
 import sys, os, json, re
 import numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from music import make_track, duck_mix
 import sfx
 
@@ -20,7 +20,12 @@ for b in S["beats"]:
     audio.append(seg); T += dur
 audio.append(np.zeros(int(.6 * sr))); beats[-1]["dur"] += .6; T += .6
 vt = np.concatenate(audio)
-vt = duck_mix(vt, make_track(len(vt) / sr + .1, sr, bpm=S.get("bpm", 96), seed=S.get("music_seed", 7)), sr, bed=.07, ducked=.022)
+if S.get("bgm") == "cinematic":
+    from bgm import make_cinematic
+    mus = make_cinematic(len(vt) / sr + .1, sr, seed=S.get("music_seed", 7), bpm=S.get("bpm", 76))
+else:
+    mus = make_track(len(vt) / sr + .1, sr, bpm=S.get("bpm", 96), seed=S.get("music_seed", 7))
+vt = duck_mix(vt, mus, sr, bed=S.get("bed", .07), ducked=S.get("ducked", .022))
 ev = [(0.05, "impact", .5)] + [(bt["start"] - .15, "whoosh", .5) for bt in beats[1:]]
 ev += [(bt["start"] + .35, "pop", .35, {"freq": 1000}) for bt in beats if bt["id"] in S.get("pops", ("encrypt", "packets", "server", "deliver", "read"))]
 ev += [(beats[-1]["start"] + .2, "ding", .4)]
