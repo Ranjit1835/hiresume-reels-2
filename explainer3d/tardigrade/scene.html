@@ -102,7 +102,10 @@ const bodyG=new THREE.Group(); tg.add(bodyG);
 const prof=[]; for(let i=0;i<=80;i++){const y=-1.12+i/80*2.42; let r=Math.sqrt(Math.max(0,1-Math.pow((y-.06)/1.22,2)))*.5;
   r*=1+.08*Math.sin((y+1.1)*.9); for(const c of [-.62,-.1,.42,.9]) r*=1-.07*Math.exp(-Math.pow((y-c)/.07,2)); prof.push(new THREE.Vector2(Math.max(r,.001),y))}
 const bodyGeo=new THREE.LatheGeometry(prof,64); bodyGeo.rotateX(Math.PI/2);
-const body=add(bodyGeo,skin,V(0,.6,0),bodyG,[1.02,.86,1]); const segs=[];
+const body=add(bodyGeo,skin,V(0,.6,0),bodyG,[1.02,.86,1]); const segs=[]; const BP0=bodyGeo.attributes.position.array.slice();
+// soft contact shadow
+const shTex=canvasTex(128,128,(u,v)=>{const d=Math.hypot(u-.5,v-.5)*2;const k=255*(1-clamp(1-d*d)*.75);return [k,k,k]},false);
+const cShadow=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:shTex,transparent:true,blending:THREE.MultiplyBlending,premultipliedAlpha:true,depthWrite:false})); cShadow.rotation.x=-Math.PI/2; cShadow.position.y=.03; cShadow.scale.set(1.6,2.8,1); tg.add(cShadow);
 const headG=new THREE.Group(); headG.position.set(0,.58,1.2); bodyG.add(headG);
 add(new THREE.CylinderGeometry(.045,.1,.24,20),skin,V(0,-.03,.14),headG).rotation.x=Math.PI/2;
 add(new THREE.CircleGeometry(.03,16),dark,V(0,-.03,.262),headG);
@@ -154,8 +157,8 @@ const rays=[]; for(let i=0;i<14;i++){const r=add(new THREE.CylinderGeometry(.04,
 const comp=new EffectComposer(R); comp.addPass(new RenderPass(S,cam));
 const bokeh=new BokehPass(S,cam,{focus:4,aperture:.0009,maxblur:.009}); comp.addPass(bokeh);
 comp.addPass(new UnrealBloomPass(new THREE.Vector2(W/2,H/2),.22,.45,.9)); comp.addPass(new OutputPass());
-const grade=new ShaderPass({uniforms:{tDiffuse:{value:null},time:{value:0}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:'uniform sampler2D tDiffuse;uniform float time;varying vec2 vUv;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+time)*43758.5453);}void main(){vec4 c=texture2D(tDiffuse,vUv);vec2 d=vUv-.5;d.x*=.75;float v=smoothstep(.85,.25,length(d));c.rgb*=mix(.72,1.,v);c.rgb=mix(c.rgb,c.rgb*c.rgb*(3.-2.*c.rgb),.18);c.rgb+=(h(vUv*vec2(1080.,1920.))-.5)*.035;gl_FragColor=c;}'});
+const grade=new ShaderPass({uniforms:{tDiffuse:{value:null},time:{value:0},fade:{value:1}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'uniform sampler2D tDiffuse;uniform float time;uniform float fade;varying vec2 vUv;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+time)*43758.5453);}void main(){vec4 c=texture2D(tDiffuse,vUv);vec2 d=vUv-.5;d.x*=.75;float v=smoothstep(.85,.25,length(d));c.rgb*=mix(.72,1.,v);c.rgb=mix(c.rgb,c.rgb*c.rgb*(3.-2.*c.rgb),.18);c.rgb+=(h(vUv*vec2(1080.,1920.))-.5)*.035;c.rgb*=fade;gl_FragColor=c;}'});
 comp.addPass(grade);
 
 let TL,B={}; window.setup=async tl=>{TL=tl; tl.beats.forEach((b,i)=>{B[b.id]=b;b.i=i}); await document.fonts.load('80px ID'); await document.fonts.load('40px IX'); await document.fonts.load('30px IS'); await document.fonts.ready; return true};
@@ -187,25 +190,53 @@ window.frame=T=>{
   let b=TL.beats[0]; for(const x of TL.beats) if(T>=x.start) b=x; const lt=T-b.start, u=lt/b.dur, id=b.id;
   const prev=TL.beats[Math.max(0,b.i-1)];
   // ---- state ----
-  let tun=0, dryK=0, walk=0, walkZ=0, inSpace=false, wet=0;
-  if(id==='hook'){inSpace=true; walk=1}
-  if(id==='meet'){walk=1; walkZ=-1.2+u*1.2}
-  if(id==='dry'){dryK=esm(lt/2.2); tun=esm((lt-wt(b,'pulls'))/(wt(b,'loses')-wt(b,'pulls')+.6)); walk=1-esm((lt-wt(b,'pulls'))/.5)}
-  if(id==='pause'){dryK=1;tun=1}
-  if(id==='space'){inSpace=true;tun=1}
-  if(id==='revive'){dryK=1-esm((lt-wt(b,'water'))/1.6); wet=esm((lt-wt(b,'water')+.3)/.4)*(1-esm((lt-wt(b,'water')-2)/.6)); tun=1-esm((lt-wt(b,'unrolls')+.2)/1.2); walk=esm((lt-wt(b,'walking')+.4)/.4); walkZ=walk*(lt-wt(b,'walking')+.4)*.25}
-  if(id==='cta'){walk=1; walkZ=B.revive?.6+lt*.25:0}
+  const noise1=(x)=>{const i=Math.floor(x),f=x-i,u2=f*f*(3-2*f);return lerp(hash(i,7.3),hash(i+1,7.3),u2)*2-1};
+  const spring=(x)=>x<=0?0:1-Math.exp(-6*x)*Math.cos(11*x);       // overshoot + settle
+  let tun=0, legOut=[1,1,1,1], headOut=1, dryK=0, walk=0, walkZ=0, inSpace=false, wet=0, gaitF=1.6, stretch=0, wrinkle=0;
+  const WS=.42; // walk speed (units/s) matched to stride
+  const stage=(t0,dur,rev)=>{ // staged curl: legs front->back, head, body
+    const L=[0,1,2,3].map(i=>{const k=clamp((lt-t0-(3-i)*.14)/.45); return rev?spring(k*1.4)>1?1:spring(k*1.2):1-esm(k)});
+    const hd=rev?spring(clamp((lt-t0-.55)/.5)*1.2):1-esm((lt-t0-.25)/.5); const bd=rev?1-spring(clamp((lt-t0)/.9)*1.1):esm((lt-t0-.3)/dur);
+    return {L,hd,bd}};
+  if(id==='hook'){inSpace=true; walk=.55; gaitF=.7}
+  const v=WS*.55, Zd=(wt(B.dry,'pulls')-.1)*v;
+  if(id==='meet'){walk=1; walkZ=-(b.dur-lt)*v}
+  if(id==='dry'){dryK=esm(lt/2.2); const tp=wt(b,'pulls'); walk=1-esm((lt-tp+.6)/.5); walkZ=Math.min(lt,tp-.1)*v;
+    stretch=Math.sin(Math.PI*clamp((lt-tp+.35)/.35))*.6; const st=stage(tp,1.4,false); legOut=st.L; headOut=st.hd; tun=st.bd; wrinkle=esm((lt-wt(b,'loses'))/1.5)}
+  if(id==='pause'){walkZ=Zd;dryK=1;tun=1;legOut=[0,0,0,0];headOut=0;wrinkle=1}
+  if(id==='space'){inSpace=true;tun=1;legOut=[0,0,0,0];headOut=0;wrinkle=1}
+  if(id==='revive'){const tw=wt(b,'water'), tu=wt(b,'unrolls'), tk=wt(b,'walking'); dryK=1-esm((lt-tw)/1.6); wet=esm((lt-tw+.3)/.4)*(1-esm((lt-tw-2)/.6));
+    wrinkle=1-esm((lt-tw-.2)/1.2); if(lt<tu-.2){tun=1;legOut=[0,0,0,0];headOut=0; tun=1+.04*Math.sin(lt*14)*clamp((lt-tw)/.5)*(1-clamp((lt-tu+.6)/.4))} else {const st=stage(tu-.2,1,true); tun=clamp(st.bd); legOut=st.L.map(clamp); headOut=st.hd}
+    walk=esm((lt-tk+.2)/.5); walkZ=Zd+Math.max(0,lt-tk+.2)*v}
+  if(id==='cta'){walk=1; walkZ=Zd+(B.revive.dur-wt(B.revive,'walking')+.2)*v+lt*v}
   sat.visible=id==='space';
   // tardigrade pose
-  if(inSpace){tg.position.set(id==='space'?-1.2:0,SPY+.2+Math.sin(T*1.3)*.08,id==='space'?-1:0); tg.rotation.set(Math.sin(T*.7)*.25,T*.35,Math.sin(T*.5)*.2)}
-  else {tg.position.set(0,0,walkZ); tg.rotation.set(0,0,0)}
-  body.scale.set(1.02+tun*.1,.86-tun*.15,1-tun*.5); body.position.y=.6-tun*.18;
-  headG.position.set(0,.58-tun*.2,1.2-tun*.72); headG.scale.setScalar(1-tun*.6);
-  bodyG.scale.set(1,1-tun*.15,1);
-  for(const L of legs){const ph=T*7+L.i*1.6+(L.s>0?Math.PI:0); L.g.rotation.x=walk*Math.sin(ph)*.45; L.g.scale.setScalar(Math.max(.001,1-tun*1.1)); L.g.position.y=.42-tun*.1}
-  bodyG.position.y=walk*Math.abs(Math.sin(T*7))*.03;
+  const ph0=T*gaitF;
+  if(inSpace){tg.position.set(id==='space'?-1.2:0,SPY+.2+Math.sin(T*1.1)*.1,id==='space'?-1:0); tg.rotation.set(Math.sin(T*.6)*.3+.1,T*.3+.6,Math.sin(T*.45)*.25)}
+  else {tg.position.set(Math.sin(ph0*Math.PI)*.03*walk,0,walkZ); tg.rotation.set(0,Math.sin(ph0*2*Math.PI)*.05*walk,Math.sin(ph0*2*Math.PI+1)*.025*walk)}
+  // body: squash into tun + peristaltic wave + breathing + lateral bend
+  const sz=1-tun*.5+stretch*.06, sy=.86-tun*.15, sx=1.02+tun*.1;
+  body.scale.set(sx,sy,sz); body.position.y=.6-tun*.18;
+  const pa=bodyGeo.attributes.position.array, wave=walk*(1-tun), alive=1-tun;
+  for(let i=0;i<pa.length;i+=3){const x=BP0[i],y=BP0[i+1],z=BP0[i+2]; const r=1+.03*wave*Math.sin(z*5-T*gaitF*6.28*1.5)+.014*alive*Math.sin(T*2.1+z)+wrinkle*.02*Math.sin(z*38);
+    pa[i]=x*r+.06*wave*Math.sin(z*1.7-ph0*6.28); pa[i+1]=y*r; pa[i+2]=z}
+  bodyGeo.attributes.position.needsUpdate=true; bodyGeo.computeVertexNormals();
+  skin.bumpScale=2.2+wrinkle*3;
+  // head: look around + sniff
+  const look=noise1(T*.6)*.35*alive, nod=noise1(T*.5+9)*.15*alive;
+  headG.position.set(.06*wave*Math.sin(1.25*1.7-ph0*6.28),.58-tun*.2,(1.2+stretch*.08)*sz+(1-headOut)*-.25); headG.scale.setScalar(.35+.65*headOut); headG.rotation.set(nod,look,0);
+  headG.children[0].scale.set(1,1,1+.12*Math.max(0,Math.sin(T*9))*alive);
+  bodyG.scale.set(1,1,1); bodyG.position.y=walk*(.018+.018*Math.sin(ph0*4*Math.PI));
+  // gait: metachronal wave back->front, left/right in antiphase; stance sweeps back, swing lifts & reaches forward
+  for(const L of legs){const k=legOut[L.i]; const ph=((ph0+(3-L.i)*.22+(L.s>0?.5:0))%1+1)%1; let sw,lift;
+    if(ph<.62){const q=ph/.62; sw=lerp(.42,-.42,q); lift=0} else {const q=(ph-.62)/.38; sw=lerp(-.42,.42,esm(q)); lift=Math.sin(Math.PI*q)}
+    L.g.rotation.x=walk*sw; L.g.rotation.z=L.s*walk*lift*.25; L.g.position.y=.42-tun*.1+walk*lift*.07;
+    L.g.position.z=LZ[L.i]*sz; L.g.position.x=L.s*(.34+tun*.04)+.06*wave*Math.sin(LZ[L.i]*1.7-ph0*6.28);
+    if(inSpace&&id==='hook'){L.g.rotation.x=Math.sin(T*2.2+L.i*.9+(L.s>0?1.5:0))*.5; L.g.rotation.z=L.s*.25}
+    L.g.scale.setScalar(Math.max(.001,k))}
+  cShadow.visible=!inSpace; cShadow.scale.set(1.5+tun*.2,2.7*sz,1);
   for(const m of TM) if(m!==tunM&&m!==dark&&m!==claw) m.color.copy(m.userData.base).lerp(TUN,tun*.45);
-  tunM.opacity=clamp(tun*1.6-.6); tunShell.visible=tunM.opacity>.01; tunShell.scale.set(.6,.44,.7); tunShell.rotation.y=.3;
+  tunM.opacity=clamp(tun*1.6-.6); tunShell.visible=tunM.opacity>.01; tunShell.scale.set(.6*sx/1.12,.44*sy/.71,.7*sz/.5); tunShell.rotation.y=.3;
   // moss dry
   mossM.color.copy(MOSS0[0]).lerp(MOSS1[0],dryK); setDry(dryK);
   drops.forEach((d,i)=>{const s=1-esm(dryK*1.3-(i%7)*.04); d.visible=s>.02; })
@@ -226,9 +257,15 @@ window.frame=T=>{
   hemi.intensity=darkSky?.5:.7;
   // camera
   const c=CAM[id], k=esm(u); cam.position.copy(c[0]).lerp(c[2],k); const t=c[1].clone().lerp(c[3],k);
-  if(id==='meet'||id==='cta'||id==='revive'){t.z+=walkZ*.6}
+  if(['meet','dry','pause','cta','revive'].includes(id)){t.z+=walkZ*.85; cam.position.z+=walkZ*.85}
+  const hh=.05; cam.position.add(V(noise1(T*.55)*hh,noise1(T*.47+3)*hh,noise1(T*.4+6)*hh*.6)); t.add(V(noise1(T*.5+11)*hh*.4,noise1(T*.45+13)*hh*.4,0));
   cam.lookAt(t); cam.updateMatrixWorld();
-  const dark2=['glass','dsup'].includes(id); bokeh.uniforms.focus.value=cam.position.distanceTo(inSpace?tg.position:t); bokeh.uniforms.aperture.value=dark2?.0004:(inSpace?.0005:.0011);
+  const dark2=['glass','dsup'].includes(id); const fTarget=inSpace?tg.position:V(tg.position.x,.5,tg.position.z+.3);
+  const rack=b.i>0&&!dark2?(1-esm(lt/.8))*1.8:0;
+  bokeh.uniforms.focus.value=(dark2?cam.position.distanceTo(t):cam.position.distanceTo(fTarget))+rack; bokeh.uniforms.aperture.value=dark2?.0004:(inSpace?.0005:.0011);
+  const LOC=x=>({hook:'s',space:'s',glass:'c',dsup:'d'}[x]||'m'); const nxt=TL.beats[b.i+1];
+  let fade=1; if(b.i>0&&LOC(prev.id)!==LOC(id)) fade=Math.min(fade,esm(lt/.22)); if(nxt&&LOC(nxt.id)!==LOC(id)) fade=Math.min(fade,esm((b.dur-lt)/.18));
+  grade.uniforms.fade.value=fade;
   grade.uniforms.time.value=(T*30)%100; spores.visible=!inSpace&&!dark2;
   if(spores.visible){for(let i=0;i<NSP;i++){const v=spv[i]; spp[i*3]=v[0]+Math.sin(T*.3+v[3])*.4; spp[i*3+1]=v[1]+Math.sin(T*.5+v[3]*2)*.3; spp[i*3+2]=v[2]+Math.cos(T*.25+v[3])*.4} spG.attributes.position.needsUpdate=true}
   clouds.rotation.z=.2+T*.004; earth.rotation.z=.2+T*.003;
@@ -237,13 +274,13 @@ window.frame=T=>{
   if(id==='hook'){const th=wt(b,'came'); const k2=eback((lt-th+.2)/.4);
     h+=`<div class="hero">${lt<th-.2?'10 DAYS IN<br>OPEN SPACE.':`<span style="display:inline-block;transform:scale(${.7+.3*k2})">…AND<br><span style="color:#7dff9a">ALIVE.</span></span>`}</div>`}
   if(id==='meet'){h+=chip('#8bc34a','<b>i</b>','Tardigrade · water bear',eback((lt-.3)/.4));
-    h+=labels([['≈ 0.5 mm long',V(0,1.15,walkZ),-40,-330,'#2a9df4',wt(b,'half')],['8 stubby legs',V(.45,.12,walkZ+.25),60,200,'#e9c79a',wt(b,'eight')],['Damp moss',V(-2.2,2.6,-1.6),-10,-260,'#5f9a3c',wt(b,'moss')]],lt)}
+    h+=labels([['≈ 0.5 mm long',V(0,1.15,walkZ+.2),-40,-330,'#2a9df4',wt(b,'half')],['8 stubby legs',V(.45,.12,walkZ+.25),60,200,'#e9c79a',wt(b,'eight')],['Damp moss',V(-2.6,1.2,-1.6),-30,120,'#5f9a3c',wt(b,'moss')]],lt)}
   if(id==='dry'){const kt=eback((lt-wt(b,'tun'))/.4); h+=chip('#a88a4a','<b>!</b>','Moss dries out',eback((lt-.2)/.4)*(1-clamp((lt-wt(b,'curls'))/.3)));
-    h+=labels([['“Tun”',V(0,.85,0),-40,-320,'#a77c4c',wt(b,'tun')]],lt);
+    h+=labels([['“Tun”',V(0,.85,walkZ),-40,-320,'#a77c4c',wt(b,'tun')]],lt);
     h+=meter('BODY WATER',1-.97*esm((lt-wt(b,'loses'))/1.2),'almost all of it lost','linear-gradient(90deg,#9fd8ff,#2a9df4)',eo((lt-wt(b,'loses')+.3)/.4),340)}
   if(id==='pause'){h+=meter('METABOLISM',lerp(1,.02,esm((lt-.2)/1.2)),'almost stopped','linear-gradient(90deg,#ffb36b,#ff6a3d)',eo(lt/.3),200);
     h+=chip('#7a5cd6','<b>❚❚</b>','Paused',eback((lt-wt(b,'paused'))/.4)).replace('top:200px','top:460px').replace('class="chip" style="','class="chip" style="top:470px;')}
-  if(id==='glass'){h+=labels([['Cell parts',V(CX-1.2,3.2,1),-40,-330,'#d0506a',.5],['Glass-like gel',V(CX+1.2,1.5,1.4),60,260,'#6fd0ff',wt(b,'glasslike')+.3]],lt)}
+  if(id==='glass'){h+=labels([['Cell parts',V(CX-1.2,3.2,1),-40,-330,'#d0506a',.5],['Glass-like gel',V(CX+1.6,2.6,1.4),-20,-420,'#6fd0ff',wt(b,'glasslike')+.3]],lt)}
   if(id==='dsup'){h+=labels([['DNA',V(DX-.7,1.2,0),-90,-20,'#3d7bf0',.4],['Dsup protein',V(DX+1.15,3,0),40,-260,'#3fff9a',wt(b,'wraps')+.4],['Radiation',V(DX-2.8,.2,0),-20,260,'#ffc400',wt(b,'radiation')]],lt);
     h+=chip('#3fbf5f','<b>i</b>','One species: Ramazzottius',eback((lt-.2)/.4)*(1-clamp((lt-wt(b,'wraps'))/.3)))}
   if(id==='space'){const k1=eback((lt-wt(b,'ten')+.2)/.4), k2=eback((lt-wt(b,'laid')+.2)/.4);
