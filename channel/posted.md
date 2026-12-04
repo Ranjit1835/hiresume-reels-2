@@ -7,3 +7,5 @@
 | 2026-12-03 | 19:35 AI | 02 | Embeddings: meaning as vectors | videos/2026-12-03-ai.mp4 | rendered (awaiting accounts) |
 | 2026-12-04 | 08:35 SWE | 03 | HTTP request/response + status codes | videos/2026-12-04-swe.mp4 | rendered (awaiting accounts) |
 | 2026-12-04 | 19:35 AI | 03 | Vector databases + similarity search | videos/2026-12-04-ai.mp4 | rendered (awaiting accounts) |
+| 2026-12-05 | 08:35 SWE | 04 | REST APIs (verbs, idempotency) | videos/2026-12-05-swe.mp4 | rendered (awaiting accounts) |
+| 2026-12-05 | 19:35 AI | 04 | Attention / transformers, simply | videos/2026-12-05-ai.mp4 | rendered (awaiting accounts) |
