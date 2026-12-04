@@ -1,0 +1,19 @@
+{
+ "title": "Why a camel's hump has no water in it",
+ "music_seed": 1, "bpm": 76, "voice": "am_michael", "speed": 1.1, "bgm": "cinematic", "bed": 0.30, "ducked": 0.12,
+ "pops": ["myth", "blood", "loss", "nose"],
+ "beats": [
+  {"id": "hook", "vo": "A camel can drink over 100 liters of water in about 13 minutes. And its hump holds none of it.",
+   "tts": "A camel can drink over a hundred liters of water, in about thirteen minutes. And its hump holds none of it.", "pad": 0.3},
+  {"id": "myth", "vo": "The hump isn't a water tank. It's fat. Stored energy for when food runs out. After a long time without food, it shrinks and flops over.", "pad": 0.25},
+  {"id": "heat", "vo": "Keeping that fat in one lump on its back, instead of all over its body, helps it lose heat in the desert sun.", "pad": 0.25},
+  {"id": "blood", "vo": "The real water trick is in its blood. Its red blood cells are oval, not round discs. They stay flexible, so blood keeps flowing when the camel dries out, and copes when it suddenly drinks a lot.", "pad": 0.25},
+  {"id": "loss", "vo": "A camel can lose up to 30% of its body weight in water and survive. For humans, losing about 15% can be deadly.",
+   "tts": "A camel can lose up to thirty percent of its body weight in water, and survive. For humans, losing about fifteen percent can be deadly.", "pad": 0.3},
+  {"id": "temp", "vo": "In the hottest months, its body temperature can swing from about 33 to 40 degrees Celsius, so it barely needs to sweat.",
+   "tts": "In the hottest months, its body temperature can swing from about thirty-three to forty degrees Celsius, so it barely needs to sweat.", "pad": 0.25},
+  {"id": "nose", "vo": "Even its nose saves water. It cools the air it breathes out and pulls the moisture back in. And its dung is so dry, people burn it as fuel.", "pad": 0.25},
+  {"id": "sand", "vo": "In a sandstorm, it closes its nostrils, and a clear third eyelid wipes sand from its eyes.", "pad": 0.4},
+  {"id": "cta", "vo": "Which animal should we explain next? Follow for more.", "pad": 0.8}
+ ]
+}
