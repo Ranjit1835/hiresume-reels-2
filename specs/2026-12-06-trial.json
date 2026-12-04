@@ -1,0 +1,211 @@
+{
+ "handle": "hiresume.in",
+ "label": "FOR JOB SEEKERS",
+ "voice": "am_michael",
+ "speed": 1.08,
+ "music_seed": 9,
+ "bpm": 100,
+ "beats": [
+  {
+   "vo": "Remote job rejected? Your resume never said remote.",
+   "v": "inbox",
+   "bg": "dark",
+   "speed": 1.15,
+   "pad": 0.1,
+   "hook_extra": 0.2,
+   "p": {
+    "kicker": "YOUR INBOX · REMOTE JOBS",
+    "title": "REJECTED.",
+    "count_from": 40,
+    "count_label": "REJECTION EMAILS",
+    "every": 0.17,
+    "sample": true,
+    "rows": [
+     [
+      "Talent Team",
+      "Re: Remote Product Designer role"
+     ],
+     [
+      "Recruiting",
+      "Thanks for applying to our remote team…"
+     ],
+     [
+      "Careers",
+      "Unfortunately, for this remote role…"
+     ],
+     [
+      "Hiring Team",
+      "We've decided to move forward with…"
+     ],
+     [
+      "People Team",
+      "We regret to inform you that…"
+     ],
+     [
+      "HR Department",
+      "Your application was not selected…"
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Applied.",
+   "v": "word",
+   "bg": "light",
+   "min": 0.8,
+   "p": {
+    "word": "APPLIED.",
+    "sub": "REMOTE ROLE · 8:47 AM"
+   }
+  },
+  {
+   "vo": "Screened.",
+   "v": "word",
+   "bg": "violet",
+   "min": 0.8,
+   "p": {
+    "word": "SCREENED.",
+    "sub": "8:48 AM"
+   }
+  },
+  {
+   "vo": "Skipped.",
+   "v": "word",
+   "bg": "pink",
+   "min": 0.8,
+   "p": {
+    "word": "SKIPPED.",
+    "sub": "NEXT MORNING"
+   }
+  },
+  {
+   "vo": "You've worked remotely. Your resume just never says so.",
+   "v": "chat",
+   "bg": "dark",
+   "pad": 0.5,
+   "p": {
+    "title": "SAYS WHO?",
+    "sub": "RECRUITER CHAT",
+    "sample": true,
+    "msgs": [
+     [
+      "them",
+      "Have you worked remotely before?"
+     ],
+     [
+      "me",
+      "Yes, two years on a fully remote team."
+     ],
+     [
+      "them",
+      "That's not anywhere on your resume."
+     ],
+     [
+      "me",
+      "Oh."
+     ]
+    ],
+    "badge": "Put it on the page."
+   }
+  },
+  {
+   "vo": "Remote jobs want proof, not promises.",
+   "v": "hook",
+   "bg": "light",
+   "pad": 0.3,
+   "p": {
+    "lines": [
+     "Remote jobs",
+     "want proof.",
+     "Not promises."
+    ],
+    "accent": [
+     2
+    ]
+   }
+  },
+  {
+   "vo": "Label your remote roles. Name the tools you used. Show results you delivered on your own.",
+   "v": "rows",
+   "bg": "violet",
+   "pad": 0.4,
+   "p": {
+    "title": "SHOW IT.",
+    "sub": "ON EVERY REMOTE APPLICATION",
+    "rows": [
+     [
+      "01  Label remote roles"
+     ],
+     [
+      "02  Name your remote tools"
+     ],
+     [
+      "03  Show results you owned"
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Not works well remotely. Shipped it, fully remote.",
+   "v": "strike",
+   "bg": "dark",
+   "pad": 0.3,
+   "p": {
+    "old": "Works well remotely",
+    "new": "Shipped it, fully remote.",
+    "sub": "The result, the tools, the time zone. On the page."
+   }
+  },
+  {
+   "vo": "Don't claim it. Show it.",
+   "v": "stack",
+   "bg": "light",
+   "pad": 0.4,
+   "p": {
+    "lines": [
+     [
+      "DON'T",
+      "w"
+     ],
+     [
+      "CLAIM IT.",
+      "a"
+     ],
+     [
+      "SHOW",
+      "w"
+     ],
+     [
+      "IT.",
+      "a"
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Fix your resume now. No subscriptions, we hate them. Not even a sign-up required.",
+   "tts": "Fix your resume, now! No subscriptions. We hate them. Not even a sign-up required.",
+   "v": "fixnow",
+   "bg": "pink",
+   "pad": 1.5,
+   "speed": 1.15,
+   "p": {
+    "label": "BEFORE YOUR NEXT APPLICATION",
+    "line_a": "Fix your resume",
+    "line_b": "now.",
+    "checks": [
+     [
+      "No",
+      "No subscriptions. We hate them."
+     ],
+     [
+      "Not",
+      "Not even a sign-up required."
+     ]
+    ],
+    "button": "Fix my resume  →",
+    "wordmark": "hiresume.in"
+   }
+  }
+ ]
+}

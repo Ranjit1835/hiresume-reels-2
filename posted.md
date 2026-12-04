@@ -12,3 +12,5 @@
 | 2026-12-03 (extra) | Tailoring per job: mirror their title, use their exact keywords, lead with relevant wins (sample-pulse-v3, posted manually) | pulse: inbox, word x4, rows, hook, rows, strike, stack, fixnow |
 | 2026-12-05 | Resume formatting for ATS: one column, standard section headings, plain text with no graphics | pulse: inbox, word x3, rows, hook, rows, strike, stack, fixnow |
 | 2026-12-05 (second) | First-job / entry-level resume: add a projects section, count internships & clubs, give each a result | pulse: inbox, word x4, chat, hook, rows, strike, stack, fixnow |
+| 2026-12-06 | LinkedIn vs resume: same titles & dates, headline = target role, add depth on LinkedIn | pulse: inbox, word x4, rows, hook, rows, strike, stack, fixnow |
+| 2026-12-06 (second) | Remote job applications: label remote roles, name your remote tools, show results you owned | pulse: inbox, word x3, chat, hook, rows, strike, stack, fixnow |
