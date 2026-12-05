@@ -9,3 +9,5 @@
 | 2026-12-04 | 19:35 AI | 03 | Vector databases + similarity search | videos/2026-12-04-ai.mp4 | rendered (awaiting accounts) |
 | 2026-12-05 | 08:35 SWE | 04 | REST APIs (verbs, idempotency) | videos/2026-12-05-swe.mp4 | rendered (awaiting accounts) |
 | 2026-12-05 | 19:35 AI | 04 | Attention / transformers, simply | videos/2026-12-05-ai.mp4 | rendered (awaiting accounts) |
+| 2026-12-06 | 08:35 SWE | 05 | SQL vs NoSQL | videos/2026-12-06-swe.mp4 | rendered (awaiting accounts) |
+| 2026-12-06 | 19:35 AI | 05 | Temperature, top-p, sampling | videos/2026-12-06-ai.mp4 | rendered (awaiting accounts) |
