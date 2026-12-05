@@ -1,0 +1,211 @@
+{
+ "handle": "hiresume.in",
+ "label": "FOR JOB SEEKERS",
+ "voice": "am_michael",
+ "speed": 1.08,
+ "music_seed": 10,
+ "bpm": 100,
+ "beats": [
+  {
+   "vo": "Your resume is costing you offers. Can you defend it?",
+   "v": "inbox",
+   "bg": "dark",
+   "speed": 1.15,
+   "pad": 0.1,
+   "hook_extra": 0.2,
+   "p": {
+    "kicker": "YOUR INBOX · AFTER INTERVIEWS",
+    "title": "REJECTED.",
+    "count_from": 40,
+    "count_label": "REJECTION EMAILS",
+    "every": 0.17,
+    "sample": true,
+    "rows": [
+     [
+      "Talent Team",
+      "Re: Your interview on Tuesday"
+     ],
+     [
+      "Recruiting",
+      "Thanks for meeting with our team…"
+     ],
+     [
+      "Hiring Team",
+      "After your final round, we've…"
+     ],
+     [
+      "Careers",
+      "Unfortunately, we've decided to…"
+     ],
+     [
+      "People Team",
+      "We regret to inform you that…"
+     ],
+     [
+      "HR Department",
+      "We won't be extending an offer…"
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Invited.",
+   "v": "word",
+   "bg": "light",
+   "min": 0.8,
+   "p": {
+    "word": "INVITED.",
+    "sub": "MONDAY · 9:15 AM"
+   }
+  },
+  {
+   "vo": "Asked.",
+   "v": "word",
+   "bg": "violet",
+   "min": 0.8,
+   "p": {
+    "word": "ASKED.",
+    "sub": "TELL ME ABOUT THIS LINE"
+   }
+  },
+  {
+   "vo": "Froze.",
+   "v": "word",
+   "bg": "pink",
+   "min": 0.8,
+   "p": {
+    "word": "FROZE.",
+    "sub": "11:42 AM"
+   }
+  },
+  {
+   "vo": "They asked about one line. You couldn't back it up.",
+   "v": "chat",
+   "bg": "dark",
+   "pad": 0.5,
+   "p": {
+    "title": "EXPLAIN?",
+    "sub": "INTERVIEW · ROUND 1",
+    "sample": true,
+    "msgs": [
+     [
+      "them",
+      "You wrote 'drove 30% growth'. How?"
+     ],
+     [
+      "me",
+      "It was more of a team effort."
+     ],
+     [
+      "them",
+      "So what was your part?"
+     ],
+     [
+      "me",
+      "Um…"
+     ]
+    ],
+    "badge": "Know every line."
+   }
+  },
+  {
+   "vo": "Every line on your resume is a question they'll ask.",
+   "v": "hook",
+   "bg": "light",
+   "pad": 0.3,
+   "p": {
+    "lines": [
+     "Every line",
+     "is a question",
+     "they'll ask."
+    ],
+    "accent": [
+     2
+    ]
+   }
+  },
+  {
+   "vo": "Have a story for every bullet. Know your real numbers. Cut anything you can't prove.",
+   "v": "rows",
+   "bg": "violet",
+   "pad": 0.4,
+   "p": {
+    "title": "PREP IT.",
+    "sub": "BEFORE EVERY INTERVIEW",
+    "rows": [
+     [
+      "01  A story for every bullet"
+     ],
+     [
+      "02  Know your real numbers"
+     ],
+     [
+      "03  Cut what you can't prove"
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Not what sounds impressive. What holds up when they ask.",
+   "v": "strike",
+   "bg": "pink",
+   "pad": 0.3,
+   "p": {
+    "old": "Sounds impressive",
+    "new": "Holds up when asked.",
+    "sub": "Every claim is one you can explain in detail."
+   }
+  },
+  {
+   "vo": "If it's on there, own it.",
+   "v": "stack",
+   "bg": "dark",
+   "pad": 0.4,
+   "p": {
+    "lines": [
+     [
+      "IF IT'S",
+      "w"
+     ],
+     [
+      "ON THERE,",
+      "a"
+     ],
+     [
+      "OWN",
+      "w"
+     ],
+     [
+      "IT.",
+      "a"
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Fix your resume now. No subscriptions, we hate them. Not even a sign-up required.",
+   "tts": "Fix your resume, now! No subscriptions. We hate them. Not even a sign-up required.",
+   "v": "fixnow",
+   "bg": "pink",
+   "pad": 1.5,
+   "speed": 1.15,
+   "p": {
+    "label": "BEFORE YOUR NEXT APPLICATION",
+    "line_a": "Fix your resume",
+    "line_b": "now.",
+    "checks": [
+     [
+      "No",
+      "No subscriptions. We hate them."
+     ],
+     [
+      "Not",
+      "Not even a sign-up required."
+     ]
+    ],
+    "button": "Fix my resume  →",
+    "wordmark": "hiresume.in"
+   }
+  }
+ ]
+}

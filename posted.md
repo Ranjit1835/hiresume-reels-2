@@ -14,3 +14,5 @@
 | 2026-12-05 (second) | First-job / entry-level resume: add a projects section, count internships & clubs, give each a result | pulse: inbox, word x4, chat, hook, rows, strike, stack, fixnow |
 | 2026-12-06 | LinkedIn vs resume: same titles & dates, headline = target role, add depth on LinkedIn | pulse: inbox, word x4, rows, hook, rows, strike, stack, fixnow |
 | 2026-12-06 (second) | Remote job applications: label remote roles, name your remote tools, show results you owned | pulse: inbox, word x3, chat, hook, rows, strike, stack, fixnow |
+| 2026-12-07 | Cover letter vs resume: resume = proof, letter = why this job, one story not a recap | pulse: inbox, word x4, rows, hook, rows, strike, stack, fixnow |
+| 2026-12-07 (second) | Interview-ready resume: a story for every bullet, know your real numbers, cut what you can't prove | pulse: inbox, word x3, chat, hook, rows, strike, stack, fixnow |
