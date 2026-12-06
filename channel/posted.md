@@ -11,3 +11,5 @@
 | 2026-12-05 | 19:35 AI | 04 | Attention / transformers, simply | videos/2026-12-05-ai.mp4 | rendered (awaiting accounts) |
 | 2026-12-06 | 08:35 SWE | 05 | SQL vs NoSQL | videos/2026-12-06-swe.mp4 | rendered (awaiting accounts) |
 | 2026-12-06 | 19:35 AI | 05 | Temperature, top-p, sampling | videos/2026-12-06-ai.mp4 | rendered (awaiting accounts) |
+| 2026-12-07 | 08:35 SWE | 06 | Database indexes (B-tree) | videos/2026-12-07-swe.mp4 | rendered (awaiting accounts) |
+| 2026-12-07 | 19:35 AI | 06 | Prompt basics: role, task, format | videos/2026-12-07-ai.mp4 | rendered (awaiting accounts) |
