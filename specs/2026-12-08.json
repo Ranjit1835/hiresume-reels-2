@@ -1,0 +1,218 @@
+{
+ "handle": "hiresume.in",
+ "label": "FOR JOB SEEKERS",
+ "voice": "am_michael",
+ "speed": 1.08,
+ "music_seed": 8,
+ "bpm": 100,
+ "beats": [
+  {
+   "vo": "Recruiters judge your resume before line one.",
+   "v": "inbox",
+   "bg": "dark",
+   "speed": 1.15,
+   "pad": 0.1,
+   "hook_extra": 0.2,
+   "p": {
+    "kicker": "YOUR INBOX · THIS MONTH",
+    "title": "NO REPLY.",
+    "count_from": 40,
+    "count_label": "REJECTION EMAILS",
+    "every": 0.17,
+    "sample": true,
+    "rows": [
+     [
+      "Recruiting",
+      "Re: Your application"
+     ],
+     [
+      "Talent Team",
+      "Thank you for your interest…"
+     ],
+     [
+      "Hiring Team",
+      "We've reviewed your profile…"
+     ],
+     [
+      "Careers",
+      "Unfortunately, we've decided to…"
+     ],
+     [
+      "People Team",
+      "We regret to inform you that…"
+     ],
+     [
+      "HR Department",
+      "Update on your application"
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Applied.",
+   "v": "word",
+   "bg": "light",
+   "min": 0.8,
+   "p": {
+    "word": "APPLIED.",
+    "sub": "8:47 AM"
+   }
+  },
+  {
+   "vo": "Opened.",
+   "v": "word",
+   "bg": "violet",
+   "min": 0.8,
+   "p": {
+    "word": "OPENED.",
+    "sub": "RECRUITER · 10:15 AM"
+   }
+  },
+  {
+   "vo": "Closed.",
+   "v": "word",
+   "bg": "pink",
+   "min": 0.8,
+   "p": {
+    "word": "CLOSED.",
+    "sub": "10:15 AM"
+   }
+  },
+  {
+   "vo": "An odd email. No LinkedIn. Your full home address.",
+   "v": "rows",
+   "bg": "dark",
+   "pad": 0.5,
+   "p": {
+    "title": "HEADER.",
+    "sub": "THE TOP OF YOUR RESUME",
+    "sample": true,
+    "rows": [
+     [
+      "partyking99@email.com",
+      "email",
+      "RED FLAG",
+      false
+     ],
+     [
+      "LinkedIn profile",
+      "link",
+      "MISSING",
+      false
+     ],
+     [
+      "12 Long St, Flat 4B…",
+      "full home address",
+      "TOO MUCH",
+      false
+     ],
+     [
+      "Jordan Lee · Data Analyst",
+      "name + target title",
+      "GOOD",
+      true
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "The top of your resume is your first impression.",
+   "v": "hook",
+   "bg": "light",
+   "pad": 0.3,
+   "p": {
+    "lines": [
+     "The top of",
+     "your resume is your",
+     "first impression."
+    ],
+    "accent": [
+     2
+    ]
+   }
+  },
+  {
+   "vo": "Use a professional email. Add your LinkedIn link. City and country is enough.",
+   "v": "rows",
+   "bg": "violet",
+   "pad": 0.4,
+   "p": {
+    "title": "FIX IT.",
+    "sub": "YOUR RESUME HEADER",
+    "rows": [
+     [
+      "01  Use a professional email"
+     ],
+     [
+      "02  Add your LinkedIn URL"
+     ],
+     [
+      "03  City and country only"
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Not your street address. Just your city and country.",
+   "v": "strike",
+   "bg": "pink",
+   "pad": 0.3,
+   "p": {
+    "old": "Full home address",
+    "new": "City, Country.",
+    "sub": "Recruiters don't need your street."
+   }
+  },
+  {
+   "vo": "Name. Title. Email. Link. That's it.",
+   "v": "stack",
+   "bg": "dark",
+   "pad": 0.4,
+   "p": {
+    "lines": [
+     [
+      "NAME.",
+      "w"
+     ],
+     [
+      "TITLE.",
+      "a"
+     ],
+     [
+      "EMAIL.",
+      "w"
+     ],
+     [
+      "LINK.",
+      "a"
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Fix your resume now. No subscriptions, we hate them. Not even a sign-up required.",
+   "tts": "Fix your resume, now! No subscriptions. We hate them. Not even a sign-up required.",
+   "v": "fixnow",
+   "bg": "pink",
+   "pad": 1.5,
+   "speed": 1.15,
+   "p": {
+    "label": "BEFORE YOUR NEXT APPLICATION",
+    "line_a": "Fix your resume",
+    "line_b": "now.",
+    "checks": [
+     [
+      "No",
+      "No subscriptions. We hate them."
+     ],
+     [
+      "Not",
+      "Not even a sign-up required."
+     ]
+    ],
+    "button": "Fix my resume  →",
+    "wordmark": "hiresume.in"
+   }
+  }
+ ]
+}
