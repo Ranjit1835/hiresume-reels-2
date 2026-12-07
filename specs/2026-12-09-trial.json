@@ -1,0 +1,186 @@
+{
+ "handle": "hiresume.in",
+ "label": "FOR JOB SEEKERS",
+ "voice": "am_michael",
+ "speed": 1.08,
+ "music_seed": 12,
+ "bpm": 100,
+ "beats": [
+  {
+   "vo": "Your bullets say what you did, not how much.",
+   "v": "inbox",
+   "bg": "dark",
+   "speed": 1.15,
+   "pad": 0.1,
+   "hook_extra": 0.2,
+   "sample": true,
+   "p": {
+    "kicker": "YOUR INBOX · THIS WEEK",
+    "title": "REJECTED.",
+    "count_from": 40,
+    "count_label": "REJECTION EMAILS",
+    "every": 0.17,
+    "sample": true
+   }
+  },
+  {
+   "vo": "Worked.",
+   "v": "word",
+   "bg": "light",
+   "min": 0.8,
+   "p": {
+    "word": "WORKED.",
+    "sub": "MON · 9:00 AM"
+   }
+  },
+  {
+   "vo": "Delivered.",
+   "v": "word",
+   "bg": "violet",
+   "min": 0.8,
+   "p": {
+    "word": "DELIVERED.",
+    "sub": "FRI · 6:30 PM"
+   }
+  },
+  {
+   "vo": "Wrote.",
+   "v": "word",
+   "bg": "pink",
+   "min": 0.8,
+   "p": {
+    "word": "WROTE.",
+    "sub": "\"HELPED WITH REPORTS\""
+   }
+  },
+  {
+   "vo": "Ask yourself how often, how many, and what changed.",
+   "v": "chat",
+   "bg": "dark",
+   "pad": 0.5,
+   "p": {
+    "title": "HOW MUCH?",
+    "sub": "A RECRUITER READS YOUR BULLET",
+    "sample": true,
+    "msgs": [
+     [
+      "them",
+      "'Helped with reports.' How many?"
+     ],
+     [
+      "me",
+      "Every week. For 3 teams."
+     ],
+     [
+      "them",
+      "Faster than before?"
+     ],
+     [
+      "me",
+      "Cut from 2 days to 1."
+     ]
+    ],
+    "badge": "Put that in the bullet."
+   }
+  },
+  {
+   "vo": "No metric? Count the scope, not just the task.",
+   "v": "hook",
+   "bg": "light",
+   "pad": 0.3,
+   "p": {
+    "lines": [
+     "No metric?",
+     "Count the scope,",
+     "not just the task."
+    ],
+    "accent": [
+     2
+    ]
+   }
+  },
+  {
+   "vo": "Count the people or items. Say how often. Show before and after.",
+   "v": "rows",
+   "bg": "violet",
+   "pad": 0.4,
+   "p": {
+    "title": "COUNT IT.",
+    "sub": "WHEN YOU HAVE NO METRICS",
+    "rows": [
+     [
+      "01  How many: people, items"
+     ],
+     [
+      "02  How often: daily, weekly"
+     ],
+     [
+      "03  Before vs after"
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Not helped with reports. Built weekly reports for three teams.",
+   "v": "strike",
+   "bg": "pink",
+   "pad": 0.3,
+   "p": {
+    "old": "Helped with reports",
+    "new": "Weekly reports, 3 teams.",
+    "sub": "Scope is proof."
+   }
+  },
+  {
+   "vo": "How many. How often. What changed. That's proof.",
+   "v": "stack",
+   "bg": "dark",
+   "pad": 0.4,
+   "p": {
+    "lines": [
+     [
+      "HOW MANY.",
+      "w"
+     ],
+     [
+      "HOW OFTEN.",
+      "a"
+     ],
+     [
+      "WHAT CHANGED.",
+      "w"
+     ],
+     [
+      "THAT'S PROOF.",
+      "a"
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Fix your resume now. No subscriptions, we hate them. Not even a sign-up required.",
+   "tts": "Fix your resume, now! No subscriptions. We hate them. Not even a sign-up required.",
+   "v": "fixnow",
+   "bg": "pink",
+   "pad": 1.5,
+   "speed": 1.15,
+   "p": {
+    "label": "BEFORE YOUR NEXT APPLICATION",
+    "line_a": "Fix your resume",
+    "line_b": "now.",
+    "checks": [
+     [
+      "No",
+      "No subscriptions. We hate them."
+     ],
+     [
+      "Not",
+      "Not even a sign-up required."
+     ]
+    ],
+    "button": "Fix my resume  →",
+    "wordmark": "hiresume.in"
+   }
+  }
+ ]
+}
