@@ -1,0 +1,50 @@
+from engine_cards import *
+
+# Terminal is real: Python 3 + tiktoken cl100k_base, run on 2026-12-07. system.txt =
+# "You are a friendly SQL tutor for beginners. Answer in at most 3 short lines with one example query.
+#  If a question is not about SQL, politely decline."  -> 33 tokens.
+SPEC = {
+    "title": "DAY 07/30 · SYSTEM PROMPTS", "tag": "AI ENGINEER", "voice": "af_heart", "speed": 1.08, "music_seed": 8,
+    "cards": [
+        {"id": "hook", "type": "hero", "x": 0, "y": 0, "zoom": 1.12,
+         "p": {"label": "DAY 07 / 30  ·  /system", "lines": ["Same rules,", "every chat?", "System prompt."], "size": 96}},
+        {"id": "roles", "type": "list", "x": 720, "y": 760, "counter": "01 / 03", "zoom": 1.1,
+         "p": {"label": "CONCEPT 01 · /roles", "title": "Three message roles", "at": 1.6, "gap": 1.5,
+               "rows": [("SYSTEM", "rules for the whole chat"), ("USER", "this turn's request"), ("ASSISTANT", "the model's replies")]}},
+        {"id": "inside", "type": "list", "x": -40, "y": 1520, "counter": "02 / 03", "zoom": 1.1,
+         "p": {"label": "CONCEPT 02 · /what-goes-in", "title": "What goes in it", "at": 1.2, "gap": 1.6,
+               "rows": [("PERSONA", "who it acts as"), ("RULES", "do this, never that"), ("FORMAT", "how replies look")]}},
+        {"id": "resend", "type": "hops", "x": 720, "y": 2280, "counter": "03 / 03", "zoom": 1.1,
+         "p": {"label": "CONCEPT 03 · /every-call", "title": "Sent on every call",
+               "nodes": [("System prompt", "first"), ("Chat history", "so far"), ("New message", "user"), ("Model", "reads it all")],
+               "seq": [(0, 0, 0), (0, 1.5, 1), (0, 2.6, 2), (0, 3.7, 3)],
+               "badge": "Costs tokens", "badge_beat": 1}},
+        {"id": "py", "type": "term", "x": -20, "y": 3040, "zoom": 1.1,
+         "p": {"label": "python3", "speed": 40, "start": .4,
+               "lines": [(">>> import tiktoken", AMB), (">>> enc = tiktoken.get_encoding('cl100k_base')", AMB),
+                         (">>> sp = open('system.txt').read()", AMB), (">>> len(enc.encode(sp))", AMB), ("33", ACC),
+                         (">>> # resent with EVERY call", DIM), (">>> 33 * 1000      # 1,000 calls", AMB), ("33000", ACC)]}},
+        {"id": "iq", "type": "question", "x": 720, "y": 3800, "zoom": 1.1,
+         "p": {"q": ["Does a system", "prompt stop \"ignore", "your rules\"?"],
+               "a": ["Not reliably. It guides,", "it doesn't enforce. Check in code."], "a_beat": 1}},
+        {"id": "cta", "type": "cta", "x": 0, "y": 4560, "zoom": 1.1,
+         "p": {"kicker": "TOMORROW · DAY 08 / 30", "big": "FEW-SHOT", "pill": "Follow for all 30 days"}},
+    ],
+    "beats": [
+        {"card": "hook", "vo": "Stop repeating your rules in every message. Use a system prompt.", "pad": .3},
+        {"card": "roles", "vo": "Chat models take messages with roles. System sets the rules for the whole conversation. User is the request. Assistant is the model's reply.",
+         "pad": .4},
+        {"card": "inside", "vo": "A good system prompt sets a persona, clear rules, do this, never that, and the format every reply should follow.",
+         "pad": .4},
+        {"card": "resend", "vo": "The API doesn't remember you. On every call, your app sends the system prompt, the chat history, and the new message.",
+         "tts": "The A.P.I. doesn't remember you. On every call, your app sends the system prompt, the chat history, and the new message.", "pad": .3},
+        {"card": "resend", "vo": "So a long system prompt costs tokens on every single request.", "first": False, "pad": .5},
+        {"card": "py", "vo": "Count it with tiktoken. This tutor prompt is 33 tokens. Across a thousand calls, that's 33 thousand input tokens.",
+         "tts": "Count it with tick token. This tutor prompt is thirty three tokens. Across a thousand calls, that's thirty three thousand input tokens.", "pad": 1.4},
+        {"card": "iq", "vo": "Interview question: does a system prompt stop a user who says, ignore your rules?"},
+        {"card": "iq", "vo": "Not reliably. It guides the model, but it doesn't enforce anything. Put real checks in your code.",
+         "first": False, "pad": .5},
+        {"card": "cta", "vo": "Tomorrow, day eight: few-shot prompting. Follow for all 30 days.",
+         "tts": "Tomorrow, day eight. Few shot prompting. Follow, for all thirty days.", "pad": .6},
+    ],
+}

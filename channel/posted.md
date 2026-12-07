@@ -13,3 +13,5 @@
 | 2026-12-06 | 19:35 AI | 05 | Temperature, top-p, sampling | videos/2026-12-06-ai.mp4 | rendered (awaiting accounts) |
 | 2026-12-07 | 08:35 SWE | 06 | Database indexes (B-tree) | videos/2026-12-07-swe.mp4 | rendered (awaiting accounts) |
 | 2026-12-07 | 19:35 AI | 06 | Prompt basics: role, task, format | videos/2026-12-07-ai.mp4 | rendered (awaiting accounts) |
+| 2026-12-08 | 08:35 SWE | 07 | Caching + Redis (cache-aside, TTL) | videos/2026-12-08-swe.mp4 | rendered (awaiting accounts) |
+| 2026-12-08 | 19:35 AI | 07 | System prompts | videos/2026-12-08-ai.mp4 | rendered (awaiting accounts) |
