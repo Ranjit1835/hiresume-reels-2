@@ -20,3 +20,5 @@
 | 2026-12-08 (second) | Proofreading: read it out loud, one date format, past tense for past roles | pulse: inbox, word x3, chat, hook, rows, strike, stack, fixnow |
 | 2026-12-09 | Promoted at one company: list the company once, stack every title with its dates, put wins under each title | pulse: inbox, word x4, rows, hook, rows, strike, stack, fixnow |
 | 2026-12-09 (second) | No metrics? Show scope: how many (people, items), how often, before vs after | pulse: inbox, word x3, chat, hook, rows, strike, stack, fixnow |
+| 2026-12-10 | Education section placement: experienced? put it last, new grad? put it first, cut high school once you have a degree | pulse: inbox, word x4, rows, hook, rows, strike, stack, fixnow |
+| 2026-12-10 (second) | Freelance work on a resume: title + dates like a job, group projects under it, one result per project | pulse: inbox, word x3, chat, hook, rows, strike, stack, fixnow |
