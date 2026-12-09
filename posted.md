@@ -22,3 +22,5 @@
 | 2026-12-09 (second) | No metrics? Show scope: how many (people, items), how often, before vs after | pulse: inbox, word x3, chat, hook, rows, strike, stack, fixnow |
 | 2026-12-10 | Education section placement: experienced? put it last, new grad? put it first, cut high school once you have a degree | pulse: inbox, word x4, rows, hook, rows, strike, stack, fixnow |
 | 2026-12-10 (second) | Freelance work on a resume: title + dates like a job, group projects under it, one result per project | pulse: inbox, word x3, chat, hook, rows, strike, stack, fixnow |
+| 2026-12-11 | Resume file check: send the file type they ask for, real text not an image, name it First-Last-Resume | pulse: inbox, word x4, rows, hook, rows, strike, stack, fixnow |
+| 2026-12-11 (second) | Certifications on a resume: name + issuer + year, only ones this job values, in progress? add the expected date | pulse: inbox, word x3, chat, hook, rows, strike, stack, fixnow |

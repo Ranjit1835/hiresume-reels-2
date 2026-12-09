@@ -1,0 +1,229 @@
+{
+ "handle": "hiresume.in",
+ "label": "FOR JOB SEEKERS",
+ "voice": "am_michael",
+ "speed": 1.08,
+ "bpm": 100,
+ "music_seed": 11,
+ "beats": [
+  {
+   "vo": "Your resume file is costing you interviews. Here's why.",
+   "v": "inbox",
+   "bg": "dark",
+   "speed": 1.15,
+   "pad": 0.1,
+   "hook_extra": 0.2,
+   "sample": true,
+   "p": {
+    "kicker": "YOUR INBOX · THIS MONTH",
+    "title": "NO REPLY.",
+    "count_from": 40,
+    "count_label": "REJECTION EMAILS",
+    "every": 0.17,
+    "sample": true,
+    "rows": [
+     [
+      "Recruiting",
+      "Re: Your application"
+     ],
+     [
+      "Talent Team",
+      "Thank you for applying…"
+     ],
+     [
+      "Hiring Team",
+      "We've chosen other candidates…"
+     ],
+     [
+      "Careers",
+      "Unfortunately, we've decided to…"
+     ],
+     [
+      "People Team",
+      "Your application was not selected"
+     ],
+     [
+      "HR Department",
+      "Update on your application"
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Designed.",
+   "v": "word",
+   "bg": "light",
+   "p": {
+    "word": "DESIGNED.",
+    "sub": "SUN · 11:40 PM"
+   },
+   "min": 0.8
+  },
+  {
+   "vo": "Exported.",
+   "v": "word",
+   "bg": "violet",
+   "p": {
+    "word": "EXPORTED.",
+    "sub": "AS AN IMAGE"
+   },
+   "min": 0.8
+  },
+  {
+   "vo": "Uploaded.",
+   "v": "word",
+   "bg": "pink",
+   "p": {
+    "word": "UPLOADED.",
+    "sub": "SUN · 11:52 PM"
+   },
+   "min": 0.8
+  },
+  {
+   "vo": "Unreadable.",
+   "v": "word",
+   "bg": "violet",
+   "p": {
+    "word": "UNREADABLE.",
+    "sub": "TO THE SYSTEM",
+    "color": "accent"
+   }
+  },
+  {
+   "vo": "The system tried to read your file. It found nothing to read.",
+   "v": "rows",
+   "bg": "dark",
+   "pad": 0.4,
+   "p": {
+    "title": "PARSED.",
+    "sub": "WHAT THE SYSTEM READ FROM AN IMAGE FILE",
+    "sample": true,
+    "rows": [
+     [
+      "Name",
+      "from your file",
+      "EMPTY",
+      false
+     ],
+     [
+      "Job titles",
+      "from your file",
+      "EMPTY",
+      false
+     ],
+     [
+      "Skills",
+      "from your file",
+      "EMPTY",
+      false
+     ],
+     [
+      "Experience",
+      "from your file",
+      "EMPTY",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "If they can't read it, they can't shortlist it.",
+   "v": "hook",
+   "bg": "light",
+   "pad": 0.3,
+   "p": {
+    "lines": [
+     "If they can't read it,",
+     "they can't",
+     "shortlist it."
+    ],
+    "accent": [
+     2
+    ]
+   }
+  },
+  {
+   "vo": "Send the file type they ask for. Real text, not an image. And a clear file name.",
+   "v": "rows",
+   "bg": "violet",
+   "pad": 0.4,
+   "p": {
+    "title": "CHECK IT.",
+    "sub": "BEFORE YOU HIT SEND",
+    "rows": [
+     [
+      "01  Send the type they ask for"
+     ],
+     [
+      "02  Real text, not an image"
+     ],
+     [
+      "03  Name it: First-Last-Resume"
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Not final version seven. Your name.",
+   "v": "strike",
+   "bg": "pink",
+   "pad": 0.3,
+   "p": {
+    "old": "resume_final_v7.pdf",
+    "new": "Jane-Doe-Resume.pdf",
+    "sub": "Easy to read. Easy to find."
+   }
+  },
+  {
+   "vo": "Right file. Real text. Clear name. Ready to send.",
+   "v": "stack",
+   "bg": "dark",
+   "pad": 0.4,
+   "p": {
+    "lines": [
+     [
+      "RIGHT FILE.",
+      "w"
+     ],
+     [
+      "REAL TEXT.",
+      "a"
+     ],
+     [
+      "CLEAR NAME.",
+      "w"
+     ],
+     [
+      "READY.",
+      "a"
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Fix your resume now. No subscriptions, we hate them. Not even a sign-up required.",
+   "tts": "Fix your resume, now! No subscriptions. We hate them. Not even a sign-up required.",
+   "v": "fixnow",
+   "bg": "pink",
+   "pad": 1.5,
+   "speed": 1.15,
+   "p": {
+    "label": "BEFORE YOUR NEXT APPLICATION",
+    "line_a": "Fix your resume",
+    "line_b": "now.",
+    "checks": [
+     [
+      "No",
+      "No subscriptions. We hate them."
+     ],
+     [
+      "Not",
+      "Not even a sign-up required."
+     ]
+    ],
+    "button": "Fix my resume  →",
+    "wordmark": "hiresume.in"
+   }
+  }
+ ]
+}
