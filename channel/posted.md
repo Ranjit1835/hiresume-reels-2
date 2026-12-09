@@ -15,3 +15,5 @@
 | 2026-12-07 | 19:35 AI | 06 | Prompt basics: role, task, format | videos/2026-12-07-ai.mp4 | rendered (awaiting accounts) |
 | 2026-12-08 | 08:35 SWE | 07 | Caching + Redis (cache-aside, TTL) | videos/2026-12-08-swe.mp4 | rendered (awaiting accounts) |
 | 2026-12-08 | 19:35 AI | 07 | System prompts | videos/2026-12-08-ai.mp4 | rendered (awaiting accounts) |
+| 2026-12-09 | 08:35 SWE | 08 | Load balancers | videos/2026-12-09-swe.mp4 | rendered (awaiting accounts) |
+| 2026-12-09 | 19:35 AI | 08 | Few-shot prompting | videos/2026-12-09-ai.mp4 | rendered (awaiting accounts) |
