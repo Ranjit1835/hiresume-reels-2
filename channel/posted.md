@@ -17,3 +17,5 @@
 | 2026-12-08 | 19:35 AI | 07 | System prompts | videos/2026-12-08-ai.mp4 | rendered (awaiting accounts) |
 | 2026-12-09 | 08:35 SWE | 08 | Load balancers | videos/2026-12-09-swe.mp4 | rendered (awaiting accounts) |
 | 2026-12-09 | 19:35 AI | 08 | Few-shot prompting | videos/2026-12-09-ai.mp4 | rendered (awaiting accounts) |
+| 2026-12-10 | 08:35 SWE | 09 | CDNs | videos/2026-12-10-swe.mp4 | rendered (awaiting accounts) |
+| 2026-12-10 | 19:35 AI | 09 | Hallucinations: why they happen | videos/2026-12-10-ai.mp4 | rendered (awaiting accounts) |

@@ -1,0 +1,53 @@
+from engine_cards import *
+
+# Terminal is real: Python 3, run on 2026-12-10 (tracebacks trimmed to the final line, long lines wrapped).
+#   json.parse('{}')    -> AttributeError: module 'json' has no attribute 'parse'   (json.parse is JavaScript)
+#   import fastjsonify  -> ModuleNotFoundError: No module named 'fastjsonify'      (pip: "No matching distribution found")
+SPEC = {
+    "title": "DAY 09/30 · HALLUCINATIONS", "tag": "AI ENGINEER", "voice": "af_heart", "speed": 1.08, "music_seed": 10,
+    "cards": [
+        {"id": "hook", "type": "hero", "x": 0, "y": 0, "zoom": 1.12,
+         "p": {"label": "DAY 09 / 30  ·  /hallucinations", "lines": ["Your AI", "made it up.", "You bought it."], "size": 92}},
+        {"id": "why", "type": "list", "x": 720, "y": 760, "counter": "01 / 03", "zoom": 1.1,
+         "p": {"label": "CONCEPT 01 · /why", "title": "Why it happens", "at": 1.0, "gap": 2.1,
+               "rows": [("PREDICTS", "the next likely token"), ("NO CHECK", "no built-in fact lookup"), ("GAPS", "unsure → fluent guess")]}},
+        {"id": "fakes", "type": "list", "x": -40, "y": 1520, "counter": "02 / 03", "zoom": 1.1,
+         "p": {"label": "CONCEPT 02 · /examples", "title": "Classic fakes", "at": 1.0, "gap": 1.5,
+               "rows": [("CITATIONS", "papers that don't exist"), ("CODE", "made-up functions"), ("DETAILS", "confident, wrong facts")]}},
+        {"id": "fix", "type": "list", "x": 720, "y": 2280, "counter": "03 / 03", "zoom": 1.1,
+         "p": {"label": "CONCEPT 03 · /reduce", "title": "Reduce it", "at": 2.4, "gap": 2.2,
+               "rows": [("GROUND", "give it sources (RAG)"), ("PERMIT", "allow \"I don't know\""), ("VERIFY", "run code, check links")]}},
+        {"id": "py", "type": "term", "x": -20, "y": 3040, "zoom": 1.1,
+         "p": {"label": "python3", "speed": 44, "start": .3,
+               "lines": [(">>> import json", AMB), (">>> json.parse('{}')", AMB),
+                         ("AttributeError: module 'json'", ACC2), ("  has no attribute 'parse'", ACC2),
+                         (">>> import fastjsonify", AMB), ("ModuleNotFoundError: No module", ACC2), ("  named 'fastjsonify'", ACC2),
+                         ("", TXT), ("# tracebacks trimmed", DIM)]}},
+        {"id": "iq", "type": "question", "x": 720, "y": 3800, "zoom": 1.1,
+         "p": {"q": ["Temperature 0.", "No more", "hallucinations?"],
+               "a": ["No. Less random, not more true.", "Likeliest ≠ correct."], "a_beat": 1}},
+        {"id": "cta", "type": "cta", "x": 0, "y": 4560, "zoom": 1.1,
+         "p": {"kicker": "TOMORROW · DAY 10 / 30", "big": "RAG", "pill": "Follow for all 30 days"}},
+    ],
+    "beats": [
+        {"card": "hook", "vo": "Your AI made up an answer, and you believed it. Here's why that happens.",
+         "tts": "Your A.I. made up an answer, and you believed it. Here's why that happens.", "pad": .3},
+        {"card": "why", "vo": "An LLM predicts the next likely token. It has no built-in fact check. So when it's unsure, it still writes something that sounds right.",
+         "tts": "An L.L.M. predicts the next likely token. It has no built-in fact check. So when it's unsure, it still writes something that sounds right.",
+         "pad": .5},
+        {"card": "fakes", "vo": "Classic examples: citations to papers that don't exist, code that calls made-up functions, and confident but wrong details.",
+         "pad": .5},
+        {"card": "fix", "vo": "You can't remove it completely, but you can reduce it. Ground the model in real sources, that's RAG. Let it say I don't know. And verify: run the code, check the links.",
+         "tts": "You can't remove it completely, but you can reduce it. Ground the model in real sources. That's rag. Let it say, I don't know. And verify. Run the code, check the links.",
+         "pad": .5},
+        {"card": "py", "vo": "Verifying takes seconds. json dot parse? That's JavaScript, Python has no such function. And this package name? It doesn't exist.",
+         "tts": "Verifying takes seconds. Jason dot parse? That's JavaScript. Python has no such function. And this package name? It doesn't exist.",
+         "pad": 1.4},
+        {"card": "iq", "vo": "Interview question: does temperature zero stop hallucinations?",
+         "tts": "Interview question. Does temperature zero, stop hallucinations?", "pad": .4},
+        {"card": "iq", "vo": "No. It makes the output less random, not more correct. The most likely answer can still be wrong.",
+         "first": False, "pad": .5},
+        {"card": "cta", "vo": "Tomorrow, day ten: RAG, end to end. How to ground answers in your own data. Follow for all 30 days.",
+         "tts": "Tomorrow, day ten. Rag, end to end. How to ground answers in your own data. Follow, for all thirty days.", "pad": .6},
+    ],
+}
