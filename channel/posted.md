@@ -19,3 +19,5 @@
 | 2026-12-09 | 19:35 AI | 08 | Few-shot prompting | videos/2026-12-09-ai.mp4 | rendered (awaiting accounts) |
 | 2026-12-10 | 08:35 SWE | 09 | CDNs | videos/2026-12-10-swe.mp4 | rendered (awaiting accounts) |
 | 2026-12-10 | 19:35 AI | 09 | Hallucinations: why they happen | videos/2026-12-10-ai.mp4 | rendered (awaiting accounts) |
+| 2026-12-11 | 08:35 SWE | 10 | Vertical vs horizontal scaling | videos/2026-12-11-swe.mp4 | rendered (awaiting accounts) |
+| 2026-12-11 | 19:35 AI | 10 | RAG end to end | videos/2026-12-11-ai.mp4 | rendered (awaiting accounts) |
