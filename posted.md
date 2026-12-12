@@ -26,3 +26,5 @@
 | 2026-12-11 (second) | Certifications on a resume: name + issuer + year, only ones this job values, in progress? add the expected date | pulse: inbox, word x3, chat, hook, rows, strike, stack, fixnow |
 | 2026-12-12 | Bullet points that get read: start with a strong verb, keep it to two lines, end with the result | pulse: inbox, word x4, rows, hook, rows, strike, stack, fixnow |
 | 2026-12-12 (second) | Contract roles / short stints: add "Contract" to the title, group short gigs together, lead with what you delivered | pulse: inbox, word x3, chat, hook, rows, strike, stack, fixnow |
+| 2026-12-13 | Acronyms & exact keywords: write the full term + acronym, copy their exact spelling, use it in a bullet too | pulse: inbox, word x3, rows, hook, rows, strike, stack, fixnow |
+| 2026-12-13 (second) | Resume headline under your name: the job title you want, your specialty, one proof point | pulse: inbox, word x3, chat, hook, rows, strike, stack, fixnow |
