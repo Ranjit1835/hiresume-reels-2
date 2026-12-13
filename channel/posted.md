@@ -23,3 +23,5 @@
 | 2026-12-11 | 19:35 AI | 10 | RAG end to end | videos/2026-12-11-ai.mp4 | rendered (awaiting accounts) |
 | 2026-12-12 | 08:35 SWE | 11 | Docker containers vs VMs | videos/2026-12-12-swe.mp4 | rendered (awaiting accounts) |
 | 2026-12-12 | 19:35 AI | 11 | Chunking strategies | videos/2026-12-12-ai.mp4 | rendered (awaiting accounts) |
+| 2026-12-13 | 08:35 SWE | 12 | Kubernetes basics (pods, deployments) | videos/2026-12-13-swe.mp4 | rendered (awaiting accounts) |
+| 2026-12-13 | 19:35 AI | 12 | Reranking | videos/2026-12-13-ai.mp4 | rendered (awaiting accounts) |
