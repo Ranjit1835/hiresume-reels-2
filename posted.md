@@ -28,3 +28,5 @@
 | 2026-12-12 (second) | Contract roles / short stints: add "Contract" to the title, group short gigs together, lead with what you delivered | pulse: inbox, word x3, chat, hook, rows, strike, stack, fixnow |
 | 2026-12-13 | Acronyms & exact keywords: write the full term + acronym, copy their exact spelling, use it in a bullet too | pulse: inbox, word x3, rows, hook, rows, strike, stack, fixnow |
 | 2026-12-13 (second) | Resume headline under your name: the job title you want, your specialty, one proof point | pulse: inbox, word x3, chat, hook, rows, strike, stack, fixnow |
+| 2026-12-14 | Unusual job titles: keep your official title, add the standard title in brackets, never inflate your level | pulse: inbox, word x3, rows, hook, rows, strike, stack, fixnow |
+| 2026-12-14 (second) | Soft skills: cut the soft-skill list, show each skill in a bullet, end with the result | pulse: inbox, word x3, chat, hook, rows, strike, stack, fixnow |
