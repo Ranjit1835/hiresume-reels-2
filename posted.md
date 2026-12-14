@@ -30,3 +30,5 @@
 | 2026-12-13 (second) | Resume headline under your name: the job title you want, your specialty, one proof point | pulse: inbox, word x3, chat, hook, rows, strike, stack, fixnow |
 | 2026-12-14 | Unusual job titles: keep your official title, add the standard title in brackets, never inflate your level | pulse: inbox, word x3, rows, hook, rows, strike, stack, fixnow |
 | 2026-12-14 (second) | Soft skills: cut the soft-skill list, show each skill in a bullet, end with the result | pulse: inbox, word x3, chat, hook, rows, strike, stack, fixnow |
+| 2026-12-15 | Read the job post before applying: highlight repeated words, separate the must-haves, match those first | pulse: inbox, word x3, rows, hook, rows, strike, stack, fixnow |
+| 2026-12-15 (second) | Languages on a resume: name each language, add a clear level (Native, B2…), be ready to use it | pulse: inbox, word x3, chat, hook, rows, strike, stack, fixnow |

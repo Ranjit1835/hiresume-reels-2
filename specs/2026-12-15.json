@@ -1,0 +1,220 @@
+{
+ "handle": "hiresume.in",
+ "label": "FOR JOB SEEKERS",
+ "voice": "am_michael",
+ "speed": 1.08,
+ "bpm": 100,
+ "music_seed": 15,
+ "beats": [
+  {
+   "vo": "Stop applying before you read the job post twice.",
+   "v": "inbox",
+   "bg": "dark",
+   "speed": 1.15,
+   "pad": 0.1,
+   "hook_extra": 0.2,
+   "sample": true,
+   "p": {
+    "kicker": "YOUR INBOX · THIS WEEK",
+    "title": "REJECTED.",
+    "count_from": 40,
+    "count_label": "REJECTION EMAILS",
+    "every": 0.17,
+    "sample": true,
+    "rows": [
+     [
+      "Recruiting",
+      "Re: Your application"
+     ],
+     [
+      "Hiring Team",
+      "We've chosen other candidates…"
+     ],
+     [
+      "Talent Team",
+      "Thank you for applying…"
+     ],
+     [
+      "Careers",
+      "Unfortunately, we've decided to…"
+     ],
+     [
+      "People Team",
+      "Your application was not selected"
+     ],
+     [
+      "HR Department",
+      "Update on your application"
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Skimmed.",
+   "v": "word",
+   "bg": "light",
+   "min": 0.8,
+   "p": {
+    "word": "SKIMMED.",
+    "sub": "8:58 AM · THE JOB POST"
+   }
+  },
+  {
+   "vo": "Applied.",
+   "v": "word",
+   "bg": "violet",
+   "min": 0.8,
+   "p": {
+    "word": "APPLIED.",
+    "sub": "9:00 AM"
+   }
+  },
+  {
+   "vo": "Rejected.",
+   "v": "word",
+   "bg": "pink",
+   "min": 0.8,
+   "p": {
+    "word": "REJECTED.",
+    "sub": "2 DAYS LATER"
+   }
+  },
+  {
+   "vo": "The post asked for SQL three times. Your resume never said it.",
+   "tts": "The post asked for S.Q.L. three times. Your resume never said it.",
+   "v": "rows",
+   "bg": "dark",
+   "pad": 0.4,
+   "p": {
+    "title": "MISSED.",
+    "sub": "WHAT THE JOB POST ASKED FOR",
+    "sample": true,
+    "rows": [
+     [
+      "SQL",
+      "required · mentioned 3x",
+      "MISSING",
+      false
+     ],
+     [
+      "Stakeholder reports",
+      "required · mentioned 2x",
+      "MISSING",
+      false
+     ],
+     [
+      "Excel",
+      "nice to have",
+      "FOUND",
+      true
+     ],
+     [
+      "Python",
+      "nice to have",
+      "FOUND",
+      true
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "The job post tells you what to write.",
+   "v": "hook",
+   "bg": "light",
+   "pad": 0.3,
+   "p": {
+    "lines": [
+     "The job post",
+     "tells you",
+     "what to write."
+    ],
+    "accent": [
+     2
+    ]
+   }
+  },
+  {
+   "vo": "Highlight the words they repeat. Separate the must-haves. Match those first.",
+   "v": "rows",
+   "bg": "violet",
+   "pad": 0.4,
+   "p": {
+    "title": "DECODE IT.",
+    "sub": "BEFORE EVERY APPLICATION",
+    "rows": [
+     [
+      "01  Highlight repeated words"
+     ],
+     [
+      "02  Separate the must-haves"
+     ],
+     [
+      "03  Match those first"
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Not skim and apply. Decode, then apply.",
+   "v": "strike",
+   "bg": "pink",
+   "pad": 0.3,
+   "p": {
+    "old": "Skim and apply",
+    "new": "Decode, then apply.",
+    "sub": "Read it twice. Then tailor your resume."
+   }
+  },
+  {
+   "vo": "Read it. Decode it. Match it. Noticed.",
+   "v": "stack",
+   "bg": "dark",
+   "pad": 0.4,
+   "p": {
+    "lines": [
+     [
+      "READ IT.",
+      "w"
+     ],
+     [
+      "DECODE IT.",
+      "a"
+     ],
+     [
+      "MATCH IT.",
+      "w"
+     ],
+     [
+      "NOTICED.",
+      "a"
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Fix your resume now. No subscriptions, we hate them. Not even a sign-up required.",
+   "tts": "Fix your resume, now! No subscriptions. We hate them. Not even a sign-up required.",
+   "v": "fixnow",
+   "bg": "pink",
+   "pad": 1.5,
+   "speed": 1.15,
+   "p": {
+    "label": "BEFORE YOUR NEXT APPLICATION",
+    "line_a": "Fix your resume",
+    "line_b": "now.",
+    "checks": [
+     [
+      "No",
+      "No subscriptions. We hate them."
+     ],
+     [
+      "Not",
+      "Not even a sign-up required."
+     ]
+    ],
+    "button": "Fix my resume  →",
+    "wordmark": "hiresume.in"
+   }
+  }
+ ]
+}

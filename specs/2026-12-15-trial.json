@@ -1,0 +1,210 @@
+{
+ "handle": "hiresume.in",
+ "label": "FOR JOB SEEKERS",
+ "voice": "am_michael",
+ "speed": 1.08,
+ "bpm": 100,
+ "music_seed": 18,
+ "beats": [
+  {
+   "vo": "Stop writing fluent on your resume. Here's why.",
+   "v": "inbox",
+   "bg": "dark",
+   "speed": 1.15,
+   "pad": 0.1,
+   "hook_extra": 0.2,
+   "sample": true,
+   "p": {
+    "kicker": "YOUR INBOX · THIS MONTH",
+    "title": "GHOSTED.",
+    "count_from": 40,
+    "count_label": "REJECTION EMAILS",
+    "every": 0.17,
+    "sample": true,
+    "rows": [
+     [
+      "Talent Team",
+      "Re: Your application"
+     ],
+     [
+      "Careers",
+      "We regret to inform you that…"
+     ],
+     [
+      "Recruiting",
+      "Thank you for your interest…"
+     ],
+     [
+      "Hiring Team",
+      "We've chosen other candidates…"
+     ],
+     [
+      "HR Department",
+      "Your application was not selected"
+     ],
+     [
+      "People Team",
+      "Update on your application"
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Listed.",
+   "v": "word",
+   "bg": "light",
+   "min": 0.8,
+   "p": {
+    "word": "LISTED.",
+    "sub": "SPANISH: FLUENT"
+   }
+  },
+  {
+   "vo": "Called.",
+   "v": "word",
+   "bg": "violet",
+   "min": 0.8,
+   "p": {
+    "word": "CALLED.",
+    "sub": "10:30 AM · FIRST INTERVIEW"
+   }
+  },
+  {
+   "vo": "Switched.",
+   "v": "word",
+   "bg": "pink",
+   "min": 0.8,
+   "p": {
+    "word": "SWITCHED.",
+    "sub": "10:32 AM · NOW IN SPANISH"
+   }
+  },
+  {
+   "vo": "They took your resume at its word. In Spanish.",
+   "v": "chat",
+   "bg": "dark",
+   "pad": 0.5,
+   "p": {
+    "title": "TESTED.",
+    "sub": "THE INTERVIEW, MINUTE TWO",
+    "sample": true,
+    "msgs": [
+     [
+      "them",
+      "Your resume says fluent Spanish."
+     ],
+     [
+      "me",
+      "Well… I studied it at school."
+     ],
+     [
+      "them",
+      "Let's continue in Spanish, then."
+     ]
+    ],
+    "badge": "Name your real level."
+   }
+  },
+  {
+   "vo": "Write the level you'd use in an interview.",
+   "v": "hook",
+   "bg": "light",
+   "pad": 0.3,
+   "p": {
+    "lines": [
+     "Write the level",
+     "you'd use",
+     "in an interview."
+    ],
+    "accent": [
+     2
+    ]
+   }
+  },
+  {
+   "vo": "Name each language. Add a clear level, like native or B2. Be ready to use it.",
+   "tts": "Name each language. Add a clear level, like native, or B 2. Be ready to use it.",
+   "v": "rows",
+   "bg": "violet",
+   "pad": 0.4,
+   "p": {
+    "title": "LEVEL IT.",
+    "sub": "EVERY LANGUAGE YOU LIST",
+    "rows": [
+     [
+      "01  Name each language"
+     ],
+     [
+      "02  Add a level: Native, B2…"
+     ],
+     [
+      "03  Be ready to use it"
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Not Spanish, fluent. Spanish, B2.",
+   "tts": "Not Spanish, fluent. Spanish, B 2.",
+   "v": "strike",
+   "bg": "pink",
+   "pad": 0.3,
+   "p": {
+    "old": "Spanish: Fluent",
+    "new": "Spanish: B2 (CEFR)",
+    "sub": "Clear. Honest. No surprises."
+   }
+  },
+  {
+   "vo": "Name it. Level it. Mean it. Trusted.",
+   "v": "stack",
+   "bg": "dark",
+   "pad": 0.4,
+   "p": {
+    "lines": [
+     [
+      "NAME IT.",
+      "w"
+     ],
+     [
+      "LEVEL IT.",
+      "a"
+     ],
+     [
+      "MEAN IT.",
+      "w"
+     ],
+     [
+      "TRUSTED.",
+      "a"
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Fix your resume now. No subscriptions, we hate them. Not even a sign-up required.",
+   "tts": "Fix your resume, now! No subscriptions. We hate them. Not even a sign-up required.",
+   "v": "fixnow",
+   "bg": "pink",
+   "pad": 1.5,
+   "speed": 1.15,
+   "p": {
+    "label": "BEFORE YOUR NEXT APPLICATION",
+    "line_a": "Fix your resume",
+    "line_b": "now.",
+    "checks": [
+     [
+      "No",
+      "No subscriptions. We hate them."
+     ],
+     [
+      "Not",
+      "Not even a sign-up required."
+     ]
+    ],
+    "button": "Fix my resume  →",
+    "wordmark": "hiresume.in"
+   }
+  }
+ ]
+}
