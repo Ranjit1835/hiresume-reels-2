@@ -25,3 +25,5 @@
 | 2026-12-12 | 19:35 AI | 11 | Chunking strategies | videos/2026-12-12-ai.mp4 | rendered (awaiting accounts) |
 | 2026-12-13 | 08:35 SWE | 12 | Kubernetes basics (pods, deployments) | videos/2026-12-13-swe.mp4 | rendered (awaiting accounts) |
 | 2026-12-13 | 19:35 AI | 12 | Reranking | videos/2026-12-13-ai.mp4 | rendered (awaiting accounts) |
+| 2026-12-14 | 08:35 SWE | 13 | CI/CD pipelines | videos/2026-12-14-swe.mp4 | rendered (awaiting accounts) |
+| 2026-12-14 | 19:35 AI | 13 | Function calling / tool use | videos/2026-12-14-ai.mp4 | rendered (awaiting accounts) |
