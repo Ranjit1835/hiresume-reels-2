@@ -27,3 +27,5 @@
 | 2026-12-13 | 19:35 AI | 12 | Reranking | videos/2026-12-13-ai.mp4 | rendered (awaiting accounts) |
 | 2026-12-14 | 08:35 SWE | 13 | CI/CD pipelines | videos/2026-12-14-swe.mp4 | rendered (awaiting accounts) |
 | 2026-12-14 | 19:35 AI | 13 | Function calling / tool use | videos/2026-12-14-ai.mp4 | rendered (awaiting accounts) |
+| 2026-12-15 | 08:35 SWE | 14 | Git: merge vs rebase | videos/2026-12-15-swe.mp4 | rendered (awaiting accounts) |
+| 2026-12-15 | 19:35 AI | 14 | AI agents: the loop | videos/2026-12-15-ai.mp4 | rendered (awaiting accounts) |
