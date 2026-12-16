@@ -32,3 +32,5 @@
 | 2026-12-14 (second) | Soft skills: cut the soft-skill list, show each skill in a bullet, end with the result | pulse: inbox, word x3, chat, hook, rows, strike, stack, fixnow |
 | 2026-12-15 | Read the job post before applying: highlight repeated words, separate the must-haves, match those first | pulse: inbox, word x3, rows, hook, rows, strike, stack, fixnow |
 | 2026-12-15 (second) | Languages on a resume: name each language, add a clear level (Native, B2…), be ready to use it | pulse: inbox, word x3, chat, hook, rows, strike, stack, fixnow |
+| 2026-12-17 | Master resume: keep one long master, copy it for each job, cut what doesn't fit | pulse: inbox, word x4, rows, hook, rows, strike, stack, fixnow |
+| 2026-12-17 (second) | Volunteer work on a resume: list it like a job, show the skills you used, give it its own section | pulse: inbox, word x3, chat, hook, rows, strike, stack, fixnow |

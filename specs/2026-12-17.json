@@ -1,0 +1,229 @@
+{
+ "handle": "hiresume.in",
+ "label": "FOR JOB SEEKERS",
+ "voice": "am_michael",
+ "speed": 1.08,
+ "bpm": 100,
+ "music_seed": 17,
+ "beats": [
+  {
+   "vo": "Stop rewriting your resume. It's costing you interviews.",
+   "v": "inbox",
+   "bg": "dark",
+   "speed": 1.15,
+   "pad": 0.1,
+   "hook_extra": 0.2,
+   "sample": true,
+   "p": {
+    "kicker": "YOUR INBOX · THIS WEEK",
+    "title": "REJECTED.",
+    "count_from": 40,
+    "count_label": "REJECTION EMAILS",
+    "every": 0.17,
+    "sample": true,
+    "rows": [
+     [
+      "Recruiting",
+      "Re: Your application"
+     ],
+     [
+      "Hiring Team",
+      "We've chosen other candidates…"
+     ],
+     [
+      "Talent Team",
+      "Thank you for applying…"
+     ],
+     [
+      "Careers",
+      "Unfortunately, we've decided to…"
+     ],
+     [
+      "People Team",
+      "Your application was not selected"
+     ],
+     [
+      "HR Department",
+      "Update on your application"
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Started.",
+   "v": "word",
+   "bg": "light",
+   "min": 0.8,
+   "p": {
+    "word": "STARTED.",
+    "sub": "10:40 PM · BLANK PAGE"
+   }
+  },
+  {
+   "vo": "Rewrote.",
+   "v": "word",
+   "bg": "violet",
+   "min": 0.8,
+   "p": {
+    "word": "REWROTE.",
+    "sub": "11:30 PM · AGAIN"
+   }
+  },
+  {
+   "vo": "Rushed.",
+   "v": "word",
+   "bg": "pink",
+   "min": 0.8,
+   "p": {
+    "word": "RUSHED.",
+    "sub": "11:58 PM · DEADLINE"
+   }
+  },
+  {
+   "vo": "Rejected.",
+   "v": "word",
+   "bg": "light",
+   "min": 0.8,
+   "p": {
+    "word": "REJECTED.",
+    "sub": "3 DAYS LATER"
+   }
+  },
+  {
+   "vo": "Five versions. None of them complete. Every job, you start over.",
+   "v": "rows",
+   "bg": "dark",
+   "pad": 0.4,
+   "p": {
+    "title": "SCATTERED.",
+    "sub": "YOUR RESUME FOLDER",
+    "sample": true,
+    "rows": [
+     [
+      "resume_final.pdf",
+      "missing your new project",
+      "OLD",
+      false
+     ],
+     [
+      "resume_final_v2.docx",
+      "missing your best result",
+      "OLD",
+      false
+     ],
+     [
+      "resume_NEW_final.pdf",
+      "typos from last night",
+      "RUSHED",
+      false
+     ],
+     [
+      "resume_USE_THIS.pdf",
+      "which one is current?",
+      "???",
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Build it once. Then tailor it in minutes.",
+   "v": "hook",
+   "bg": "light",
+   "pad": 0.3,
+   "p": {
+    "lines": [
+     "Build it once.",
+     "Then tailor it",
+     "in minutes."
+    ],
+    "accent": [
+     2
+    ]
+   }
+  },
+  {
+   "vo": "Keep one long master resume. Copy it for each job. Cut what doesn't fit.",
+   "v": "rows",
+   "bg": "violet",
+   "pad": 0.4,
+   "p": {
+    "title": "MASTER IT.",
+    "sub": "ONE FILE, EVERY ROLE, EVERY WIN",
+    "rows": [
+     [
+      "01  Keep one long master"
+     ],
+     [
+      "02  Copy it for each job"
+     ],
+     [
+      "03  Cut what doesn't fit"
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Not start from scratch. Copy, then cut.",
+   "v": "strike",
+   "bg": "pink",
+   "pad": 0.3,
+   "p": {
+    "old": "Start from scratch",
+    "new": "Copy, then cut.",
+    "sub": "Your best version is always ready."
+   }
+  },
+  {
+   "vo": "Build once. Copy it. Cut it. Sent.",
+   "v": "stack",
+   "bg": "dark",
+   "pad": 0.4,
+   "p": {
+    "lines": [
+     [
+      "BUILD ONCE.",
+      "w"
+     ],
+     [
+      "COPY IT.",
+      "a"
+     ],
+     [
+      "CUT IT.",
+      "w"
+     ],
+     [
+      "SENT.",
+      "a"
+     ]
+    ]
+   }
+  },
+  {
+   "vo": "Fix your resume now. No subscriptions, we hate them. Not even a sign-up required.",
+   "tts": "Fix your resume, now! No subscriptions. We hate them. Not even a sign-up required.",
+   "v": "fixnow",
+   "bg": "pink",
+   "pad": 1.5,
+   "speed": 1.15,
+   "p": {
+    "label": "BEFORE YOUR NEXT APPLICATION",
+    "line_a": "Fix your resume",
+    "line_b": "now.",
+    "checks": [
+     [
+      "No",
+      "No subscriptions. We hate them."
+     ],
+     [
+      "Not",
+      "Not even a sign-up required."
+     ]
+    ],
+    "button": "Fix my resume  →",
+    "wordmark": "hiresume.in"
+   }
+  }
+ ]
+}
